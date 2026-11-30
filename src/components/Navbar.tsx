@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  PlusCircle,
+  MessageCircleHeart,
   Menu,
   X,
   HeartHandshake,
@@ -100,13 +100,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const reportTooltip = isDraftAvailable
     ? 'Contar o que aconteceu — Rascunho salvo'
     : 'Contar o que aconteceu — Protegido';
-  const reportAriaLabel = isDraftAvailable
-    ? 'Contar o que aconteceu (Rascunho salvo)'
-    : 'Contar o que aconteceu';
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#e6dfee]">
-      <div className="w-full px-3 sm:px-6 min-[1366px]:px-6 min-[1536px]:px-8 flex flex-wrap min-[1366px]:flex-nowrap items-center justify-between gap-x-3 min-[1366px]:h-16">
+      <div className="w-full px-2.5 sm:px-6 min-[1366px]:px-6 min-[1536px]:px-8 flex flex-wrap min-[1366px]:flex-nowrap items-center justify-between gap-x-2 sm:gap-x-3 min-[1366px]:h-16">
         {/* Left: Brand Logo + Title + Subtitle */}
         <button
           type="button"
@@ -210,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right: "Contar o que aconteceu" (only filled button) + "Entrar"/Account (≥1024px) + "Sair rápido" (always visible) + Hamburger (<1024px) */}
-        <div className="order-2 min-[1366px]:order-3 flex items-center gap-1.5 sm:gap-2 py-2 min-[1366px]:py-0 shrink-0">
+        <div className="order-2 min-[1366px]:order-3 flex items-center gap-1 sm:gap-2 py-2 min-[1366px]:py-0 shrink-0">
           {/* 1. Primary Action: ONLY filled button in the top bar (soft burnt rose) */}
           <button
             type="button"
@@ -219,15 +216,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               onSelectSection('report');
             }}
             aria-current={isReportActive ? 'page' : undefined}
-            aria-label={reportAriaLabel}
+            aria-label="Contar o que aconteceu"
             title={reportTooltip}
-            className={`relative min-h-[42px] sm:min-h-[44px] min-w-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-white text-xs sm:text-[13px] min-[1440px]:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+            className={`relative min-h-[42px] sm:min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl text-white text-xs sm:text-[13px] min-[1440px]:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
               isReportActive
                 ? 'bg-[#8d3d52] ring-2 ring-[#e3c5ce]'
                 : 'bg-[#a44d63] hover:bg-[#8d3d52]'
             }`}
           >
-            <PlusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <MessageCircleHeart className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="inline sm:hidden">Contar</span>
             <span className="hidden sm:inline">Contar o que aconteceu</span>
             {isDraftAvailable && (
               <span

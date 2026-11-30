@@ -6,7 +6,8 @@ import {
   MapPin, ShieldCheck, Phone, Navigation, PlusCircle, 
   Clock, ShieldAlert, MessageSquare, ExternalLink, 
   Globe, Locate, Footprints, Car, X, Compass,
-  ArrowRight, RefreshCw, Mail, Maximize2, Minimize2, HelpCircle, SlidersHorizontal
+  ArrowRight, RefreshCw, Mail, Maximize2, Minimize2, HelpCircle, SlidersHorizontal,
+  MessageCircleHeart, Lock, HeartHandshake
 } from 'lucide-react';
 import {
   calculateDistanceKm,
@@ -14,7 +15,6 @@ import {
   formatDistance,
   NearestResult,
   clusterReportsByProximity,
-  isDemoExampleReport,
   PrivacyCluster,
   applyPrivacyRadiusOffset
 } from '../lib/geo';
@@ -123,7 +123,6 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const [dateFrom, setDateFrom] = useState<string>('');
   const [dateTo, setDateTo] = useState<string>('');
   const [riskFilter, setRiskFilter] = useState<string>('all');
-  const [dataScope, setDataScope] = useState<'all' | 'real_only'>('all');
   
   // Support Center / DEAM / Hospital filters & selection
   const [centerTypeFilter, setCenterTypeFilter] = useState<'all' | 'delegacia' | 'hospital' | 'none'>('all');
@@ -242,7 +241,6 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const cityCoordinates = SC_CITY_COORDINATES_MAP;
 
   const hasActiveReportFilters =
-    dataScope === 'real_only' ||
     riskFilter !== 'all' ||
     selectedCity !== 'all' ||
     categoryFilter !== 'all' ||
@@ -251,7 +249,6 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     Boolean(dateTo);
 
   const handleClearReportFilters = () => {
-    setDataScope('all');
     setRiskFilter('all');
     setSelectedCity('all');
     setCategoryFilter('all');
@@ -263,7 +260,6 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   // Filter reports according to current controls
   const filteredReports = useMemo(() => {
     return reports.filter(rep => {
-      if (dataScope === 'real_only' && isDemoExampleReport(rep)) return false;
       if (selectedCity !== 'all' && rep.city !== selectedCity) return false;
       if (categoryFilter !== 'all' && rep.category !== categoryFilter) return false;
       if (periodFilter !== 'all' && rep.periodOfDay !== periodFilter) return false;
@@ -283,7 +279,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       }
       return true;
     });
-  }, [reports, dataScope, selectedCity, categoryFilter, periodFilter, dateFrom, dateTo, riskFilter]);
+  }, [reports, selectedCity, categoryFilter, periodFilter, dateFrom, dateTo, riskFilter]);
 
   // Automatically close report inspector if filtered out by active filter
   useEffect(() => {
@@ -309,7 +305,6 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     const target = reports.find((r) => r.id === focusedReportRequest.reportId);
     if (!target) return;
 
-    setDataScope('all');
     setSelectedCity('all');
     setCategoryFilter('all');
     setPeriodFilter('all');
@@ -1306,9 +1301,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             {filteredReports.length === 0 ? (
               <div className="p-5 text-center bg-[#faf8fb] rounded-xl border border-dashed border-[#ddd1ea] text-[#5a4e66] space-y-3">
                 <p className="text-sm font-semibold text-[#261d2e]">
-                  {dataScope === 'real_only'
-                    ? 'Ainda não há novos relatos enviados neste filtro.'
-                    : 'Não encontramos relatos com os filtros escolhidos.'}
+                  Não encontramos relatos com os filtros escolhidos.
                 </p>
                 <p className="text-xs text-[#5a4e66] leading-relaxed">
                   Se quiser, você pode contar o que aconteceu usando um ponto aproximado e sem se identificar.
@@ -1437,66 +1430,80 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         }}
       />
 
-      {/* Map Header & Filter Controls Bar */}
-      <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            {mode === 'locator' ? (
-              <>
-                <p className="text-xs font-semibold text-[#6d4c82]">
-                  Ajuda perto de você em Santa Catarina
-                </p>
-                <h2 className="text-lg sm:text-2xl font-semibold text-[#261d2e] font-heading">
-                  Preciso de ajuda agora
-                </h2>
-                <p className="text-xs sm:text-sm text-[#5a4e66] max-w-2xl leading-relaxed">
-                  Respire com calma e veja abaixo a delegacia da mulher ou o hospital 24h mais perto de você. Se houver perigo imediato, ligue 190 (Polícia Militar) ou 180 (Central da Mulher, gratuita e 24h).
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="text-xs font-semibold text-[#6d4c82]">
-                  Mapa de segurança em Santa Catarina
-                </p>
-                <h2 className="text-lg sm:text-2xl font-semibold text-[#261d2e] font-heading">
-                  Você não está sozinha
-                </h2>
-                <p className="text-xs sm:text-sm text-[#5a4e66] max-w-2xl leading-relaxed">
-                  Estamos aqui para ajudar você a encontrar orientação e apoio sem precisar se identificar. Os pontos no mapa são aproximados para proteger quem conta o que viveu, e aqui você também encontra delegacias e hospitais de SC.
-                </p>
-              </>
-            )}
+      {/* Heatmap Hero Header Card ("Você não está sozinha") */}
+      {mode === 'heatmap' && (
+        <div className="bg-gradient-to-br from-[#f4eef9] via-[#faf6fc] to-[#fdf1f5] border border-[#e5dcef] rounded-2xl p-6 sm:p-8 text-center space-y-4">
+          <div className="space-y-2">
+            <p className="text-xs sm:text-sm font-semibold text-[#6d4c82]">
+              Mapa de segurança em Santa Catarina
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading tracking-tight bg-gradient-to-r from-[#5b3873] via-[#7c4585] to-[#b05c72] bg-clip-text text-transparent pb-0.5">
+              Você não está sozinha
+            </h2>
+            <p className="text-xs sm:text-sm text-[#493d54] max-w-2xl mx-auto leading-relaxed">
+              Estamos aqui para ajudar você a encontrar orientação e apoio sem precisar se identificar. Os pontos no mapa são aproximados para proteger quem conta o que viveu, e aqui você também encontra delegacias e hospitais de SC.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-center">
-            {mode === 'heatmap' && (
-              <div className="flex items-center gap-1 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl p-1 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setDataScope('all')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-colors ${
-                    dataScope === 'all'
-                      ? 'bg-[#6d4c82] text-white'
-                      : 'text-[#4f3461] hover:bg-white/70'
-                  }`}
-                >
-                  Todos
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDataScope('real_only')}
-                  className={`min-h-[38px] px-3 py-1.5 rounded-lg font-semibold cursor-pointer transition-colors ${
-                    dataScope === 'real_only'
-                      ? 'bg-[#6d4c82] text-white'
-                      : 'text-[#4f3461] hover:bg-white/70'
-                  }`}
-                >
-                  Somente novos registros
-                </button>
-              </div>
+          {/* Trust Badges */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-0.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-xs font-semibold text-[#493857]">
+              <Lock className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <span>Anônimo</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-xs font-semibold text-[#493857]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <span>Seguro</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-xs font-semibold text-[#493857]">
+              <HeartHandshake className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <span>Gratuito</span>
+            </span>
+          </div>
+
+          {/* Primary & Secondary Actions */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1">
+            {onOpenNewReport && (
+              <button
+                type="button"
+                onClick={onOpenNewReport}
+                className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+              >
+                <MessageCircleHeart className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Contar o que aconteceu</span>
+              </button>
             )}
 
-            {mode === 'locator' && (
+            <button
+              type="button"
+              onClick={() => handleLocateGPS(nearestTarget)}
+              disabled={isLocating}
+              className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border border-[#6d4c82] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Locate className={`w-4 h-4 text-[#6d4c82] shrink-0 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <span>{isLocating ? 'Buscando sua região...' : 'Encontrar ajuda perto de mim'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Map Header (locator mode) & Filter Controls Card */}
+      <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-5">
+        {mode === 'locator' && (
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs font-semibold text-[#6d4c82]">
+                Ajuda perto de você em Santa Catarina
+              </p>
+              <h2 className="text-lg sm:text-2xl font-semibold text-[#261d2e] font-heading">
+                Preciso de ajuda agora
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5a4e66] max-w-2xl leading-relaxed">
+                Respire com calma e veja abaixo a delegacia da mulher ou o hospital 24h mais perto de você. Se houver perigo imediato, ligue 190 (Polícia Militar) ou 180 (Central da Mulher, gratuita e 24h).
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-center">
               <button
                 type="button"
                 onClick={() => handleLocateGPS(nearestTarget)}
@@ -1506,9 +1513,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 <Locate className={`w-4 h-4 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>{isLocating ? 'Buscando sua região...' : 'Usar minha localização'}</span>
               </button>
-            )}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Interactive Nearest Support Facility Panel - ONLY in locator mode */}
         {mode === 'locator' && (
@@ -1859,7 +1866,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
         {/* Primary Interactive Filters: Risk Level & Delegacia da Mulher (ONLY in heatmap mode) */}
         {mode === 'heatmap' && (
-          <div className="pt-4 border-t border-[#efe9f4] space-y-3.5">
+          <div className="space-y-3.5">
             {/* Filter Section Title + Clear Filters Button */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-[#261d2e] font-heading flex items-center gap-2">
