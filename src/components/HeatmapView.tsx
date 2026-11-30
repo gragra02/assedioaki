@@ -6,7 +6,7 @@ import {
   MapPin, ShieldCheck, Phone, Navigation, PlusCircle, 
   Clock, ShieldAlert, MessageSquare, ExternalLink, 
   Globe, Locate, Footprints, Car, X, Compass,
-  ArrowRight, RefreshCw, Mail, Maximize2, Minimize2, HelpCircle
+  ArrowRight, RefreshCw, Mail, Maximize2, Minimize2, HelpCircle, SlidersHorizontal
 } from 'lucide-react';
 import {
   calculateDistanceKm,
@@ -120,6 +120,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const [selectedCity, setSelectedCity] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [periodFilter, setPeriodFilter] = useState<string>('all');
+  const [dateFrom, setDateFrom] = useState<string>('');
+  const [dateTo, setDateTo] = useState<string>('');
   const [riskFilter, setRiskFilter] = useState<string>('all');
   const [dataScope, setDataScope] = useState<'all' | 'real_only'>('all');
   
@@ -239,6 +241,25 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   // City default coordinates mapping (All 295 Santa Catarina municipalities)
   const cityCoordinates = SC_CITY_COORDINATES_MAP;
 
+  const hasActiveReportFilters =
+    dataScope === 'real_only' ||
+    riskFilter !== 'all' ||
+    selectedCity !== 'all' ||
+    categoryFilter !== 'all' ||
+    periodFilter !== 'all' ||
+    Boolean(dateFrom) ||
+    Boolean(dateTo);
+
+  const handleClearReportFilters = () => {
+    setDataScope('all');
+    setRiskFilter('all');
+    setSelectedCity('all');
+    setCategoryFilter('all');
+    setPeriodFilter('all');
+    setDateFrom('');
+    setDateTo('');
+  };
+
   // Filter reports according to current controls
   const filteredReports = useMemo(() => {
     return reports.filter(rep => {
@@ -246,6 +267,11 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       if (selectedCity !== 'all' && rep.city !== selectedCity) return false;
       if (categoryFilter !== 'all' && rep.category !== categoryFilter) return false;
       if (periodFilter !== 'all' && rep.periodOfDay !== periodFilter) return false;
+      if (dateFrom || dateTo) {
+        const repDate = (rep.dateTime || '').slice(0, 10);
+        if (dateFrom && (!repDate || repDate < dateFrom)) return false;
+        if (dateTo && (!repDate || repDate > dateTo)) return false;
+      }
       if (riskFilter !== 'all') {
         const isGrave = rep.riskLevel === 'grave' || rep.riskLevel === 'urgente' || rep.riskLevel === 'alto';
         const isMedio = rep.riskLevel === 'medio' || rep.riskLevel === 'moderado';
@@ -257,7 +283,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       }
       return true;
     });
-  }, [reports, dataScope, selectedCity, categoryFilter, periodFilter, riskFilter]);
+  }, [reports, dataScope, selectedCity, categoryFilter, periodFilter, dateFrom, dateTo, riskFilter]);
 
   // Automatically close report inspector if filtered out by active filter
   useEffect(() => {
@@ -287,6 +313,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     setSelectedCity('all');
     setCategoryFilter('all');
     setPeriodFilter('all');
+    setDateFrom('');
+    setDateTo('');
     setRiskFilter('all');
     setSelectedCenter(null);
     setSelectedCluster(null);
@@ -1296,16 +1324,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                       <span>Contar o que aconteceu</span>
                     </button>
                   )}
-                  {(dataScope === 'real_only' || riskFilter !== 'all' || selectedCity !== 'all' || categoryFilter !== 'all' || periodFilter !== 'all') && (
+                  {hasActiveReportFilters && (
                     <button
                       type="button"
-                      onClick={() => {
-                        setDataScope('all');
-                        setRiskFilter('all');
-                        setSelectedCity('all');
-                        setCategoryFilter('all');
-                        setPeriodFilter('all');
-                      }}
+                      onClick={handleClearReportFilters}
                       className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#e6dfee] text-xs font-medium text-[#4f3461] cursor-pointer"
                     >
                       Limpar filtros
@@ -1458,7 +1480,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                       : 'text-[#4f3461] hover:bg-white/70'
                   }`}
                 >
-                  Todos, com exemplos
+                  Todos
                 </button>
                 <button
                   type="button"
@@ -1838,6 +1860,32 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         {/* Primary Interactive Filters: Risk Level & Delegacia da Mulher (ONLY in heatmap mode) */}
         {mode === 'heatmap' && (
           <div className="pt-4 border-t border-[#efe9f4] space-y-3.5">
+            {/* Filter Section Title + Clear Filters Button */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-[#261d2e] font-heading flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                <span>Filtros de Ocorrências</span>
+              </h3>
+              {hasActiveReportFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearReportFilters}
+                  className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#ddd1ea] text-xs font-semibold text-[#4f3461] transition-colors cursor-pointer"
+                >
+                  Limpar filtros
+                </button>
+              )}
+            </div>
+
+            {/* Clear Victim Guidance Box (above gravity buttons and filter fields) */}
+            <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-xl p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <Compass className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+              <p>
+                Você pode filtrar os relatos do mapa por cidade, por o que aconteceu, por horário e por data. Deixe em{' '}
+                <strong className="font-semibold text-[#261d2e]">“Todas/Todos/Qualquer”</strong> para ver tudo.
+              </p>
+            </div>
+
             {/* Row 1: Calm Risk Selection Chips */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 bg-[#faf8fb] p-3 rounded-xl border border-[#efe9f4]">
               <span className="text-xs sm:text-sm font-semibold text-[#261d2e] shrink-0">
@@ -2061,10 +2109,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             </p>
 
             {/* Row 3: Secondary Filters Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs pt-0.5">
               <div>
                 <label htmlFor="heatmap-city-filter" className="block text-[#261d2e] font-semibold mb-1">
-                  Cidade
+                  Em qual cidade?
                 </label>
                 <select
                   id="heatmap-city-filter"
@@ -2081,7 +2129,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
               <div>
                 <label htmlFor="heatmap-category-filter" className="block text-[#261d2e] font-semibold mb-1">
-                  O que aconteceu
+                  O que aconteceu?
                 </label>
                 <select
                   id="heatmap-category-filter"
@@ -2102,7 +2150,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
               <div>
                 <label htmlFor="heatmap-period-filter" className="block text-[#261d2e] font-semibold mb-1">
-                  Horário
+                  Em que horário?
                 </label>
                 <select
                   id="heatmap-period-filter"
@@ -2116,6 +2164,34 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   <option value="noite">Noite (18h às 0h)</option>
                   <option value="madrugada">Madrugada (0h às 6h)</option>
                 </select>
+              </div>
+
+              <div>
+                <label htmlFor="heatmap-date-from" className="block text-[#261d2e] font-semibold mb-1">
+                  Do dia
+                </label>
+                <input
+                  id="heatmap-date-from"
+                  type="date"
+                  value={dateFrom}
+                  max={dateTo || undefined}
+                  onChange={(e) => setDateFrom(e.target.value)}
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="heatmap-date-to" className="block text-[#261d2e] font-semibold mb-1">
+                  Até o dia
+                </label>
+                <input
+                  id="heatmap-date-to"
+                  type="date"
+                  value={dateTo}
+                  min={dateFrom || undefined}
+                  onChange={(e) => setDateTo(e.target.value)}
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                />
               </div>
             </div>
           </div>
