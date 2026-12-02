@@ -165,6 +165,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
   const [contactSubject, setContactSubject] = useState('Dúvida sobre a Plataforma');
   const [contactMessage, setContactMessage] = useState('');
   const [contactSent, setContactSent] = useState(false);
+  const [contactSending, setContactSending] = useState(false);
+  const [contactServerDelivered, setContactServerDelivered] = useState(false);
 
   // Volunteer form state
   const [volName, setVolName] = useState('');
@@ -172,6 +174,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
   const [volRole, setVolRole] = useState('Psicologia / Acolhimento');
   const [volCity, setVolCity] = useState('Florianópolis');
   const [volSent, setVolSent] = useState(false);
+  const [volSending, setVolSending] = useState(false);
+  const [volServerDelivered, setVolServerDelivered] = useState(false);
 
   // Donation state
   const [pixCopied, setPixCopied] = useState(false);
@@ -338,13 +342,51 @@ export const MenuModal: React.FC<MenuModalProps> = ({
     setTimeout(() => setPixCopied(false), 3000);
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const sendViaServerEndpoint = async (payload: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }): Promise<boolean> => {
+    try {
+      const res = await fetch('./send-email.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, website: '' })
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      return Boolean(data?.ok);
+    } catch {
+      return false;
+    }
+  };
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setContactSending(true);
+    const delivered = await sendViaServerEndpoint({
+      name: contactName,
+      email: contactEmail,
+      subject: contactSubject,
+      message: contactMessage
+    });
+    setContactServerDelivered(delivered);
+    setContactSending(false);
     setContactSent(true);
   };
 
-  const handleVolunteerSubmit = (e: React.FormEvent) => {
+  const handleVolunteerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setVolSending(true);
+    const delivered = await sendViaServerEndpoint({
+      name: volName,
+      email: volEmail,
+      subject: `Voluntariado - ${volRole} (${volCity}/SC)`,
+      message: `Manifestação de interesse em voluntariado:\nÁrea de atuação: ${volRole}\nMunicípio em SC: ${volCity}`
+    });
+    setVolServerDelivered(delivered);
+    setVolSending(false);
     setVolSent(true);
   };
 
@@ -1177,35 +1219,64 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               </div>
 
               {contactSent ? (
-                <div className="p-5 bg-[#faf8fb] border border-[#ddd1ea] rounded-2xl space-y-3">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div className="space-y-1">
-                      <h5 className="text-sm font-semibold text-[#261d2e]">
-                        Mensagem preparada no seu aparelho
-                      </h5>
-                      <p className="text-xs sm:text-sm text-[#5a4e66]">
-                        Este aplicativo não envia e-mails diretamente por servidor. Para enviar sua mensagem à equipe, abra no seu aplicativo de e-mail abaixo:
-                      </p>
+                contactServerDelivered ? (
+                  <div className="p-5 bg-[#f1f6f3] border border-[#cde0d4] rounded-2xl space-y-3">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#26543b] shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="space-y-1">
+                        <h5 className="text-sm font-semibold text-[#261d2e]">
+                          Mensagem enviada com sucesso!
+                        </h5>
+                        <p className="text-xs sm:text-sm text-[#493d54]">
+                          Recebemos sua mensagem em <strong>contato@assedioaki.com.br</strong> e responderemos pelo e-mail <strong>{contactEmail}</strong>.
+                        </p>
+                      </div>
+                    </div>
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setContactSent(false);
+                          setContactServerDelivered(false);
+                          setContactMessage('');
+                        }}
+                        className="min-h-[42px] px-4 py-2 bg-white border border-[#cde0d4] text-[#26543b] font-semibold rounded-xl text-xs sm:text-sm cursor-pointer"
+                      >
+                        Enviar nova mensagem
+                      </button>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={`mailto:ouvidoria@assedioaki.com.br?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(`Nome/Organização: ${contactName}\nE-mail de retorno: ${contactEmail}\n\n${contactMessage}`)}`}
-                      className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
-                    >
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                      <span>Abrir no meu e-mail</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => setContactSent(false)}
-                      className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-xs sm:text-sm cursor-pointer"
-                    >
-                      Editar rascunho
-                    </button>
+                ) : (
+                  <div className="p-5 bg-[#faf8fb] border border-[#ddd1ea] rounded-2xl space-y-3">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="space-y-1">
+                        <h5 className="text-sm font-semibold text-[#261d2e]">
+                          Mensagem preparada no seu aparelho
+                        </h5>
+                        <p className="text-xs sm:text-sm text-[#5a4e66]">
+                          Não conseguimos enviar direto pelo servidor neste ambiente. Você pode concluir abrindo no seu aplicativo de e-mail abaixo:
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={`mailto:contato@assedioaki.com.br?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(`Nome/Organização: ${contactName}\nE-mail de retorno: ${contactEmail}\n\n${contactMessage}`)}`}
+                        className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        <span>Abrir no meu e-mail</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setContactSent(false)}
+                        className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-xs sm:text-sm cursor-pointer"
+                      >
+                        Editar mensagem
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )
               ) : (
                 <form onSubmit={handleContactSubmit} className="space-y-3.5 max-w-xl">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1274,18 +1345,19 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                   <button
                     type="submit"
-                    className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    disabled={contactSending}
+                    className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] disabled:opacity-60 text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Preparar e-mail de contato</span>
+                    <span>{contactSending ? 'Enviando mensagem...' : 'Enviar mensagem'}</span>
                   </button>
                 </form>
               )}
 
               <div className="pt-4 border-t border-[#efe9f4] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#e6dfee]">
-                  <p className="font-semibold text-[#261d2e]">E-mail de referência</p>
-                  <p className="text-xs text-[#5a4e66] mt-0.5">ouvidoria@assedioaki.com.br</p>
+                  <p className="font-semibold text-[#261d2e]">E-mail de contato</p>
+                  <p className="text-xs text-[#5a4e66] mt-0.5">contato@assedioaki.com.br</p>
                 </div>
                 <div className="p-3.5 bg-[#fbf2f4] rounded-xl border border-[#eed4dc]">
                   <p className="font-semibold text-[#261d2e]">Emergência imediata em SC</p>
@@ -1404,33 +1476,59 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               </div>
 
               {volSent ? (
-                <div className="p-5 bg-[#faf8fb] border border-[#ddd1ea] rounded-2xl space-y-3">
-                  <div className="flex items-start gap-3">
-                    <Heart className="w-5 h-5 text-[#b05c72] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div className="space-y-1">
-                      <h5 className="text-sm font-semibold text-[#261d2e]">Apresentação preparada</h5>
-                      <p className="text-xs sm:text-sm text-[#5a4e66]">
-                        Para enviar sua manifestação de voluntariado, abra o rascunho no seu aplicativo de e-mail abaixo:
-                      </p>
+                volServerDelivered ? (
+                  <div className="p-5 bg-[#f1f6f3] border border-[#cde0d4] rounded-2xl space-y-3">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-[#26543b] shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="space-y-1">
+                        <h5 className="text-sm font-semibold text-[#261d2e]">Inscrição enviada com sucesso!</h5>
+                        <p className="text-xs sm:text-sm text-[#493d54]">
+                          Sua manifestação de voluntariado foi enviada para <strong>contato@assedioaki.com.br</strong>. Entraremos em contato pelo e-mail <strong>{volEmail}</strong>.
+                        </p>
+                      </div>
+                    </div>
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setVolSent(false);
+                          setVolServerDelivered(false);
+                        }}
+                        className="min-h-[42px] px-4 py-2 bg-white border border-[#cde0d4] text-[#26543b] font-semibold rounded-xl text-xs sm:text-sm cursor-pointer"
+                      >
+                        Voltar ao formulário
+                      </button>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={`mailto:ouvidoria@assedioaki.com.br?subject=${encodeURIComponent(`Voluntariado - ${volRole} (${volCity}/SC)`)}&body=${encodeURIComponent(`Nome: ${volName}\nE-mail: ${volEmail}\nÁrea: ${volRole}\nCidade: ${volCity}/SC`)}`}
-                      className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
-                    >
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                      <span>Enviar por e-mail</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => setVolSent(false)}
-                      className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-xs sm:text-sm cursor-pointer"
-                    >
-                      Voltar ao formulário
-                    </button>
+                ) : (
+                  <div className="p-5 bg-[#faf8fb] border border-[#ddd1ea] rounded-2xl space-y-3">
+                    <div className="flex items-start gap-3">
+                      <Heart className="w-5 h-5 text-[#b05c72] shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="space-y-1">
+                        <h5 className="text-sm font-semibold text-[#261d2e]">Apresentação preparada</h5>
+                        <p className="text-xs sm:text-sm text-[#5a4e66]">
+                          Não conseguimos enviar direto pelo servidor neste ambiente. Você pode enviar abrindo no seu aplicativo de e-mail abaixo:
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={`mailto:contato@assedioaki.com.br?subject=${encodeURIComponent(`Voluntariado - ${volRole} (${volCity}/SC)`)}&body=${encodeURIComponent(`Nome: ${volName}\nE-mail: ${volEmail}\nÁrea: ${volRole}\nCidade: ${volCity}/SC`)}`}
+                        className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        <span>Enviar por e-mail</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setVolSent(false)}
+                        className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-xs sm:text-sm cursor-pointer"
+                      >
+                        Voltar ao formulário
+                      </button>
+                    </div>
                   </div>
-                </div>
+                )
               ) : (
                 <form onSubmit={handleVolunteerSubmit} className="space-y-3.5 max-w-xl">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1502,10 +1600,11 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                   <button
                     type="submit"
-                    className="min-h-[44px] px-5 py-2.5 bg-[#b05c72] hover:bg-[#95485d] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    disabled={volSending}
+                    className="min-h-[44px] px-5 py-2.5 bg-[#b05c72] hover:bg-[#95485d] disabled:opacity-60 text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Heart className="w-4 h-4" aria-hidden="true" />
-                    <span>Preparar inscrição por e-mail</span>
+                    <span>{volSending ? 'Enviando inscrição...' : 'Enviar inscrição'}</span>
                   </button>
                 </form>
               )}
