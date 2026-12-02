@@ -42,8 +42,8 @@ if ($name === '' || $message === '' || !filter_var($replyEmail, FILTER_VALIDATE_
     exit;
 }
 
-$to = 'contato@assedioaki.com.br';
-$fromAddress = 'contato@assedioaki.com.br';
+$to = 'ouvidoria@assedioaki.com.br';
+$fromAddress = 'ouvidoria@assedioaki.com.br';
 $encodedFromName = '=?UTF-8?B?' . base64_encode('Assédio Aki (Site)') . '?=';
 $encodedSubject = '=?UTF-8?B?' . base64_encode('[Assédio Aki] ' . $subjectRaw) . '?=';
 

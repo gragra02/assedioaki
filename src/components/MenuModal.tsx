@@ -1228,7 +1228,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                           Mensagem enviada com sucesso!
                         </h5>
                         <p className="text-xs sm:text-sm text-[#493d54]">
-                          Recebemos sua mensagem em <strong>contato@assedioaki.com.br</strong> e responderemos pelo e-mail <strong>{contactEmail}</strong>.
+                          Recebemos sua mensagem em <strong>ouvidoria@assedioaki.com.br</strong> e responderemos pelo e-mail <strong>{contactEmail}</strong>.
                         </p>
                       </div>
                     </div>
@@ -1261,7 +1261,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href={`mailto:contato@assedioaki.com.br?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(`Nome/Organização: ${contactName}\nE-mail de retorno: ${contactEmail}\n\n${contactMessage}`)}`}
+                        href={`mailto:ouvidoria@assedioaki.com.br?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(`Nome/Organização: ${contactName}\nE-mail de retorno: ${contactEmail}\n\n${contactMessage}`)}`}
                         className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
                       >
                         <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -1357,7 +1357,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               <div className="pt-4 border-t border-[#efe9f4] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#e6dfee]">
                   <p className="font-semibold text-[#261d2e]">E-mail de contato</p>
-                  <p className="text-xs text-[#5a4e66] mt-0.5">contato@assedioaki.com.br</p>
+                  <p className="text-xs text-[#5a4e66] mt-0.5">ouvidoria@assedioaki.com.br</p>
                 </div>
                 <div className="p-3.5 bg-[#fbf2f4] rounded-xl border border-[#eed4dc]">
                   <p className="font-semibold text-[#261d2e]">Emergência imediata em SC</p>
@@ -1483,7 +1483,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       <div className="space-y-1">
                         <h5 className="text-sm font-semibold text-[#261d2e]">Inscrição enviada com sucesso!</h5>
                         <p className="text-xs sm:text-sm text-[#493d54]">
-                          Sua manifestação de voluntariado foi enviada para <strong>contato@assedioaki.com.br</strong>. Entraremos em contato pelo e-mail <strong>{volEmail}</strong>.
+                          Sua manifestação de voluntariado foi enviada para <strong>ouvidoria@assedioaki.com.br</strong>. Entraremos em contato pelo e-mail <strong>{volEmail}</strong>.
                         </p>
                       </div>
                     </div>
@@ -1513,7 +1513,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href={`mailto:contato@assedioaki.com.br?subject=${encodeURIComponent(`Voluntariado - ${volRole} (${volCity}/SC)`)}&body=${encodeURIComponent(`Nome: ${volName}\nE-mail: ${volEmail}\nÁrea: ${volRole}\nCidade: ${volCity}/SC`)}`}
+                        href={`mailto:ouvidoria@assedioaki.com.br?subject=${encodeURIComponent(`Voluntariado - ${volRole} (${volCity}/SC)`)}&body=${encodeURIComponent(`Nome: ${volName}\nE-mail: ${volEmail}\nÁrea: ${volRole}\nCidade: ${volCity}/SC`)}`}
                         className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
                       >
                         <ExternalLink className="w-4 h-4" aria-hidden="true" />
