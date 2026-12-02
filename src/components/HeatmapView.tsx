@@ -20,6 +20,18 @@ import {
 } from '../lib/geo';
 import { SC_CITY_COORDINATES_MAP, SC_CITIES_NAMES } from '../lib/scCities';
 import { LocationPrivacyModal } from './LocationPrivacyModal';
+import { supabase } from '../lib/supabase';
+
+interface NearbyReportRpcRow {
+  id: string;
+  category: string;
+  risk_level: string;
+  city: string;
+  approx_lat: number;
+  approx_lng: number;
+  date_time: string;
+  distance_m: number;
+}
 
 type HeatCluster = PrivacyCluster;
 
@@ -116,6 +128,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const mapInstanceRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
   const userLayerGroupRef = useRef<L.LayerGroup | null>(null);
+  const nearbyLayerGroupRef = useRef<L.LayerGroup | null>(null);
 
   const [selectedCity, setSelectedCity] = useState<string>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
@@ -154,6 +167,13 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const [isMapFullscreen, setIsMapFullscreen] = useState<boolean>(false);
   const nearestTargetRef = useRef<'both' | 'delegacia' | 'hospital'>(nearestTarget);
   nearestTargetRef.current = nearestTarget;
+
+  // Nearby occurrences via Supabase RPC ('nearby_reports')
+  const [nearbyRadiusM, setNearbyRadiusM] = useState<500 | 1000 | 5000>(1000);
+  const [nearbyCoords, setNearbyCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [nearbyReports, setNearbyReports] = useState<NearbyReportRpcRow[]>([]);
+  const [isLoadingNearby, setIsLoadingNearby] = useState<boolean>(false);
+  const [nearbyError, setNearbyError] = useState<string | null>(null);
 
   // Handle ESC key to exit fullscreen map
   useEffect(() => {
@@ -432,6 +452,60 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     }
   };
 
+  const fetchNearbyReportsFromRpc = async (
+    pLat: number,
+    pLng: number,
+    pRadiusM: 500 | 1000 | 5000
+  ) => {
+    if (!supabase) {
+      setNearbyReports([]);
+      setNearbyError(
+        'Não conseguimos consultar os relatos próximos agora, mas os locais de ajuda perto de você continuam visíveis.'
+      );
+      return;
+    }
+
+    setIsLoadingNearby(true);
+    setNearbyError(null);
+
+    try {
+      const { data, error } = await supabase.rpc('nearby_reports', {
+        p_lat: pLat,
+        p_lng: pLng,
+        p_radius_m: pRadiusM
+      });
+
+      if (error || !Array.isArray(data)) {
+        setNearbyReports([]);
+        setNearbyError(
+          'Não foi possível carregar as ocorrências próximas neste momento. Os lugares de apoio perto de você seguem disponíveis no mapa.'
+        );
+      } else {
+        const validRows = (data as NearbyReportRpcRow[]).filter(
+          (row) =>
+            row &&
+            Number.isFinite(Number(row.approx_lat)) &&
+            Number.isFinite(Number(row.approx_lng))
+        );
+        setNearbyReports(validRows);
+      }
+    } catch {
+      setNearbyReports([]);
+      setNearbyError(
+        'Não foi possível carregar as ocorrências próximas neste momento. Os lugares de apoio perto de você seguem disponíveis no mapa.'
+      );
+    } finally {
+      setIsLoadingNearby(false);
+    }
+  };
+
+  const handleSelectNearbyRadius = (newRadius: 500 | 1000 | 5000) => {
+    setNearbyRadiusM(newRadius);
+    if (nearbyCoords) {
+      fetchNearbyReportsFromRpc(nearbyCoords.lat, nearbyCoords.lng, newRadius);
+    }
+  };
+
   const executeLocateGPS = (
     target: 'both' | 'delegacia' | 'hospital' = nearestTargetRef.current,
     useOffset = true
@@ -462,8 +536,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       (position) => {
         const rawLat = position.coords.latitude;
         const rawLng = position.coords.longitude;
+        let queryLat = rawLat;
+        let queryLng = rawLng;
         if (useOffset) {
           const displaced = applyPrivacyRadiusOffset(rawLat, rawLng, 200, 500);
+          queryLat = displaced.lat;
+          queryLng = displaced.lng;
           setUserLocation({
             lat: displaced.lat,
             lng: displaced.lng,
@@ -481,6 +559,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           });
           calculateAndShowNearest(rawLat, rawLng, target);
         }
+        setNearbyCoords({ lat: queryLat, lng: queryLng });
+        fetchNearbyReportsFromRpc(queryLat, queryLng, nearbyRadiusM);
         setIsLocating(false);
       },
       (error) => {
@@ -543,8 +623,14 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     setLocateError(null);
     setIsClickToLocateActive(false);
     setSelectedCenter(null);
+    setNearbyCoords(null);
+    setNearbyReports([]);
+    setNearbyError(null);
     if (userLayerGroupRef.current) {
       userLayerGroupRef.current.clearLayers();
+    }
+    if (nearbyLayerGroupRef.current) {
+      nearbyLayerGroupRef.current.clearLayers();
     }
   };
 
@@ -572,6 +658,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       const userLayerGroup = L.layerGroup().addTo(map);
       userLayerGroupRef.current = userLayerGroup;
+
+      const nearbyLayerGroup = L.layerGroup().addTo(map);
+      nearbyLayerGroupRef.current = nearbyLayerGroup;
 
       map.on('click', (e: L.LeafletMouseEvent) => {
         setUserLocation({ lat: e.latlng.lat, lng: e.latlng.lng, source: 'map' });
@@ -967,6 +1056,110 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       }
     }
   }, [userLocation, nearestResult, nearestTarget, selectedCenter]);
+
+  // Highlight nearby occurrences returned by supabase.rpc('nearby_reports') using approx_lat/approx_lng directly
+  useEffect(() => {
+    if (!nearbyLayerGroupRef.current || !mapInstanceRef.current) return;
+    const nearbyGroup = nearbyLayerGroupRef.current;
+    nearbyGroup.clearLayers();
+
+    if (!nearbyCoords) return;
+
+    // Subtle search radius ring
+    const radiusCircle = L.circle([nearbyCoords.lat, nearbyCoords.lng], {
+      radius: nearbyRadiusM,
+      color: '#6d4c82',
+      weight: 1.5,
+      dashArray: '5, 6',
+      fillColor: '#6d4c82',
+      fillOpacity: 0.05,
+      interactive: false
+    });
+    nearbyGroup.addLayer(radiusCircle);
+
+    if (nearbyError || nearbyReports.length === 0) return;
+
+    nearbyReports.forEach((item) => {
+      const approxLat = Number(item.approx_lat);
+      const approxLng = Number(item.approx_lng);
+      if (!Number.isFinite(approxLat) || !Number.isFinite(approxLng)) return;
+
+      const isHighRisk =
+        item.risk_level === 'grave' || item.risk_level === 'urgente' || item.risk_level === 'alto';
+      const ringColor = isHighRisk ? '#b05c72' : '#6d4c82';
+
+      const highlightRing = L.circleMarker([approxLat, approxLng], {
+        radius: 22,
+        color: ringColor,
+        weight: 2.5,
+        dashArray: '4, 4',
+        fillColor: ringColor,
+        fillOpacity: 0.14
+      });
+
+      const pinHtml = `
+        <div style="
+          width: 26px;
+          height: 26px;
+          border-radius: 9999px;
+          background: ${ringColor};
+          color: #ffffff;
+          border: 2.5px solid #ffffff;
+          box-shadow: 0 0 0 3px rgba(109, 76, 130, 0.25), 0 3px 8px rgba(38, 29, 46, 0.25);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 11px;
+          font-weight: 700;
+          cursor: pointer;
+        " title="Ocorrência próxima (ponto aproximado)">●</div>
+      `;
+
+      const pinIcon = L.divIcon({
+        html: pinHtml,
+        className: 'nearby-report-highlight-pin',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+
+      const marker = L.marker([approxLat, approxLng], {
+        icon: pinIcon,
+        zIndexOffset: 900
+      });
+
+      const categoryLabel = getTipoViolenciaPt(item.category);
+      const distKm = Number(item.distance_m) / 1000;
+      const distText = Number.isFinite(distKm) ? formatDistance(distKm) : '';
+      let dateLabel = 'Data recente';
+      if (item.date_time) {
+        try {
+          dateLabel = new Date(item.date_time).toLocaleDateString('pt-BR');
+        } catch {
+          // keep fallback
+        }
+      }
+
+      marker.bindTooltip(
+        `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${categoryLabel}</div>
+         <div style="font-size: 11px; color: #4f3461; font-weight: 600; margin-top: 2px;">
+           ${distText ? `Aprox. ${distText} · ` : ''}${item.city || 'SC'} (${dateLabel})
+         </div>
+         <div style="font-size: 10px; color: #5a4e66; margin-top: 2px;">Ponto aproximado para proteger quem relatou</div>`,
+        { direction: 'top', offset: [0, -14] }
+      );
+
+      marker.on('click', () => {
+        const matched = reports.find((r) => r.id === item.id);
+        if (matched) {
+          setSelectedReport(matched);
+          setSelectedCenter(null);
+        }
+      });
+
+      nearbyGroup.addLayer(highlightRing);
+      nearbyGroup.addLayer(marker);
+    });
+  }, [nearbyCoords, nearbyRadiusM, nearbyReports, nearbyError, reports]);
 
   // Inspector card renderer (reused in both standard split layout and fullscreen overlay)
   const renderInspectorContent = () => {
@@ -2204,6 +2397,68 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           </div>
         )}
       </div>
+
+      {/* Nearby Occurrences Summary & Radius Selector (after Geolocation) */}
+      {nearbyCoords && (
+        <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-2xl p-4 sm:p-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#261d2e]">
+              <Locate className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              {isLoadingNearby ? (
+                <span>Buscando ocorrências próximas na sua região...</span>
+              ) : nearbyError ? (
+                <span className="font-medium text-[#493d54]">{nearbyError}</span>
+              ) : (
+                <span>
+                  {nearbyReports.length}{' '}
+                  {nearbyReports.length === 1
+                    ? 'ocorrência registrada'
+                    : 'ocorrências registradas'}{' '}
+                  num raio de{' '}
+                  {nearbyRadiusM === 500
+                    ? '500 m'
+                    : nearbyRadiusM === 1000
+                    ? '1 km'
+                    : '5 km'}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-[#5a4e66] flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <span>Os pontos são aproximados para proteger quem relatou.</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 self-start md:self-center shrink-0">
+            <span className="text-xs font-medium text-[#493d54] mr-1">Raio:</span>
+            {(
+              [
+                { value: 500, label: '500 m' },
+                { value: 1000, label: '1 km' },
+                { value: 5000, label: '5 km' }
+              ] as const
+            ).map((opt) => {
+              const isSelected = nearbyRadiusM === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  disabled={isLoadingNearby}
+                  onClick={() => handleSelectNearbyRadius(opt.value)}
+                  aria-pressed={isSelected}
+                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
+                    isSelected
+                      ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                      : 'bg-white hover:bg-[#faf8fb] text-[#4f3461] border-[#ddd1ea]'
+                  } disabled:opacity-60`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Main Map Canvas & Details Split View */}
       <div className={isMapFullscreen ? '' : 'grid grid-cols-1 lg:grid-cols-3 gap-5 min-h-[500px]'}>
