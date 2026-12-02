@@ -724,11 +724,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                 <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl text-xs text-purple-900 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-purple-950">
                     <ShieldCheck className="w-4 h-4 text-purple-600" />
-                    <span>Credencial Padrão Inicial</span>
+                    <span>Conta Administrativa</span>
                   </div>
                   <p className="text-[11px] text-purple-900/90 leading-relaxed">
-                    E-mail do Administrador: <strong className="text-purple-950">admin@assedioaki.com.br</strong><br />
-                    Senha padrão inicial: <strong className="text-purple-950">admin123</strong>
+                    E-mail do Administrador: <strong className="text-purple-950">admin@assedioaki.com.br</strong>
                   </p>
                 </div>
 

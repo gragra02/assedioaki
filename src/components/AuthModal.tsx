@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { User } from '../types';
-import { Lock, Mail, User as UserIcon, X, Check, KeyRound, AlertTriangle } from 'lucide-react';
+import { Lock, Mail, User as UserIcon, X, Check, AlertTriangle } from 'lucide-react';
 import {
   verifyAdminCredentials,
   createAdminUser,
@@ -95,14 +95,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     .trim()
     .replace(/^['"]+|['"]+$/g, '')
     .replace(/\/$/, '');
-
-  const handleQuickAdminFill = () => {
-    const adminCfg = getAdminConfig();
-    setEmail(adminCfg.email);
-    setPassword(adminCfg.password);
-    setTab('login');
-    setAuthError(null);
-  };
 
   const handleGoogleSSO = async () => {
     setAuthError(null);
@@ -233,7 +225,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           onClose();
           return;
         } else {
-          setAuthError('Senha de administrador incorreta. A senha padrão inicial é admin123.');
+          setAuthError('E-mail ou senha de administrador incorretos.');
           return;
         }
       }
@@ -471,19 +463,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             >
               {tab === 'login' ? 'Entrar' : 'Criar perfil local'}
             </button>
-
-            {tab === 'login' && (
-              <div className="pt-2 border-t border-[#efe9f4]">
-                <button
-                  type="button"
-                  onClick={handleQuickAdminFill}
-                  className="w-full min-h-[44px] py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Preencher acesso administrativo (demo)</span>
-                </button>
-              </div>
-            )}
           </form>
         ) : (
           <div className="space-y-4 py-1">
