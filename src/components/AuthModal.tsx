@@ -219,9 +219,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
     if (tab === 'login') {
       const adminCfg = getAdminConfig();
+      const normalizedInput = email.trim().toLowerCase();
       const isAdminAttempt =
-        email.trim().toLowerCase() === adminCfg.email.trim().toLowerCase() ||
-        email.trim().toLowerCase() === 'admin';
+        normalizedInput === adminCfg.email.trim().toLowerCase() ||
+        normalizedInput === 'admin@assedioaki.com.br' ||
+        normalizedInput === 'admin';
 
       if (isAdminAttempt) {
         if (verifyAdminCredentials(email, password)) {

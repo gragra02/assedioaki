@@ -12,7 +12,7 @@ export interface AdminConfig {
 }
 
 const DEFAULT_ADMIN: AdminConfig = {
-  email: 'admin@assedioaki.sc.gov.br',
+  email: 'admin@assedioaki.com.br',
   password: 'admin123',
   name: 'Administrador Geral SC',
   updatedAt: new Date().toISOString()
@@ -22,7 +22,7 @@ const INITIAL_USERS: User[] = [
   {
     id: 'usr-admin-1',
     name: 'Administrador Geral SC',
-    email: 'admin@assedioaki.sc.gov.br',
+    email: 'admin@assedioaki.com.br',
     isAnonymous: false,
     role: 'admin',
     authProvider: 'email',
@@ -58,7 +58,11 @@ export const getAdminConfig = (): AdminConfig => {
   try {
     const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
     if (raw) {
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw) as AdminConfig;
+      if (parsed.email === 'admin@assedioaki.sc.gov.br') {
+        parsed.email = 'admin@assedioaki.com.br';
+      }
+      return parsed;
     }
   } catch (err) {
     console.error('Erro ao ler admin config:', err);

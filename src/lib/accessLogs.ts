@@ -24,7 +24,7 @@ const INITIAL_LOGS: AccessLog[] = [
     id: 'log-101',
     timestamp: '2026-10-03T18:15:20.000Z',
     userName: 'Administrador Geral SC',
-    userEmail: 'admin@assedioaki.sc.gov.br',
+    userEmail: 'admin@assedioaki.com.br',
     userRole: 'admin',
     action: 'Autenticação com Sucesso no Painel Administrativo',
     ip: '177.136.241.102',
