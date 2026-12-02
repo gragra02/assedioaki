@@ -8,6 +8,9 @@ export default defineConfig(() => {
 
   return {
     base: basePath,
+    build: {
+      assetsInlineLimit: 65536,
+    },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

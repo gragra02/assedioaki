@@ -620,7 +620,6 @@ export default function App() {
               src={appLogo}
               alt=""
               className="w-9 h-9 rounded-full object-cover border border-[#e6dfee] shrink-0"
-              referrerPolicy="no-referrer"
             />
             <div className="text-left">
               <span className="font-heading font-semibold text-[#261d2e] text-sm block leading-tight">

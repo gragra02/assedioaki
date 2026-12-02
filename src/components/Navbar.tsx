@@ -118,7 +118,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             src={appLogo}
             alt=""
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-[#e6dfee] shrink-0"
-            referrerPolicy="no-referrer"
           />
           <div className="flex flex-col items-start leading-tight whitespace-nowrap">
             <span className="font-heading font-semibold text-sm sm:text-base min-[1440px]:text-lg text-[#261d2e]">

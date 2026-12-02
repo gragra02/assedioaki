@@ -47,7 +47,6 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
               src={appLogo} 
               alt="Logo Assédio Aki" 
               className="w-12 h-12 rounded-full object-cover border border-[#e6dfee] shrink-0"
-              referrerPolicy="no-referrer"
             />
             <div>
               <span className="text-xs font-semibold text-[#6d4c82]">Um lugar de cuidado</span>
