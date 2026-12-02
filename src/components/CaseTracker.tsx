@@ -246,7 +246,8 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
                     type="button"
                     onClick={() => {
                       setSearchId(r.id);
-                      setAccessPin(r.accessKey || '');
+                      setAccessPin('');
+                      setErrorMsg(null);
                     }}
                     className="min-h-[44px] px-3 py-1.5 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] rounded-xl text-xs text-[#4f3461] font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
