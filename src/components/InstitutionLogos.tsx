@@ -377,3 +377,76 @@ export const CeavLogo: React.FC<{ className?: string; showText?: boolean }> = ({
     </div>
   );
 };
+
+// ==========================================
+// 7. MINISTÉRIO PÚBLICO DO TRABALHO (MPT)
+// ==========================================
+export const MptLogo: React.FC<{ className?: string; showText?: boolean }> = ({
+  className = "w-12 h-12",
+  showText = false
+}) => {
+  return (
+    <div className={`flex flex-col items-center justify-center ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mptBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1e3a8a" />
+            <stop offset="100%" stopColor="#0f172a" />
+          </linearGradient>
+          <linearGradient id="mptBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#9f1239" />
+            <stop offset="100%" stopColor="#6d4c82" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer Institutional Shield / Circle */}
+        <circle cx="100" cy="100" r="88" fill="#ffffff" stroke="url(#mptBlue)" strokeWidth="8" />
+        <path
+          d="M 32 92 A 68 68 0 0 1 168 92"
+          stroke="url(#mptBurgundy)"
+          strokeWidth="8"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* Scales of Labor Justice */}
+        <g transform="translate(100, 74)">
+          <rect x="-3" y="-26" width="6" height="48" rx="3" fill="#1e3a8a" />
+          <rect x="-36" y="-18" width="72" height="5" rx="2.5" fill="#1e3a8a" />
+          <circle cx="0" cy="-24" r="6" fill="#9f1239" />
+          <rect x="-18" y="20" width="36" height="6" rx="3" fill="#1e3a8a" />
+
+          {/* Left pan */}
+          <line x1="-30" y1="-13" x2="-36" y2="4" stroke="#1e3a8a" strokeWidth="2.5" />
+          <line x1="-22" y1="-13" x2="-16" y2="4" stroke="#1e3a8a" strokeWidth="2.5" />
+          <path d="M -39 4 Q -26 14 -13 4 Z" fill="#9f1239" />
+
+          {/* Right pan */}
+          <line x1="22" y1="-13" x2="16" y2="4" stroke="#1e3a8a" strokeWidth="2.5" />
+          <line x1="30" y1="-13" x2="36" y2="4" stroke="#1e3a8a" strokeWidth="2.5" />
+          <path d="M 13 4 Q 26 14 39 4 Z" fill="#9f1239" />
+        </g>
+
+        {/* Acronym MPT */}
+        <text
+          x="100"
+          y="148"
+          textAnchor="middle"
+          fill="#1e3a8a"
+          fontSize="36"
+          fontWeight="900"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          letterSpacing="3"
+        >
+          MPT
+        </text>
+      </svg>
+      {showText && (
+        <div className="text-center mt-0.5">
+          <span className="block text-[10px] font-black text-slate-900 uppercase leading-none">MPT</span>
+          <span className="block text-[8px] font-bold text-slate-700 uppercase leading-tight">Trabalho</span>
+        </div>
+      )}
+    </div>
+  );
+};

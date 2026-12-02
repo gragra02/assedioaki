@@ -19,10 +19,18 @@ import {
   DefendelasLogo,
   PcscLogo,
   PmscLogo,
-  CeavLogo
+  CeavLogo,
+  MptLogo
 } from './InstitutionLogos';
 
-export type InstitutionKey = 'neavit' | 'oab_por_elas' | 'defendelas' | 'pc_por_elas' | 'pm_cidada' | 'ceav';
+export type InstitutionKey =
+  | 'neavit'
+  | 'oab_por_elas'
+  | 'defendelas'
+  | 'pc_por_elas'
+  | 'pm_cidada'
+  | 'ceav'
+  | 'mpt';
 
 interface InstitutionData {
   id: InstitutionKey;
@@ -35,12 +43,15 @@ interface InstitutionData {
   description: string;
   phone: string;
   phoneClean: string;
+  phoneLabel?: string;
   whatsapp?: string;
   whatsappClean?: string;
-  email: string;
+  email?: string;
   website: string;
+  primaryActionLabel?: string;
+  primaryActionAriaLabel?: string;
   appDownloadUrl?: string;
-  address: string;
+  address?: string;
   hours: string;
   services: string[];
   howToAccess: string;
@@ -202,6 +213,32 @@ export const INSTITUTIONS: Record<InstitutionKey, InstitutionData> = {
     ],
     howToAccess:
       'Acesse o Balcão Virtual do TJSC, ligue para (48) 3287-2636 ou escreva para cevid@tjsc.jus.br.'
+  },
+  mpt: {
+    id: 'mpt',
+    name: 'Ministério Público do Trabalho (MPT)',
+    shortName: 'MPT',
+    subtitle: 'Ambiente de trabalho',
+    badge: 'MPT • Ministério Público do Trabalho',
+    organization: 'Ministério Público do Trabalho (MPT)',
+    tagline: 'Canal para denunciar situações de assédio no ambiente de trabalho pelo site oficial do MPT.',
+    description:
+      'Recebe denúncias de assédio no ambiente de trabalho, como assédio moral, assédio sexual e pressão ou ameaça por causa de voto (assédio eleitoral). Você pode denunciar pelo site do MPT.',
+    phone: '(61) 3314-8500',
+    phoneClean: '+556133148500',
+    phoneLabel: 'Contato geral (sede, Brasília)',
+    website: 'https://mpt.mp.br/pgt/servicos/servico-denuncie',
+    primaryActionLabel: 'Fazer denúncia no site do MPT',
+    primaryActionAriaLabel:
+      'Abrir o site de denúncias do Ministério Público do Trabalho em nova aba',
+    hours: 'Segunda a sexta, das 9h às 19h',
+    services: [
+      'Denúncias de assédio moral no ambiente de trabalho',
+      'Denúncias de assédio sexual no ambiente de trabalho',
+      'Denúncias de pressão ou ameaça por causa de voto (assédio eleitoral)'
+    ],
+    howToAccess:
+      'Você pode registrar sua denúncia diretamente pelo site do MPT ou ligar para o contato geral (sede, Brasília) pelo telefone (61) 3314-8500, de segunda a sexta, das 9h às 19h.'
   }
 };
 
@@ -227,7 +264,7 @@ export const SupportInstitutions: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-[#efe9f4]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 pt-2 border-t border-[#efe9f4]">
           {(
             [
               { key: 'neavit', Logo: NeavitLogo },
@@ -235,7 +272,8 @@ export const SupportInstitutions: React.FC = () => {
               { key: 'defendelas', Logo: DefendelasLogo },
               { key: 'pc_por_elas', Logo: PcscLogo },
               { key: 'pm_cidada', Logo: PmscLogo },
-              { key: 'ceav', Logo: CeavLogo }
+              { key: 'ceav', Logo: CeavLogo },
+              { key: 'mpt', Logo: MptLogo }
             ] as const
           ).map(({ key, Logo }) => {
             const inst = INSTITUTIONS[key];
@@ -276,6 +314,7 @@ export const SupportInstitutions: React.FC = () => {
               {selectedKey === 'pc_por_elas' && <PcscLogo className="w-full h-full" />}
               {selectedKey === 'pm_cidada' && <PmscLogo className="w-full h-full" />}
               {selectedKey === 'ceav' && <CeavLogo className="w-full h-full" />}
+              {selectedKey === 'mpt' && <MptLogo className="w-full h-full" />}
             </div>
 
             <div className="space-y-1">
@@ -290,6 +329,20 @@ export const SupportInstitutions: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {activeInst.primaryActionLabel && (
+              <a
+                href={activeInst.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={activeInst.primaryActionAriaLabel || activeInst.primaryActionLabel}
+                className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+              >
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                <span>{activeInst.primaryActionLabel}</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+
             {selectedKey === 'ceav' && (
               <a
                 href="https://vc2.tjsc.jus.br/balcao-ceav"
@@ -306,7 +359,16 @@ export const SupportInstitutions: React.FC = () => {
             {activeInst.phoneClean && (
               <a
                 href={`tel:${activeInst.phoneClean}`}
-                className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                aria-label={
+                  activeInst.phoneLabel
+                    ? `Ligar para ${activeInst.phoneLabel}: ${activeInst.phone}`
+                    : `Ligar para ${activeInst.shortName}: ${activeInst.phone}`
+                }
+                className={`min-h-[44px] px-4 py-2 font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors ${
+                  activeInst.primaryActionLabel
+                    ? 'bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461]'
+                    : 'bg-[#6d4c82] hover:bg-[#593c6b] text-white'
+                }`}
               >
                 <PhoneCall className="w-4 h-4" aria-hidden="true" />
                 <span>Ligar</span>
@@ -325,7 +387,7 @@ export const SupportInstitutions: React.FC = () => {
               </a>
             )}
 
-            {activeInst.website && selectedKey !== 'ceav' && (
+            {activeInst.website && selectedKey !== 'ceav' && !activeInst.primaryActionLabel && (
               <a
                 href={activeInst.website}
                 target="_blank"
@@ -379,7 +441,9 @@ export const SupportInstitutions: React.FC = () => {
               </h4>
 
               <div className="space-y-1">
-                <span className="text-xs text-[#5a4e66] block">Telefone</span>
+                <span className="text-xs text-[#5a4e66] block">
+                  {activeInst.phoneLabel || 'Telefone'}
+                </span>
                 <a href={`tel:${activeInst.phoneClean}`} className="text-[#261d2e] font-semibold hover:text-[#6d4c82] inline-flex items-center gap-2">
                   <PhoneCall className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
                   <span>{activeInst.phone}</span>
@@ -401,13 +465,15 @@ export const SupportInstitutions: React.FC = () => {
                 </div>
               )}
 
-              <div className="space-y-1">
-                <span className="text-xs text-[#5a4e66] block">E-mail</span>
-                <a href={`mailto:${activeInst.email}`} className="text-[#4f3461] underline inline-flex items-center gap-2 break-all">
-                  <Mail className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
-                  <span>{activeInst.email}</span>
-                </a>
-              </div>
+              {activeInst.email && (
+                <div className="space-y-1">
+                  <span className="text-xs text-[#5a4e66] block">E-mail</span>
+                  <a href={`mailto:${activeInst.email}`} className="text-[#4f3461] underline inline-flex items-center gap-2 break-all">
+                    <Mail className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                    <span>{activeInst.email}</span>
+                  </a>
+                </div>
+              )}
 
               <div className="space-y-1">
                 <span className="text-xs text-[#5a4e66] block">Horário</span>
@@ -417,13 +483,15 @@ export const SupportInstitutions: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <span className="text-xs text-[#5a4e66] block">Endereço de referência</span>
-                <div className="flex items-start gap-2 text-[#493d54] text-xs sm:text-sm">
-                  <MapPin className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{activeInst.address}</span>
+              {activeInst.address && (
+                <div className="space-y-1">
+                  <span className="text-xs text-[#5a4e66] block">Endereço de referência</span>
+                  <div className="flex items-start gap-2 text-[#493d54] text-xs sm:text-sm">
+                    <MapPin className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{activeInst.address}</span>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {activeInst.appDownloadUrl && (
                 <div className="pt-2 border-t border-[#efe9f4]">
