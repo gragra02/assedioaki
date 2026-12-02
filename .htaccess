@@ -1,0 +1,42 @@
+# AssédioAki — Configuração Apache / LiteSpeed (Hostinger)
+
+# Desabilitar listagem de diretórios
+Options -Indexes
+
+# Bloquear acesso direto a arquivos ocultos (.env, .git, etc.), exceto .well-known (SSL)
+<FilesMatch "^\.(?!well-known)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Cabeçalhos de Segurança HTTP
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), geolocation=(self)"
+</IfModule>
+
+# Roteamento SPA (React / Vite) e redirecionamento HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forçar HTTPS quando publicado em domínio com SSL
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Entregar arquivos e pastas reais diretamente
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Redirecionar rotas da SPA para index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
