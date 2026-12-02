@@ -3,8 +3,7 @@ import { User } from '../types';
 import { Lock, Mail, User as UserIcon, X, Check, AlertTriangle } from 'lucide-react';
 import {
   verifyAdminCredentials,
-  createAdminUser,
-  getAdminConfig,
+  isOfficialAdminEmail,
   isUserBlocked,
   saveRegisteredUser
 } from '../lib/adminAuth';
@@ -76,6 +75,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [declarationChecked, setDeclarationChecked] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
   const [isLoadingGoogle, setIsLoadingGoogle] = useState(false);
+  const [isSubmittingAuth, setIsSubmittingAuth] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -162,13 +162,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 return;
               }
 
+              const googleRole = isOfficialAdminEmail(userEmail) ? 'admin' : 'user';
               const googleUser: User = {
                 id: profile.sub ? `usr-google-${profile.sub}` : `usr-google-${Date.now()}`,
                 name: profile.name || userEmail.split('@')[0] || 'Usuária Google',
                 email: userEmail,
                 avatar: profile.picture || undefined,
                 isAnonymous: false,
-                role: 'user',
+                role: googleRole,
                 declarationAcceptedAt: new Date().toISOString(),
                 authProvider: 'google'
               };
@@ -205,29 +206,35 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
 
     if (tab === 'login') {
-      const adminCfg = getAdminConfig();
       const normalizedInput = email.trim().toLowerCase();
       const isAdminAttempt =
-        normalizedInput === adminCfg.email.trim().toLowerCase() ||
-        normalizedInput === 'admin@assedioaki.com.br' ||
-        normalizedInput === 'admin';
+        isOfficialAdminEmail(normalizedInput) || normalizedInput === 'admin';
 
       if (isAdminAttempt) {
-        if (verifyAdminCredentials(email, password)) {
-          const adminUser = createAdminUser();
-          addAccessLog('Login de Administrador Efetuado com Sucesso', adminUser.name, adminUser.email, 'admin');
-          onLoginSuccess(adminUser);
-          onClose();
-          return;
-        } else {
-          setAuthError('E-mail ou senha de administrador incorretos.');
-          return;
+        setIsSubmittingAuth(true);
+        try {
+          const result = await verifyAdminCredentials(normalizedInput, password);
+          if (result.success && result.user) {
+            await addAccessLog(
+              'Login de Administrador Efetuado com Sucesso',
+              result.user.name,
+              result.user.email,
+              'admin'
+            );
+            onLoginSuccess(result.user);
+            onClose();
+          } else {
+            setAuthError(result.message || 'E-mail ou senha de administrador incorretos.');
+          }
+        } finally {
+          setIsSubmittingAuth(false);
         }
+        return;
       }
 
       if (isUserBlocked(email)) {
@@ -250,6 +257,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       onLoginSuccess(loggedUser);
     } else if (tab === 'register') {
       if (!declarationChecked) return;
+      if (isOfficialAdminEmail(email) || email.trim().toLowerCase() === 'admin') {
+        setAuthError('Este endereço de e-mail é reservado à administração.');
+        return;
+      }
       const newUser: User = {
         id: 'usr-reg-' + Date.now(),
         name: name || 'Usuária Assédio Aki',
@@ -458,10 +469,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <button
               type="submit"
-              disabled={tab === 'register' && !declarationChecked}
+              disabled={(tab === 'register' && !declarationChecked) || isSubmittingAuth}
               className="w-full min-h-[44px] py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer disabled:opacity-50"
             >
-              {tab === 'login' ? 'Entrar' : 'Criar perfil local'}
+              {isSubmittingAuth
+                ? 'Verificando acesso...'
+                : tab === 'login'
+                ? 'Entrar'
+                : 'Criar perfil local'}
             </button>
           </form>
         ) : (

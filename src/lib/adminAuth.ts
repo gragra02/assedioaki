@@ -2,21 +2,24 @@ import { User } from '../types';
 import { supabase } from './supabase';
 import { addAccessLog } from './accessLogs';
 
-const ADMIN_STORAGE_KEY = 'assedioaki_admin_config';
+const LEGACY_ADMIN_STORAGE_KEY = 'assedioaki_admin_config';
 
-export interface AdminConfig {
-  email: string;
-  password: string; // Senha padrão: admin123
-  name: string;
-  updatedAt: string;
-}
+export const OFFICIAL_ADMIN_EMAILS = new Set([
+  'admin@assedioaki.com.br',
+  'contato@assedioaki.com.br'
+]);
 
-const DEFAULT_ADMIN: AdminConfig = {
-  email: 'admin@assedioaki.com.br',
-  password: 'admin123',
-  name: 'Administrador Geral SC',
-  updatedAt: new Date().toISOString()
+export const isOfficialAdminEmail = (email?: string | null): boolean => {
+  const normalized = (email || '').trim().toLowerCase();
+  return OFFICIAL_ADMIN_EMAILS.has(normalized);
 };
+
+// Purge any legacy client-side plaintext admin config from older builds
+try {
+  localStorage.removeItem(LEGACY_ADMIN_STORAGE_KEY);
+} catch {
+  // ignore storage restrictions
+}
 
 const INITIAL_USERS: User[] = [
   {
@@ -54,64 +57,124 @@ const INITIAL_USERS: User[] = [
   }
 ];
 
-export const getAdminConfig = (): AdminConfig => {
-  try {
-    const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as AdminConfig;
-      if (parsed.email === 'admin@assedioaki.sc.gov.br') {
-        parsed.email = 'admin@assedioaki.com.br';
-      }
-      return parsed;
-    }
-  } catch (err) {
-    console.error('Erro ao ler admin config:', err);
+export const verifyAdminCredentials = async (
+  emailInput: string,
+  passwordInput: string
+): Promise<{ success: boolean; user?: User; message?: string }> => {
+  const normalizedInput = emailInput.trim().toLowerCase();
+  const targetEmail =
+    normalizedInput === 'admin' ? 'admin@assedioaki.com.br' : normalizedInput;
+
+  if (!isOfficialAdminEmail(targetEmail)) {
+    return {
+      success: false,
+      message: 'E-mail ou senha de administrador incorretos.'
+    };
   }
-  return DEFAULT_ADMIN;
-};
 
-export const saveAdminConfig = (cfg: AdminConfig): void => {
-  try {
-    localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(cfg));
-  } catch (err) {
-    console.error('Erro ao salvar admin config:', err);
+  if (!supabase) {
+    return {
+      success: false,
+      message: 'Serviço de autenticação indisponível no momento.'
+    };
   }
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: targetEmail,
+    password: passwordInput
+  });
+
+  if (error || !data?.user) {
+    await addAccessLog(
+      `Tentativa de Login Administrativo Recusada (${targetEmail})`,
+      'Tentativa Admin',
+      targetEmail,
+      'admin',
+      'bloqueado'
+    );
+    return {
+      success: false,
+      message: 'E-mail ou senha de administrador incorretos.'
+    };
+  }
+
+  const adminUser: User = {
+    id: data.user.id,
+    name:
+      data.user.user_metadata?.full_name ||
+      data.user.user_metadata?.name ||
+      'Administrador Geral SC',
+    email: data.user.email || targetEmail,
+    isAnonymous: false,
+    role: 'admin',
+    authProvider: 'email',
+    declarationAcceptedAt: new Date().toISOString(),
+    createdAt: data.user.created_at || new Date().toISOString(),
+    status: 'ativo'
+  };
+
+  await saveRegisteredUser(adminUser);
+  return { success: true, user: adminUser };
 };
 
-export const verifyAdminCredentials = (emailInput: string, passwordInput: string): boolean => {
-  const current = getAdminConfig();
-  const normalizedEmail = emailInput.trim().toLowerCase();
-  const adminEmail = current.email.trim().toLowerCase();
-  
-  const isEmailMatch = normalizedEmail === adminEmail || normalizedEmail === 'admin' || normalizedEmail === 'admin@assedioaki.com.br';
-  const isPassMatch = passwordInput === current.password;
-  
-  return isEmailMatch && isPassMatch;
-};
-
-export const changeAdminPassword = (
+export const changeAdminPassword = async (
   currentPasswordInput: string,
-  newPasswordInput: string
-): { success: boolean; message: string } => {
-  const current = getAdminConfig();
-
-  if (currentPasswordInput !== current.password) {
-    return { success: false, message: 'A senha atual informada está incorreta.' };
+  newPasswordInput: string,
+  adminEmailInput?: string | null
+): Promise<{ success: boolean; message: string }> => {
+  if (!supabase) {
+    return {
+      success: false,
+      message: 'Conexão com o servidor Supabase indisponível.'
+    };
   }
 
   if (!newPasswordInput || newPasswordInput.trim().length < 6) {
-    return { success: false, message: 'A nova senha deve possuir no mínimo 6 caracteres.' };
+    return {
+      success: false,
+      message: 'A nova senha deve possuir no mínimo 6 caracteres.'
+    };
   }
 
-  const updated: AdminConfig = {
-    ...current,
-    password: newPasswordInput.trim(),
-    updatedAt: new Date().toISOString()
-  };
+  const emailToVerify = (adminEmailInput || 'admin@assedioaki.com.br')
+    .trim()
+    .toLowerCase();
 
-  saveAdminConfig(updated);
-  addAccessLog('Alteração de Senha do Administrador Realizada com Sucesso', current.name, current.email, 'admin', 'sucesso');
-  return { success: true, message: 'Senha de administrador alterada com sucesso.' };
+  // Re-authenticate current password on Supabase server before updating
+  const { error: verifyError } = await supabase.auth.signInWithPassword({
+    email: emailToVerify,
+    password: currentPasswordInput
+  });
+
+  if (verifyError) {
+    return {
+      success: false,
+      message: 'A senha atual informada está incorreta.'
+    };
+  }
+
+  const { error: updateError } = await supabase.auth.updateUser({
+    password: newPasswordInput.trim()
+  });
+
+  if (updateError) {
+    return {
+      success: false,
+      message: 'Não foi possível atualizar a senha no servidor. Tente uma senha mais forte.'
+    };
+  }
+
+  await addAccessLog(
+    'Alteração de Senha do Administrador Realizada no Servidor',
+    'Administrador Geral SC',
+    emailToVerify,
+    'admin',
+    'sucesso'
+  );
+  return {
+    success: true,
+    message: 'Senha de administrador atualizada com segurança no servidor!'
+  };
 };
 
 export const getRegisteredUsers = (): User[] => {
@@ -127,8 +190,10 @@ export const getRegisteredUsers = (): User[] => {
 
 export const saveRegisteredUser = async (user: User): Promise<void> => {
   const current = getRegisteredUsers();
-  const existingIndex = current.findIndex(u => u.email.toLowerCase() === user.email.toLowerCase());
-  
+  const existingIndex = current.findIndex(
+    (u) => u.email.toLowerCase() === user.email.toLowerCase()
+  );
+
   let updated: User[];
   if (existingIndex >= 0) {
     updated = [...current];
@@ -163,7 +228,7 @@ export const saveRegisteredUser = async (user: User): Promise<void> => {
 
 export const toggleUserBlockStatus = async (userId: string): Promise<User[]> => {
   const current = getRegisteredUsers();
-  const updated = current.map(u => {
+  const updated = current.map((u) => {
     if (u.id === userId) {
       const newStatus = u.status === 'bloqueado' ? 'ativo' : 'bloqueado';
       const modified = { ...u, status: newStatus as 'ativo' | 'bloqueado' };
@@ -183,7 +248,7 @@ export const toggleUserBlockStatus = async (userId: string): Promise<User[]> => 
 
 export const deleteUserById = async (userId: string): Promise<User[]> => {
   const current = getRegisteredUsers();
-  const updated = current.filter(u => u.id !== userId);
+  const updated = current.filter((u) => u.id !== userId);
   try {
     localStorage.setItem('assedioaki_db_users', JSON.stringify(updated));
   } catch {}
@@ -196,23 +261,6 @@ export const deleteUserById = async (userId: string): Promise<User[]> => {
 
 export const isUserBlocked = (email: string): boolean => {
   const users = getRegisteredUsers();
-  const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  const found = users.find((u) => u.email.toLowerCase() === email.toLowerCase());
   return found?.status === 'bloqueado';
-};
-
-export const createAdminUser = (): User => {
-  const adminCfg = getAdminConfig();
-  const adminUser: User = {
-    id: 'usr-admin-master',
-    name: adminCfg.name,
-    email: adminCfg.email,
-    isAnonymous: false,
-    role: 'admin',
-    authProvider: 'email',
-    declarationAcceptedAt: new Date().toISOString(),
-    createdAt: new Date().toISOString(),
-    status: 'ativo'
-  };
-  saveRegisteredUser(adminUser);
-  return adminUser;
 };

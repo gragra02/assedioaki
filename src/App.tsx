@@ -19,7 +19,7 @@ import {
 } from './types';
 import { supabase, mapDbRowToReport, mapReportToDbRow } from './lib/supabase';
 import { addAccessLog } from './lib/accessLogs';
-import { saveRegisteredUser, isUserBlocked } from './lib/adminAuth';
+import { saveRegisteredUser, isUserBlocked, isOfficialAdminEmail } from './lib/adminAuth';
 import appLogo from './assets/logo.jpg';
 
 const VALID_SECTIONS: NavSection[] = [
@@ -123,19 +123,20 @@ export default function App() {
         await supabase.auth.signOut();
         return;
       }
+      const isAdmin = isOfficialAdminEmail(sessionUser.email);
+      const isGoogleProvider = sessionUser.app_metadata?.provider === 'google';
       const mappedUser: User = {
         id: sessionUser.id,
         name:
           sessionUser.user_metadata?.full_name ||
           sessionUser.user_metadata?.name ||
-          sessionUser.email.split('@')[0] ||
-          'Usuária Gmail',
+          (isAdmin ? 'Administrador Geral SC' : sessionUser.email.split('@')[0] || 'Usuária'),
         email: sessionUser.email,
         avatar: sessionUser.user_metadata?.avatar_url || undefined,
         isAnonymous: false,
-        role: 'user',
+        role: isAdmin ? 'admin' : 'user',
         declarationAcceptedAt: new Date().toISOString(),
-        authProvider: 'google'
+        authProvider: isGoogleProvider ? 'google' : 'email'
       };
       setUser(mappedUser);
       await saveRegisteredUser(mappedUser);
@@ -150,12 +151,17 @@ export default function App() {
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_IN' && session?.user) {
         applySupabaseSessionUser(session.user);
-        addAccessLog(
-          'Autenticação com Gmail / Google Realizada',
-          session.user.user_metadata?.full_name || session.user.email || 'Usuária Gmail',
-          session.user.email,
-          'user'
-        );
+        const role = isOfficialAdminEmail(session.user.email) ? 'admin' : 'user';
+        if (session.user.app_metadata?.provider === 'google') {
+          addAccessLog(
+            role === 'admin'
+              ? 'Login Administrativo com Google Realizado'
+              : 'Autenticação com Gmail / Google Realizada',
+            session.user.user_metadata?.full_name || session.user.email || 'Usuária Google',
+            session.user.email,
+            role
+          );
+        }
       } else if (event === 'SIGNED_OUT') {
         setUser(null);
       }

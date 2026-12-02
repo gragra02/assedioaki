@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Report, ReportComment, User, AccessLog } from '../types';
 import { 
-  getAdminConfig, changeAdminPassword, getRegisteredUsers, deleteUserById, toggleUserBlockStatus 
+  changeAdminPassword, getRegisteredUsers, deleteUserById, toggleUserBlockStatus 
 } from '../lib/adminAuth';
 import { 
   getAccessLogs, exportAccessLogsToCSV, clearAccessLogs, getSystemTimeZone, getClientIp, addAccessLog 
@@ -134,7 +134,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
   if (!isOpen) return null;
 
   // Handle password change
-  const handleChangePasswordSubmit = (e: React.FormEvent) => {
+  const handleChangePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPasswordFeedback(null);
 
@@ -143,7 +143,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
       return;
     }
 
-    const result = changeAdminPassword(currentPassword, newPassword);
+    const result = await changeAdminPassword(currentPassword, newPassword, currentUser?.email);
     if (result.success) {
       setPasswordFeedback({ type: 'success', message: result.message });
       setCurrentPassword('');
@@ -727,7 +727,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     <span>Conta Administrativa</span>
                   </div>
                   <p className="text-[11px] text-purple-900/90 leading-relaxed">
-                    E-mail do Administrador: <strong className="text-purple-950">admin@assedioaki.com.br</strong>
+                    Conta autenticada: <strong className="text-purple-950">{currentUser?.email || 'admin@assedioaki.com.br'}</strong>
+                    {currentUser?.authProvider === 'google' && (
+                      <span className="block mt-0.5">
+                        Você entrou via Google SSO (protegido pela senha da sua Conta Google).
+                      </span>
+                    )}
                   </p>
                 </div>
 
