@@ -8,8 +8,11 @@ import {
   quantizeCoordinate,
   sanitizeLocationForPrivacy,
   clusterReportsByProximity,
-  isDemoExampleReport
+  REMOVED_EXAMPLE_REPORT_IDS,
+  isRemovedExampleReportId,
+  filterOutExampleReports
 } from './geo';
+import { getAccessLogs } from './accessLogs';
 import { Report, SupportCenter } from '../types';
 
 const sampleCenters: SupportCenter[] = [
@@ -156,6 +159,24 @@ test('clusterReportsByProximity groups nearby incidents and flags single-report 
   assert.equal(flnCluster.isSingleGeneralized, false);
   assert.ok(isolatedCluster);
   assert.equal(isolatedCluster.isSingleGeneralized, true);
-  assert.equal(isDemoExampleReport(isolatedCluster.reports[0]), true);
-  assert.equal(isDemoExampleReport(flnCluster.reports[0]), false);
+  assert.deepEqual(clusterReportsByProximity([]), []);
+});
+
+test('filterOutExampleReports discards all 10 removed fictional example report IDs from cache', () => {
+  assert.equal(REMOVED_EXAMPLE_REPORT_IDS.size, 10);
+
+  const cachedItems = [
+    ...Array.from(REMOVED_EXAMPLE_REPORT_IDS, (id) => ({ id, title: 'Exemplo fictício' })),
+    { id: 'ASK-2026-30956', title: 'Relato real da usuária' }
+  ];
+
+  const filtered = filterOutExampleReports(cachedItems);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].id, 'ASK-2026-30956');
+  assert.equal(isRemovedExampleReportId('ASK-2026-90412'), true);
+  assert.equal(isRemovedExampleReportId('ASK-2026-30956'), false);
+});
+
+test('getAccessLogs returns empty array instead of fictional INITIAL_LOGS when storage is empty', () => {
+  assert.deepEqual(getAccessLogs(), []);
 });

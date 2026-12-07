@@ -1515,10 +1515,14 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             {filteredReports.length === 0 ? (
               <div className="p-5 text-center bg-[#faf8fb] rounded-xl border border-dashed border-[#ddd1ea] text-[#5a4e66] space-y-3">
                 <p className="text-sm font-semibold text-[#261d2e]">
-                  Não encontramos relatos com os filtros escolhidos.
+                  {reports.length === 0
+                    ? 'Ainda não há relatos registrados no mapa.'
+                    : 'Não encontramos relatos com os filtros escolhidos.'}
                 </p>
                 <p className="text-xs text-[#5a4e66] leading-relaxed">
-                  Se quiser, você pode contar o que aconteceu usando um ponto aproximado e sem se identificar.
+                  {reports.length === 0
+                    ? 'Este espaço é seguro e acolhedor. Se quiser, você pode registrar o primeiro relato usando um ponto aproximado e sem precisar se identificar.'
+                    : 'Se quiser, você pode contar o que aconteceu usando um ponto aproximado e sem se identificar.'}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                   {onOpenNewReport && (
@@ -2526,6 +2530,18 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               </div>
             )}
           </div>
+
+          {/* Welcoming non-blocking notice on map when there are no report pins to display */}
+          {mode === 'heatmap' && filteredReports.filter((r) => !r.hideLocation).length === 0 && (
+            <div className="absolute bottom-3 left-3 right-14 sm:right-auto z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-[#e6dfee] text-xs text-[#493d54] shadow-xs max-w-sm pointer-events-none flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+              <span className="leading-snug">
+                {reports.length === 0
+                  ? 'Ainda não há relatos marcados no mapa. As delegacias da mulher e hospitais 24h de SC seguem visíveis.'
+                  : 'Nenhum relato com localização visível para os filtros atuais. As unidades de apoio seguem no mapa.'}
+              </span>
+            </div>
+          )}
 
           {/* Quick GPS, Fullscreen & Map Actions Floating on Canvas */}
           <div className="absolute top-3 right-3 z-20 flex flex-col gap-1.5">

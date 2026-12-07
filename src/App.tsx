@@ -11,7 +11,8 @@ import { SupportNetwork } from './components/SupportNetwork';
 import { SupportInstitutions } from './components/SupportInstitutions';
 import { FloatingHelpButton } from './components/FloatingHelpButton';
 import { SafeSpaceDeclarationModal } from './components/SafeSpaceDeclarationModal';
-import { INITIAL_REPORTS, SUPPORT_CENTERS } from './lib/initialData';
+import { SUPPORT_CENTERS } from './lib/initialData';
+import { filterOutExampleReports, isRemovedExampleReportId } from './lib/geo';
 import {
   Report,
   User,
@@ -92,35 +93,16 @@ export default function App() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          if (parsed.some((r: any) => r.state !== 'SC')) {
-            return INITIAL_REPORTS;
-          }
-          const existingIds = new Set(parsed.map((r: any) => r.id));
-          const missing = INITIAL_REPORTS.filter((r) => !existingIds.has(r.id));
-          const merged = parsed.map((r: any) => {
-            const initialMatch = INITIAL_REPORTS.find((init) => init.id === r.id);
-            if (initialMatch) {
-              return {
-                ...initialMatch,
-                accessKey: '',
-                comments:
-                  r.comments && r.comments.length > 0 ? r.comments : initialMatch.comments
-              };
-            }
-            return sanitizeReportForLocalCache(r as Report);
-          });
-          return [
-            ...merged,
-            ...missing.map((ir) => ({ ...ir, accessKey: '' }))
-          ];
+        if (Array.isArray(parsed)) {
+          return filterOutExampleReports(parsed)
+            .filter((r: any) => !r.state || r.state === 'SC')
+            .map((r: any) => sanitizeReportForLocalCache(r as Report));
         }
-        return INITIAL_REPORTS;
       } catch {
-        return INITIAL_REPORTS;
+        return [];
       }
     }
-    return INITIAL_REPORTS;
+    return [];
   });
 
   const [selectedTrackId, setSelectedTrackId] = useState<string>('');
@@ -129,7 +111,9 @@ export default function App() {
       const saved = localStorage.getItem('assedioaki_my_report_ids');
       if (saved) {
         const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed)
+          ? parsed.filter((id) => typeof id === 'string' && !isRemovedExampleReportId(id))
+          : [];
       }
     } catch {
       // Ignore parse errors
@@ -281,20 +265,6 @@ export default function App() {
                 timeZone: c.time_zone
               }));
             const baseMapped = mapDbRowToReport(row, rowComments);
-            const initialDemo = INITIAL_REPORTS.find((ir) => ir.id === row.id);
-            if (initialDemo) {
-              return {
-                ...baseMapped,
-                isOnlineStalking: initialDemo.isOnlineStalking,
-                socialPlatform: initialDemo.socialPlatform,
-                socialPlatforms: initialDemo.socialPlatforms,
-                socialPlatformOther: initialDemo.socialPlatformOther,
-                aggressorProfile: initialDemo.aggressorProfile,
-                hasLocationOffset: initialDemo.hasLocationOffset,
-                locationOffsetMeters: initialDemo.locationOffsetMeters,
-                hideLocation: baseMapped.hideLocation ?? initialDemo.hideLocation
-              };
-            }
             if (currentMyIds.has(row.id)) {
               return {
                 ...baseMapped,
@@ -303,11 +273,7 @@ export default function App() {
             }
             return baseMapped;
           });
-          const mappedIds = new Set(mappedReports.map((r) => r.id));
-          const missingInitial = INITIAL_REPORTS.filter((ir) => !mappedIds.has(ir.id)).map(
-            (ir) => ({ ...ir, accessKey: '' })
-          );
-          setReports([...mappedReports, ...missingInitial]);
+          setReports(mappedReports);
         }
       } catch (err) {
         console.error('Erro na sincronização inicial com Supabase:', err);

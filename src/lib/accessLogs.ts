@@ -19,44 +19,21 @@ export const getClientIp = (): string => {
   return 'Local (dispositivo)';
 };
 
-const INITIAL_LOGS: AccessLog[] = [
-  {
-    id: 'log-101',
-    timestamp: '2026-10-03T18:15:20.000Z',
-    userName: 'Administrador Geral SC',
-    userEmail: 'admin@assedioaki.com.br',
-    userRole: 'admin',
-    action: 'Autenticação com Sucesso no Painel Administrativo',
-    ip: '177.136.241.102',
-    timeZone: 'America/Sao_Paulo (UTC-3)',
-    location: 'Florianópolis, SC - Brasil',
-    device: 'Desktop Chrome / Windows 11',
-    status: 'sucesso'
-  },
-  {
-    id: 'log-102',
-    timestamp: '2026-10-03T17:40:11.000Z',
-    userName: 'Usuária Anônima (ASK-89412)',
-    userEmail: 'anonimo@assedioaki.com.br',
-    userRole: 'anonymous',
-    action: 'Registro de Nova Denúncia Anônima com Criptografia SHA-256',
-    ip: '201.86.194.55',
-    timeZone: 'America/Sao_Paulo (UTC-3)',
-    location: 'Joinville, SC - Brasil',
-    device: 'Mobile Safari / iOS 17.5',
-    status: 'sucesso'
-  }
-];
+const REMOVED_EXAMPLE_LOG_IDS = new Set(['log-101', 'log-102']);
 
 export const getAccessLogs = (): AccessLog[] => {
   try {
     const raw = localStorage.getItem(LOGS_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed)) {
+        return parsed.filter(
+          (item: AccessLog) => Boolean(item?.id) && !REMOVED_EXAMPLE_LOG_IDS.has(item.id)
+        );
+      }
     }
   } catch {}
-  return INITIAL_LOGS;
+  return [];
 };
 
 export const addAccessLog = async (

@@ -238,7 +238,7 @@ export function clusterReportsByProximity(
   return clusters;
 }
 
-export const INITIAL_DEMO_REPORT_IDS = new Set([
+export const REMOVED_EXAMPLE_REPORT_IDS = new Set([
   'ASK-2026-66520',
   'ASK-2026-90412',
   'ASK-2026-77319',
@@ -251,8 +251,12 @@ export const INITIAL_DEMO_REPORT_IDS = new Set([
   'ASK-2026-62918'
 ]);
 
-export function isDemoExampleReport(report: Report): boolean {
-  return INITIAL_DEMO_REPORT_IDS.has(report.id);
+export function isRemovedExampleReportId(id: string | null | undefined): boolean {
+  return Boolean(id && REMOVED_EXAMPLE_REPORT_IDS.has(id));
+}
+
+export function filterOutExampleReports<T extends { id?: string | null }>(items: T[]): T[] {
+  return items.filter((item) => Boolean(item?.id) && !isRemovedExampleReportId(item.id));
 }
 
 /**
