@@ -21,6 +21,7 @@ import {
 import { SC_CITY_COORDINATES_MAP, SC_CITIES_NAMES } from '../lib/scCities';
 import { LocationPrivacyModal } from './LocationPrivacyModal';
 import { supabase } from '../lib/supabase';
+import { escapeHtml } from '../lib/escapeHtml';
 
 interface NearbyReportRpcRow {
   id: string;
@@ -167,6 +168,22 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const [isMapFullscreen, setIsMapFullscreen] = useState<boolean>(false);
   const nearestTargetRef = useRef<'both' | 'delegacia' | 'hospital'>(nearestTarget);
   nearestTargetRef.current = nearestTarget;
+  const reportsRef = useRef<Report[]>(reports);
+  reportsRef.current = reports;
+
+  const openReportDetailsAndScroll = (reportId: string) => {
+    const rep = reportsRef.current.find((r) => r.id === reportId);
+    if (rep) {
+      setSelectedReport(rep);
+      setSelectedCenter(null);
+      setTimeout(() => {
+        const el = document.getElementById('report-inspector-card');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 60);
+    }
+  };
 
   // Nearby occurrences via Supabase RPC ('nearby_reports')
   const [nearbyRadiusM, setNearbyRadiusM] = useState<500 | 1000 | 5000>(1000);
@@ -348,26 +365,6 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
     return () => clearTimeout(timer);
   }, [focusedReportRequest, reports]);
-
-  // Handler para o botão "Ver detalhes" no popup do mapa
-  useEffect(() => {
-    (window as any).__abrirDetalhesOcorrencia = (reportId: string) => {
-      const rep = reports.find(r => r.id === reportId);
-      if (rep) {
-        setSelectedReport(rep);
-        setSelectedCenter(null);
-        setTimeout(() => {
-          const el = document.getElementById('report-inspector-card');
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        }, 60);
-      }
-    };
-    return () => {
-      delete (window as any).__abrirDetalhesOcorrencia;
-    };
-  }, [reports]);
 
   // Filter support centers / delegacias / hospitais
   const filteredCenters = useMemo(() => {
@@ -798,33 +795,45 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       const marker = L.marker([cluster.lat, cluster.lng], { icon: customIcon });
 
       const report = cluster.reports[0];
-      const tipoViolencia = getTipoViolenciaPt(report.category);
-      const tipoLocal = getTipoLocalPt(report.locationType, report.address);
-      const dataHora = formatarDataHoraPt(report.dateTime, report.periodOfDay);
+      const tipoViolencia = escapeHtml(getTipoViolenciaPt(report.category));
+      const tipoLocal = escapeHtml(getTipoLocalPt(report.locationType, report.address));
+      const reportCity = escapeHtml(report.city);
+      const dataHora = escapeHtml(formatarDataHoraPt(report.dateTime, report.periodOfDay));
 
-      const popupHtml = `
-        <div style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12.5px; line-height: 1.5; color: #261d2e; padding: 4px 2px; min-width: 240px;">
-          <div style="margin-bottom: 6px; border-bottom: 1px solid #efe9f4; padding-bottom: 5px;">
-            <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">O que aconteceu</span><br/>
-            <strong style="color: #4f3461; font-size: 13px; font-weight: 700;">${tipoViolencia}</strong>
-          </div>
-          <div style="margin-bottom: 6px;">
-            <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Onde foi (aproximado)</span><br/>
-            <strong style="color: #261d2e; font-weight: 600;">${tipoLocal}, ${report.city}</strong>
-          </div>
-          <div style="margin-bottom: 8px;">
-            <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Quando foi</span><br/>
-            <strong style="color: #261d2e; font-weight: 600;">${dataHora}</strong>
-          </div>
-          <div style="padding-top: 5px; border-top: 1px solid #efe9f4;">
-            <button onclick="window.__abrirDetalhesOcorrencia && window.__abrirDetalhesOcorrencia('${report.id}')" style="width: 100%; background: #6d4c82; color: #ffffff; font-weight: 600; font-size: 12px; padding: 7px 12px; border-radius: 10px; border: none; cursor: pointer; text-align: center; display: block;">
-              Ver detalhes →
-            </button>
-          </div>
+      const popupContainer = document.createElement('div');
+      popupContainer.style.cssText =
+        "font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12.5px; line-height: 1.5; color: #261d2e; padding: 4px 2px; min-width: 240px;";
+      popupContainer.innerHTML = `
+        <div style="margin-bottom: 6px; border-bottom: 1px solid #efe9f4; padding-bottom: 5px;">
+          <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">O que aconteceu</span><br/>
+          <strong style="color: #4f3461; font-size: 13px; font-weight: 700;">${tipoViolencia}</strong>
+        </div>
+        <div style="margin-bottom: 6px;">
+          <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Onde foi (aproximado)</span><br/>
+          <strong style="color: #261d2e; font-weight: 600;">${tipoLocal}, ${reportCity}</strong>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Quando foi</span><br/>
+          <strong style="color: #261d2e; font-weight: 600;">${dataHora}</strong>
         </div>
       `;
 
-      marker.bindPopup(popupHtml, {
+      const actionWrap = document.createElement('div');
+      actionWrap.style.cssText = 'padding-top: 5px; border-top: 1px solid #efe9f4;';
+
+      const detailsButton = document.createElement('button');
+      detailsButton.type = 'button';
+      detailsButton.textContent = 'Ver detalhes →';
+      detailsButton.style.cssText =
+        'width: 100%; background: #6d4c82; color: #ffffff; font-weight: 600; font-size: 12px; padding: 7px 12px; border-radius: 10px; border: none; cursor: pointer; text-align: center; display: block;';
+      detailsButton.addEventListener('click', () => {
+        openReportDetailsAndScroll(report.id);
+      });
+
+      actionWrap.appendChild(detailsButton);
+      popupContainer.appendChild(actionWrap);
+
+      marker.bindPopup(popupContainer, {
         offset: [0, -size / 2],
         maxWidth: 320,
         className: 'occurrence-popup'
@@ -845,23 +854,29 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       if (cluster.count === 1) {
         const report = cluster.reports[0];
-        const categoryLabel = getTipoViolenciaPt(report.category);
+        const categoryLabel = escapeHtml(getTipoViolenciaPt(report.category));
+        const safeTitle = escapeHtml(report.title);
+        const safeAddress = escapeHtml(report.address);
+        const safeCity = escapeHtml(report.city);
 
         marker.bindTooltip(
-          `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${report.title}</div>
+          `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${safeTitle}</div>
            <div style="font-size: 11px; color: #5a4e66; margin-top: 2px;">
              <span style="font-weight: 700; color: ${color};">● 1 relato</span> · ${categoryLabel} · ${formatRiskLabel(report.riskLevel)}
            </div>
-           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${report.address}, ${report.city}</div>`,
+           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${safeAddress}, ${safeCity}</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
       } else {
+        const safeClusterAddress = escapeHtml(cluster.address);
+        const safeClusterCity = escapeHtml(cluster.city);
+
         marker.bindTooltip(
           `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${cluster.count} relatos nesta área aproximada</div>
            <div style="font-size: 11px; color: ${color}; font-weight: 600; margin-top: 2px;">
              Nível mais alto: ${formatRiskLabel(cluster.highestRisk)}
            </div>
-           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${cluster.address}, ${cluster.city}</div>
+           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${safeClusterAddress}, ${safeClusterCity}</div>
            <div style="font-size: 10.5px; color: #6d4c82; font-weight: 600; margin-top: 4px;">Toque para ver os ${cluster.count} relatos</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
@@ -929,9 +944,13 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           setSelectedDeamId(center.type === 'delegacia' ? center.id : 'all');
         });
 
+        const safeCenterName = escapeHtml(center.name);
+        const safeCenterCity = escapeHtml(center.city);
+        const safeCenterState = escapeHtml(center.state);
+
         supportMarker.bindTooltip(`
-          <div style="font-weight: 600; font-size: 11.5px; color: #261d2e;">${center.name}</div>
-          <div style="font-size: 10.5px; color: #5a4e66;">${center.city} (${center.state})</div>
+          <div style="font-weight: 600; font-size: 11.5px; color: #261d2e;">${safeCenterName}</div>
+          <div style="font-size: 10.5px; color: #5a4e66;">${safeCenterCity} (${safeCenterState})</div>
         `, { direction: 'top', offset: [0, -12] });
 
         layerGroup.addLayer(supportMarker);
@@ -1127,9 +1146,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         zIndexOffset: 900
       });
 
-      const categoryLabel = getTipoViolenciaPt(item.category);
+      const categoryLabel = escapeHtml(getTipoViolenciaPt(item.category));
       const distKm = Number(item.distance_m) / 1000;
-      const distText = Number.isFinite(distKm) ? formatDistance(distKm) : '';
+      const distText = escapeHtml(Number.isFinite(distKm) ? formatDistance(distKm) : '');
+      const safeNearbyCity = escapeHtml(item.city || 'SC');
       let dateLabel = 'Data recente';
       if (item.date_time) {
         try {
@@ -1138,11 +1158,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           // keep fallback
         }
       }
+      const safeDateLabel = escapeHtml(dateLabel);
 
       marker.bindTooltip(
         `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${categoryLabel}</div>
          <div style="font-size: 11px; color: #4f3461; font-weight: 600; margin-top: 2px;">
-           ${distText ? `Aprox. ${distText} · ` : ''}${item.city || 'SC'} (${dateLabel})
+           ${distText ? `Aprox. ${distText} · ` : ''}${safeNearbyCity} (${safeDateLabel})
          </div>
          <div style="font-size: 10px; color: #5a4e66; margin-top: 2px;">Ponto aproximado para proteger quem relatou</div>`,
         { direction: 'top', offset: [0, -14] }
