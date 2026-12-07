@@ -259,7 +259,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
               id="tracker-pin"
               type="password"
               required
-              placeholder="Ex: 1234"
+              placeholder="Seu PIN"
               value={accessPin}
               onChange={(e) => setAccessPin(e.target.value)}
               className="w-full min-h-[44px] px-3.5 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e] tracking-widest font-mono"

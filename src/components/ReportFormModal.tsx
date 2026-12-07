@@ -9,6 +9,7 @@ import {
   SocialPlatformType
 } from '../types';
 import { encryptData } from '../lib/crypto';
+import { validateNewReportPin } from '../lib/pin';
 import { saveReportDraft, getReportDraft, clearReportDraft } from '../lib/draftStorage';
 import { SC_CITIES_NAMES, getCityCoordinates, findNearestCityByCoords } from '../lib/scCities';
 import { applyPrivacyRadiusOffset } from '../lib/geo';
@@ -187,8 +188,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const [witnesses, setWitnesses] = useState<string>(editingReport?.witnesses || '');
   const [riskLevel, setRiskLevel] = useState<RiskLevel>(editingReport?.riskLevel ?? 'alto');
   const [secretPin, setSecretPin] = useState<string>(
-    editingReport ? editingPin || '' : '1234'
+    editingReport ? editingPin || '' : ''
   );
+  const [pinError, setPinError] = useState<string | null>(null);
+  const pinInputRef = useRef<HTMLInputElement | null>(null);
   const [attachmentName, setAttachmentName] = useState<string>(editingReport?.attachments?.[0]?.name || '');
   const [isEncrypting, setIsEncrypting] = useState<boolean>(false);
   const [submittedReport, setSubmittedReport] = useState<Report | null>(null);
@@ -208,6 +211,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setSubmittedReport(null);
       setShowSubmittedPin(false);
       setIsPostSaveNoticeOpen(false);
+      setPinError(null);
       setSavedDraftPrompt(null);
       setIsAnonymous(editingReport.isAnonymous);
       setCategory(editingReport.category);
@@ -415,7 +419,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     setAggressorDetails(savedDraftPrompt.aggressorDetails || '');
     setWitnesses(savedDraftPrompt.witnesses || '');
     setRiskLevel(savedDraftPrompt.riskLevel || 'alto');
-    setSecretPin(savedDraftPrompt.secretPin || '1234');
+    setSecretPin('');
+    setPinError(null);
     setSavedDraftPrompt(null);
     setDraftSavedNotice('Rascunho restaurado. Você pode continuar de onde parou.');
     setTimeout(() => setDraftSavedNotice(null), 3500);
@@ -649,6 +654,17 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
+    setPinError(null);
+
+    if (!editingReport) {
+      const newPinValidationError = validateNewReportPin(secretPin);
+      if (newPinValidationError) {
+        setPinError(newPinValidationError);
+        pinInputRef.current?.focus();
+        return;
+      }
+    }
+
     setIsEncrypting(true);
 
     try {
@@ -657,7 +673,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         : 'ASK-2026-' + Math.floor(10000 + Math.random() * 90000);
       const internalEncryptionKey = editingReport
         ? secretPin.trim() || editingPin.trim()
-        : secretPin.trim() || '1234';
+        : secretPin;
       if (editingReport && !internalEncryptionKey) {
         setSubmitError('Digite o PIN deste relato para salvar as alterações.');
         setIsEncrypting(false);
@@ -1810,14 +1826,44 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   Escolha um PIN de 4 a 6 números para abrir este relato depois
                 </label>
                 <input
+                  ref={pinInputRef}
                   id="report-pin-input"
                   type="password"
+                  inputMode="numeric"
+                  autoComplete="new-password"
+                  minLength={editingReport ? undefined : 4}
                   maxLength={6}
                   required
+                  aria-invalid={Boolean(pinError)}
+                  aria-describedby={pinError ? 'report-pin-error' : undefined}
                   value={secretPin}
-                  onChange={(e) => setSecretPin(e.target.value)}
+                  onInvalid={(e) => {
+                    if (!editingReport) {
+                      e.preventDefault();
+                      setPinError(validateNewReportPin(secretPin));
+                    }
+                  }}
+                  onChange={(e) => {
+                    const nextPin = editingReport
+                      ? e.target.value.slice(0, 6)
+                      : e.target.value.replace(/\D/g, '').slice(0, 6);
+                    setSecretPin(nextPin);
+                    if (pinError) {
+                      setPinError(null);
+                    }
+                  }}
                   className="w-full sm:w-48 min-h-[44px] px-3.5 py-2 bg-[#faf8fb] border border-[#ddd1ea] rounded-xl text-base font-semibold text-center text-[#261d2e] tracking-widest"
                 />
+                {pinError && (
+                  <p
+                    id="report-pin-error"
+                    role="alert"
+                    className="mt-2 p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-xs text-[#7f3347] flex items-center gap-2 leading-relaxed"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{pinError}</span>
+                  </p>
+                )}
               </div>
 
               <div className="p-3.5 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-xs text-[#5a4e66] leading-relaxed">
