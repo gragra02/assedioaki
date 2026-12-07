@@ -212,7 +212,7 @@ export const saveRegisteredUser = async (user: User): Promise<void> => {
   } catch {}
 
   if (supabase) {
-    await supabase.from('users').upsert({
+    const { error } = await supabase.from('users').upsert({
       id: user.id,
       name: user.name,
       email: user.email,
@@ -223,22 +223,33 @@ export const saveRegisteredUser = async (user: User): Promise<void> => {
       role: user.role || 'user',
       status: user.status || 'ativo'
     });
+    if (error) {
+      console.error('Erro ao salvar usuária no Supabase:', error.message);
+    }
   }
 };
 
 export const toggleUserBlockStatus = async (userId: string): Promise<User[]> => {
   const current = getRegisteredUsers();
-  const updated = current.map((u) => {
+  let targetNewStatus: 'ativo' | 'bloqueado' | null = null;
+  const updated: User[] = current.map((u) => {
     if (u.id === userId) {
-      const newStatus = u.status === 'bloqueado' ? 'ativo' : 'bloqueado';
-      const modified = { ...u, status: newStatus as 'ativo' | 'bloqueado' };
-      if (supabase) {
-        supabase.from('users').update({ status: newStatus }).eq('id', userId);
-      }
-      return modified;
+      const newStatus: 'ativo' | 'bloqueado' = u.status === 'bloqueado' ? 'ativo' : 'bloqueado';
+      targetNewStatus = newStatus;
+      return { ...u, status: newStatus };
     }
     return u;
   });
+
+  if (supabase && targetNewStatus) {
+    const { error } = await supabase
+      .from('users')
+      .update({ status: targetNewStatus })
+      .eq('id', userId);
+    if (error) {
+      console.error('Erro ao atualizar status da usuária no Supabase:', error.message);
+    }
+  }
 
   try {
     localStorage.setItem('assedioaki_db_users', JSON.stringify(updated));
@@ -254,7 +265,10 @@ export const deleteUserById = async (userId: string): Promise<User[]> => {
   } catch {}
 
   if (supabase) {
-    await supabase.from('users').delete().eq('id', userId);
+    const { error } = await supabase.from('users').delete().eq('id', userId);
+    if (error) {
+      console.error('Erro ao excluir usuária no Supabase:', error.message);
+    }
   }
   return updated;
 };

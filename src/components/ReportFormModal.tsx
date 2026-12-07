@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Report,
   HarassmentType,
@@ -10,9 +10,13 @@ import {
 } from '../types';
 import { encryptData } from '../lib/crypto';
 import { saveReportDraft, getReportDraft, clearReportDraft } from '../lib/draftStorage';
-import { SC_CITIES_NAMES, getCityCoordinates } from '../lib/scCities';
+import { SC_CITIES_NAMES, getCityCoordinates, findNearestCityByCoords } from '../lib/scCities';
 import { applyPrivacyRadiusOffset } from '../lib/geo';
 import { LocationPrivacyModal } from './LocationPrivacyModal';
+import {
+  PostReportNoticeModal,
+  shouldOpenPostReportNotice
+} from './PostReportNoticeModal';
 import {
   Shield,
   ShieldCheck,
@@ -20,6 +24,7 @@ import {
   MapPin,
   CheckCircle2,
   UserCheck,
+  Eye,
   EyeOff,
   Send,
   ArrowRight,
@@ -46,14 +51,36 @@ const SOCIAL_PLATFORM_OPTIONS: Array<{ id: SocialPlatformType; label: string }> 
   { id: 'outros', label: 'Outros' }
 ];
 
+export type PeriodOfDay = 'manha' | 'tarde' | 'noite' | 'madrugada';
+
+export function formatLocalDateTime(date: Date = new Date()): string {
+  const year = String(date.getFullYear());
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+export function getPeriodOfDayFromLocalDateTime(dateTimeValue: string): PeriodOfDay {
+  const match = dateTimeValue.match(/T(\d{2}):/);
+  const hour = match ? parseInt(match[1], 10) : new Date().getHours();
+  if (!Number.isFinite(hour)) return 'noite';
+  if (hour >= 0 && hour < 6) return 'madrugada';
+  if (hour >= 6 && hour < 12) return 'manha';
+  if (hour >= 12 && hour < 18) return 'tarde';
+  return 'noite';
+}
+
 interface ReportFormModalProps {
   user: User | null;
   initialLat?: number;
   initialLng?: number;
   initialAddress?: string;
   editingReport?: Report | null;
-  onSubmitSuccess: (newReport: Report) => void;
-  onUpdateSuccess?: (updatedReport: Report) => void;
+  editingPin?: string;
+  onSubmitSuccess: (newReport: Report) => Promise<boolean> | boolean | void;
+  onUpdateSuccess?: (updatedReport: Report, pin: string) => Promise<boolean> | boolean | void;
   onCancel: () => void;
   onEmergencyExit?: () => void;
   onGoToTrack?: (reportId: string) => void;
@@ -67,6 +94,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   initialLng,
   initialAddress,
   editingReport = null,
+  editingPin = '',
   onSubmitSuccess,
   onUpdateSuccess,
   onCancel,
@@ -93,14 +121,43 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const [socialPlatformOther, setSocialPlatformOther] = useState<string>(editingReport?.socialPlatformOther || '');
   const [aggressorProfile, setAggressorProfile] = useState<string>(editingReport?.aggressorProfile || '');
   const [title, setTitle] = useState<string>(editingReport?.title || '');
+  const hasInitialPreloadCoords =
+    !editingReport &&
+    typeof initialLat === 'number' &&
+    Number.isFinite(initialLat) &&
+    typeof initialLng === 'number' &&
+    Number.isFinite(initialLng);
+
+  const initialDetectedCity = editingReport?.city
+    ? editingReport.city
+    : hasInitialPreloadCoords
+    ? findNearestCityByCoords(initialLat!, initialLng!)
+    : 'Florianópolis';
+
   const [locationType, setLocationType] = useState<LocationType>(editingReport?.locationType ?? 'transporte_publico');
-  const [address, setAddress] = useState<string>(editingReport?.address || initialAddress || '');
-  const [city, setCity] = useState<string>(editingReport?.city || 'Florianópolis');
+  const [address, setAddress] = useState<string>(
+    editingReport?.address ||
+      initialAddress ||
+      (hasInitialPreloadCoords ? `Localização informada em ${initialDetectedCity}` : '')
+  );
+  const [city, setCity] = useState<string>(initialDetectedCity);
   const [state, setState] = useState<string>(editingReport?.state || 'SC');
-  const [lat, setLat] = useState<number>(editingReport?.lat ?? initialLat ?? -27.5954);
-  const [lng, setLng] = useState<number>(editingReport?.lng ?? initialLng ?? -48.5480);
-  const [rawLat, setRawLat] = useState<number>(editingReport?.lat ?? initialLat ?? -27.5954);
-  const [rawLng, setRawLng] = useState<number>(editingReport?.lng ?? initialLng ?? -48.5480);
+  const fallbackCityCoords = getCityCoordinates(initialDetectedCity);
+  const initialFormLat = editingReport
+    ? editingReport.hideLocation
+      ? fallbackCityCoords[0]
+      : editingReport.lat
+    : initialLat ?? -27.5954;
+  const initialFormLng = editingReport
+    ? editingReport.hideLocation
+      ? fallbackCityCoords[1]
+      : editingReport.lng
+    : initialLng ?? -48.5480;
+
+  const [lat, setLat] = useState<number>(initialFormLat);
+  const [lng, setLng] = useState<number>(initialFormLng);
+  const [rawLat, setRawLat] = useState<number>(initialFormLat);
+  const [rawLng, setRawLng] = useState<number>(initialFormLng);
   const [locationPrivacyMode, setLocationPrivacyMode] = useState<'offset' | 'exact' | 'none' | null>(
     editingReport
       ? editingReport.hideLocation
@@ -117,23 +174,27 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     'gps' | 'manual_coords' | 'next_step' | 'change_mode' | null
   >(null);
   const [showManualCoords, setShowManualCoords] = useState<boolean>(false);
-  const [manualLatInput, setManualLatInput] = useState<string>(String(editingReport?.lat ?? initialLat ?? -27.5954));
-  const [manualLngInput, setManualLngInput] = useState<string>(String(editingReport?.lng ?? initialLng ?? -48.5480));
+  const [manualLatInput, setManualLatInput] = useState<string>(String(initialFormLat));
+  const [manualLngInput, setManualLngInput] = useState<string>(String(initialFormLng));
 
-  const [dateTime, setDateTime] = useState<string>(
-    (editingReport?.dateTime || new Date().toISOString()).slice(0, 16)
-  );
-  const [periodOfDay, setPeriodOfDay] = useState<'manha' | 'tarde' | 'noite' | 'madrugada'>(
-    editingReport?.periodOfDay ?? 'noite'
+  const initialLocalDateTime = (editingReport?.dateTime || formatLocalDateTime()).slice(0, 16);
+  const [dateTime, setDateTime] = useState<string>(initialLocalDateTime);
+  const [periodOfDay, setPeriodOfDay] = useState<PeriodOfDay>(
+    editingReport?.periodOfDay ?? getPeriodOfDayFromLocalDateTime(initialLocalDateTime)
   );
   const [description, setDescription] = useState<string>(editingReport?.description || '');
   const [aggressorDetails, setAggressorDetails] = useState<string>(editingReport?.aggressorDetails || '');
   const [witnesses, setWitnesses] = useState<string>(editingReport?.witnesses || '');
   const [riskLevel, setRiskLevel] = useState<RiskLevel>(editingReport?.riskLevel ?? 'alto');
-  const [secretPin, setSecretPin] = useState<string>(editingReport?.accessKey || '1234');
+  const [secretPin, setSecretPin] = useState<string>(
+    editingReport ? editingPin || '' : '1234'
+  );
   const [attachmentName, setAttachmentName] = useState<string>(editingReport?.attachments?.[0]?.name || '');
   const [isEncrypting, setIsEncrypting] = useState<boolean>(false);
   const [submittedReport, setSubmittedReport] = useState<Report | null>(null);
+  const [showSubmittedPin, setShowSubmittedPin] = useState<boolean>(false);
+  const [isPostSaveNoticeOpen, setIsPostSaveNoticeOpen] = useState<boolean>(false);
+  const confirmationReturnFocusRef = useRef<HTMLButtonElement | null>(null);
 
   const [savedDraftPrompt, setSavedDraftPrompt] = useState<ReportDraft | null>(null);
   const [draftSavedNotice, setDraftSavedNotice] = useState<string | null>(null);
@@ -145,6 +206,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     if (editingReport) {
       setStep(1);
       setSubmittedReport(null);
+      setShowSubmittedPin(false);
+      setIsPostSaveNoticeOpen(false);
       setSavedDraftPrompt(null);
       setIsAnonymous(editingReport.isAnonymous);
       setCategory(editingReport.category);
@@ -163,12 +226,15 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setAddress(editingReport.address || '');
       setCity(editingReport.city || 'Florianópolis');
       setState(editingReport.state || 'SC');
-      setLat(editingReport.lat);
-      setLng(editingReport.lng);
-      setRawLat(editingReport.lat);
-      setRawLng(editingReport.lng);
-      setManualLatInput(String(editingReport.lat));
-      setManualLngInput(String(editingReport.lng));
+      const editFallbackCoords = getCityCoordinates(editingReport.city || 'Florianópolis');
+      const nextEditLat = editingReport.hideLocation ? editFallbackCoords[0] : editingReport.lat;
+      const nextEditLng = editingReport.hideLocation ? editFallbackCoords[1] : editingReport.lng;
+      setLat(nextEditLat);
+      setLng(nextEditLng);
+      setRawLat(nextEditLat);
+      setRawLng(nextEditLng);
+      setManualLatInput(String(nextEditLat));
+      setManualLngInput(String(nextEditLng));
       setLocationPrivacyMode(
         editingReport.hideLocation
           ? 'none'
@@ -177,13 +243,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           : 'exact'
       );
       setLocationOffsetMeters(editingReport.locationOffsetMeters);
-      setDateTime((editingReport.dateTime || new Date().toISOString()).slice(0, 16));
-      setPeriodOfDay(editingReport.periodOfDay || 'noite');
+      const nextDateTime = (editingReport.dateTime || formatLocalDateTime()).slice(0, 16);
+      setDateTime(nextDateTime);
+      setPeriodOfDay(editingReport.periodOfDay || getPeriodOfDayFromLocalDateTime(nextDateTime));
       setDescription(editingReport.description || '');
       setAggressorDetails(editingReport.aggressorDetails || '');
       setWitnesses(editingReport.witnesses || '');
       setRiskLevel(editingReport.riskLevel || 'alto');
-      setSecretPin(editingReport.accessKey || '1234');
+      setSecretPin(editingPin || '');
       setAttachmentName(editingReport.attachments?.[0]?.name || '');
       return;
     }
@@ -192,7 +259,28 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     if (existingDraft) {
       setSavedDraftPrompt(existingDraft);
     }
-  }, [editingReport]);
+  }, [editingReport, editingPin]);
+
+  // Sync coordinates and detected SC city when opening new report from a map click preload
+  useEffect(() => {
+    if (editingReport) return;
+    if (
+      typeof initialLat === 'number' &&
+      Number.isFinite(initialLat) &&
+      typeof initialLng === 'number' &&
+      Number.isFinite(initialLng)
+    ) {
+      const detectedCity = findNearestCityByCoords(initialLat, initialLng);
+      setCity(detectedCity);
+      setRawLat(initialLat);
+      setRawLng(initialLng);
+      setLat(initialLat);
+      setLng(initialLng);
+      setManualLatInput(String(initialLat));
+      setManualLngInput(String(initialLng));
+      setAddress(initialAddress || `Localização informada em ${detectedCity}`);
+    }
+  }, [initialLat, initialLng, initialAddress, editingReport]);
 
   // Automatically select identified mode once user finishes authentication
   useEffect(() => {
@@ -320,8 +408,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     setManualLngInput(String(draftLng));
     setLocationPrivacyMode(savedDraftPrompt.locationPrivacyMode ?? null);
     setLocationOffsetMeters(savedDraftPrompt.locationOffsetMeters);
-    setDateTime(savedDraftPrompt.dateTime || new Date().toISOString().slice(0, 16));
-    setPeriodOfDay(savedDraftPrompt.periodOfDay || 'noite');
+    const draftDateTime = (savedDraftPrompt.dateTime || formatLocalDateTime()).slice(0, 16);
+    setDateTime(draftDateTime);
+    setPeriodOfDay(savedDraftPrompt.periodOfDay || getPeriodOfDayFromLocalDateTime(draftDateTime));
     setDescription(savedDraftPrompt.description || '');
     setAggressorDetails(savedDraftPrompt.aggressorDetails || '');
     setWitnesses(savedDraftPrompt.witnesses || '');
@@ -392,12 +481,25 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     }
   }, [isAnonymous, isDigitalModality, locationPrivacyMode]);
 
+  const isAutoGeneratedLocationAddress = (addr: string): boolean => {
+    const trimmed = addr.trim();
+    return (
+      !trimmed ||
+      trimmed.startsWith('Ponto aproximado') ||
+      trimmed.startsWith('Localização informada') ||
+      trimmed.startsWith('Localização exata') ||
+      trimmed.startsWith('Sem localização')
+    );
+  };
+
   const applyCoordinatesWithPrivacy = (
     baseLat: number,
     baseLng: number,
     useOffset: boolean,
-    fromGps = false
+    forceAddressRefresh = false
   ) => {
+    const detectedCity = findNearestCityByCoords(baseLat, baseLng);
+    setCity(detectedCity);
     setRawLat(baseLat);
     setRawLng(baseLng);
     setManualLatInput(String(baseLat));
@@ -409,13 +511,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setLng(displaced.lng);
       setLocationPrivacyMode('offset');
       setLocationOffsetMeters(displaced.offsetMeters);
-      if (
-        fromGps ||
-        !address.trim() ||
-        address.startsWith('Localização exata:') ||
-        address.startsWith('Ponto aproximado')
-      ) {
-        setAddress(`Ponto aproximado em ${city} (~${displaced.offsetMeters} m)`);
+      if (forceAddressRefresh || isAutoGeneratedLocationAddress(address)) {
+        setAddress(`Ponto aproximado em ${detectedCity} (~${displaced.offsetMeters} m)`);
       }
       setGeoFeedback(
         `Mostramos um ponto aproximado (~${displaced.offsetMeters} m), para proteger você.`
@@ -425,8 +522,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setLng(baseLng);
       setLocationPrivacyMode('exact');
       setLocationOffsetMeters(undefined);
-      if (fromGps || address.startsWith('Ponto aproximado')) {
-        setAddress(`Localização informada em ${city}`);
+      if (forceAddressRefresh || isAutoGeneratedLocationAddress(address)) {
+        setAddress(`Localização informada em ${detectedCity}`);
       }
       setGeoFeedback('O ponto exato escolhido será mantido conforme sua preferência.');
     }
@@ -479,7 +576,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setGeoFeedback('Confira os números informados (ex.: Latitude -27.5954 e Longitude -48.5480).');
       return;
     }
-    applyCoordinatesWithPrivacy(parsedLat, parsedLng, locationPrivacyMode === 'offset', false);
+    applyCoordinatesWithPrivacy(parsedLat, parsedLng, locationPrivacyMode === 'offset', true);
   };
 
   const handlePrivacyDecision = (useOffset: boolean) => {
@@ -521,6 +618,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     setLocationPrivacyMode('none');
     setLocationOffsetMeters(undefined);
     setShowManualCoords(false);
+    const cityFallback = getCityCoordinates(city);
+    setRawLat(cityFallback[0]);
+    setRawLng(cityFallback[1]);
+    setLat(0);
+    setLng(0);
+    setManualLatInput(String(cityFallback[0]));
+    setManualLngInput(String(cityFallback[1]));
     const pLabel = getSelectedPlatformLabel();
     if (
       !address.trim() ||
@@ -551,7 +655,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       const protocolId = editingReport
         ? editingReport.id
         : 'ASK-2026-' + Math.floor(10000 + Math.random() * 90000);
-      const internalEncryptionKey = secretPin.trim() || editingReport?.accessKey?.trim() || '1234';
+      const internalEncryptionKey = editingReport
+        ? secretPin.trim() || editingPin.trim()
+        : secretPin.trim() || '1234';
+      if (editingReport && !internalEncryptionKey) {
+        setSubmitError('Digite o PIN deste relato para salvar as alterações.');
+        setIsEncrypting(false);
+        return;
+      }
       const normalizedPlatforms = socialPlatforms.length > 0 ? socialPlatforms : undefined;
       const normalizedPlatform = socialPlatforms[0] || undefined;
       const normalizedPlatformOther =
@@ -562,13 +673,40 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       const platformLabel = getSelectedPlatformLabel();
       const nowIso = new Date().toISOString();
 
+      const isHiddenLocation = locationPrivacyMode === 'none';
+      let finalLat = lat;
+      let finalLng = lng;
+      let finalOffsetMeters = locationOffsetMeters;
+      const effectivePrivacyMode: 'offset' | 'exact' | 'none' =
+        locationPrivacyMode ?? (editingReport ? 'exact' : 'offset');
+
+      if (isHiddenLocation) {
+        finalLat = 0;
+        finalLng = 0;
+        finalOffsetMeters = undefined;
+      } else if (effectivePrivacyMode === 'offset' && !finalOffsetMeters && !editingReport) {
+        const displaced = applyPrivacyRadiusOffset(rawLat, rawLng, 200, 500);
+        finalLat = displaced.lat;
+        finalLng = displaced.lng;
+        finalOffsetMeters = displaced.offsetMeters;
+      }
+
       const sensitiveDataToEncrypt = JSON.stringify({
         title,
         description,
         aggressorDetails,
         socialPlatform: platformLabel || undefined,
         socialPlatforms: normalizedPlatforms,
+        socialPlatformOther: normalizedPlatformOther,
         aggressorProfile: normalizedAggressorProfile,
+        isOnlineStalking:
+          category === 'perseguicao' ? isOnlineStalking || locationType === 'internet' : undefined,
+        isAnonymous,
+        lat: isHiddenLocation ? null : finalLat,
+        lng: isHiddenLocation ? null : finalLng,
+        hideLocation: isHiddenLocation ? true : undefined,
+        hasLocationOffset: effectivePrivacyMode === 'offset' ? true : undefined,
+        locationOffsetMeters: effectivePrivacyMode === 'offset' ? finalOffsetMeters : undefined,
         witnesses,
         userEmail: isAnonymous
           ? 'ANONIMO'
@@ -579,9 +717,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       const encrypted = await encryptData(sensitiveDataToEncrypt, internalEncryptionKey);
 
       const privacyNoteSuffix = `${platformLabel ? ` · Aplicativo: ${platformLabel}.` : ''}${
-        locationPrivacyMode === 'offset' && locationOffsetMeters
-          ? ` · Ponto aproximado (~${locationOffsetMeters} m).`
-          : locationPrivacyMode === 'none'
+        effectivePrivacyMode === 'offset' && finalOffsetMeters
+          ? ` · Ponto aproximado (~${finalOffsetMeters} m).`
+          : isHiddenLocation
           ? ' · Sem ponto exibido no mapa.'
           : ''
       }`;
@@ -590,7 +728,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         id: protocolId,
         accessKey: internalEncryptionKey,
         isAnonymous,
-        locationMode: locationPrivacyMode === 'none' ? 'fictitious' : 'real_approximate',
+        locationMode: isHiddenLocation ? 'fictitious' : 'real_approximate',
         title: title || 'Relato sem título',
         category,
         isOnlineStalking:
@@ -602,7 +740,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         locationType,
         address:
           address.trim() ||
-          (locationPrivacyMode === 'none'
+          (isHiddenLocation
             ? isDigitalReportContext
               ? `Ambiente Virtual • ${platformLabel || 'Sem localização no mapa'}`
               : 'Sem localização no mapa (apenas relato)'
@@ -611,8 +749,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             : `${city} (${state})`),
         city,
         state,
-        lat,
-        lng,
+        lat: finalLat,
+        lng: finalLng,
         dateTime,
         periodOfDay,
         description,
@@ -625,9 +763,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         updatedAt: nowIso,
         encryptedPayload: JSON.stringify(encrypted),
         encryptionHash: encrypted.hash,
-        hasLocationOffset: locationPrivacyMode === 'offset',
-        locationOffsetMeters: locationPrivacyMode === 'offset' ? locationOffsetMeters : undefined,
-        hideLocation: locationPrivacyMode === 'none' ? true : undefined,
+        hasLocationOffset: effectivePrivacyMode === 'offset',
+        locationOffsetMeters: effectivePrivacyMode === 'offset' ? finalOffsetMeters : undefined,
+        hideLocation: isHiddenLocation ? true : undefined,
         registeredByCurrentUser: true,
         authorUserId: !isAnonymous
           ? user && !user.isAnonymous
@@ -675,12 +813,30 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       };
 
       if (editingReport && onUpdateSuccess) {
+        const updatedOk = await onUpdateSuccess(savedReport, internalEncryptionKey);
+        if (updatedOk === false) {
+          setSubmitError('Esse PIN não confere. Tente de novo, sem pressa.');
+          return;
+        }
+        setShowSubmittedPin(false);
+        setIsPostSaveNoticeOpen(
+          shouldOpenPostReportNotice({ isEditMode: true, saveSucceeded: true })
+        );
         setSubmittedReport(savedReport);
-        onUpdateSuccess(savedReport);
       } else {
+        const savedOk = await onSubmitSuccess(savedReport);
+        if (savedOk === false) {
+          setSubmitError(
+            'Não conseguimos enviar agora. Seus dados não foram perdidos. Tente de novo em instantes.'
+          );
+          return;
+        }
         clearReportDraft();
+        setShowSubmittedPin(false);
         setSubmittedReport(savedReport);
-        onSubmitSuccess(savedReport);
+        setIsPostSaveNoticeOpen(
+          shouldOpenPostReportNotice({ isEditMode: false, saveSucceeded: true })
+        );
       }
     } catch {
       setSubmitError(
@@ -1210,6 +1366,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   onChange={(e) => setTitle(e.target.value)}
                   className="w-full min-h-[44px] px-3.5 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                 />
+                <p className="mt-1.5 text-xs text-[#5a4e66] leading-relaxed">
+                  O título e o relato ficam visíveis no mapa para outras mulheres. Evite nomes, telefones ou endereços exatos — use o campo sobre o agressor, que fica protegido pelo seu PIN.
+                </p>
               </div>
 
               <div className="flex justify-end pt-2">
@@ -1348,7 +1507,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       <span className="text-[#5a4e66]">
                         {locationPrivacyMode === 'offset'
                           ? `No mapa (aproximado): (${lat.toFixed(4)}, ${lng.toFixed(4)})`
-                          : `No mapa: (${lat.toFixed(4)}, ${lng.toFixed(4)})`}
+                          : `No mapa: (${lat}, ${lng})`}
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1440,7 +1599,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   id="report-datetime"
                   type="datetime-local"
                   value={dateTime}
-                  onChange={(e) => setDateTime(e.target.value)}
+                  onChange={(e) => {
+                    const nextValue = e.target.value;
+                    setDateTime(nextValue);
+                    if (nextValue) {
+                      setPeriodOfDay(getPeriodOfDayFromLocalDateTime(nextValue));
+                    }
+                  }}
                   className="w-full sm:w-72 min-h-[44px] px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                 />
               </div>
@@ -1491,6 +1656,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {/* STEP 3 */}
           {step === 3 && (
             <div className="space-y-5">
+              <div className="p-3.5 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-xs text-[#493d54] leading-relaxed flex items-start gap-2.5">
+                <Lock className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  O título e o relato ficam visíveis no mapa para outras mulheres. Evite nomes, telefones ou endereços exatos — use o campo sobre o agressor, que fica protegido pelo seu PIN.
+                </span>
+              </div>
+
               <div>
                 <label htmlFor="report-description" className="block text-xs font-semibold text-[#261d2e] mb-1">
                   Conte o que aconteceu, no seu tempo
@@ -1701,8 +1873,29 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <div className="text-2xl font-mono font-bold text-[#4f3461] tracking-wider bg-white py-2.5 px-4 rounded-xl border border-[#ddd1ea]">
               {submittedReport.id}
             </div>
-            <p className="text-xs text-[#5a4e66]">
-              PIN escolhido: <strong className="text-[#261d2e] font-mono">{submittedReport.accessKey}</strong>
+            <div className="flex items-center justify-center gap-1.5 text-xs text-[#5a4e66]">
+              <span>PIN escolhido:</span>
+              <strong className="text-[#261d2e] font-mono tracking-widest">
+                {showSubmittedPin
+                  ? submittedReport.accessKey
+                  : '•'.repeat(Math.max(4, submittedReport.accessKey.length))}
+              </strong>
+              <button
+                type="button"
+                onClick={() => setShowSubmittedPin((prev) => !prev)}
+                aria-label={showSubmittedPin ? 'Ocultar PIN' : 'Mostrar PIN'}
+                title={showSubmittedPin ? 'Ocultar PIN' : 'Mostrar PIN'}
+                className="p-1 rounded-lg text-[#5a4e66] hover:text-[#261d2e] hover:bg-[#efe9f4] transition-colors cursor-pointer inline-flex items-center justify-center"
+              >
+                {showSubmittedPin ? (
+                  <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+            <p className="text-xs font-medium text-[#4f3461]">
+              Guarde o código e o PIN em um lugar seguro. Por segurança, não mostramos o PIN de novo.
             </p>
             <p className="text-xs text-[#6b5e77]">
               Você também pode consultar, editar ou apagar este relato quando quiser em <strong>Mais → Meus relatos</strong>.
@@ -1733,6 +1926,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             )}
 
             <button
+              ref={confirmationReturnFocusRef}
               type="button"
               onClick={onCancel}
               className="min-h-[44px] px-5 py-2.5 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea] font-medium text-sm rounded-xl transition-colors cursor-pointer"
@@ -1740,6 +1934,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               Voltar
             </button>
           </div>
+
+          <PostReportNoticeModal
+            isOpen={isPostSaveNoticeOpen}
+            onClose={() => setIsPostSaveNoticeOpen(false)}
+            fallbackReturnFocusRef={confirmationReturnFocusRef}
+          />
         </div>
       )}
     </div>

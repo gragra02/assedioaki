@@ -1,12 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Report } from '../types';
+import { CaseStatus, Report, SocialPlatformType, TimelineEvent } from '../types';
 import { decryptData } from '../lib/crypto';
+import { supabase } from '../lib/supabase';
 import { Search, Lock, ShieldCheck, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 interface CaseTrackerProps {
   reports: Report[];
   initialProtocolId?: string;
-  onAddTimelineNote?: (reportId: string, note: string) => void;
+  onAddTimelineNote?: (
+    reportId: string,
+    note: string,
+    pin: string,
+    currentTimeline?: TimelineEvent[]
+  ) => Promise<boolean> | boolean | void;
 }
 
 interface ParsedDecryptedContent {
@@ -14,6 +20,17 @@ interface ParsedDecryptedContent {
   description?: string;
   aggressorDetails?: string;
   witnesses?: string;
+  socialPlatforms?: SocialPlatformType[];
+  aggressorProfile?: string;
+  userEmail?: string;
+  createdAt?: string;
+}
+
+interface RpcReportLookupResult {
+  id: string;
+  encrypted_payload: string | { ciphertext: string; iv: string; salt: string } | null;
+  timeline: TimelineEvent[] | null;
+  status: CaseStatus | null;
 }
 
 export const CaseTracker: React.FC<CaseTrackerProps> = ({
@@ -23,6 +40,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
 }) => {
   const [searchId, setSearchId] = useState<string>(initialProtocolId);
   const [accessPin, setAccessPin] = useState<string>('');
+  const [verifiedPin, setVerifiedPin] = useState<string>('');
   const [activeReport, setActiveReport] = useState<Report | null>(null);
   const [decryptedText, setDecryptedText] = useState<string | null>(null);
   const [parsedDecrypted, setParsedDecrypted] = useState<ParsedDecryptedContent | null>(null);
@@ -33,74 +51,66 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
 
   useEffect(() => {
     if (!initialProtocolId) return;
-    const found = reports.find(
-      (r) => r.id.toLowerCase().trim() === initialProtocolId.toLowerCase().trim()
-    );
-    if (found) {
-      setSearchId(found.id);
-      setAccessPin(found.accessKey || '');
-      setActiveReport(found);
-      setErrorMsg(null);
-      setDecryptedText(null);
-      setParsedDecrypted(null);
-      if (found.encryptedPayload && found.accessKey) {
-        try {
-          const payloadObj = JSON.parse(found.encryptedPayload);
-          decryptData(payloadObj, found.accessKey)
-            .then((txt) => {
-              try {
-                const parsed = JSON.parse(txt) as ParsedDecryptedContent;
-                if (parsed && typeof parsed === 'object' && parsed.description) {
-                  setParsedDecrypted(parsed);
-                } else {
-                  setDecryptedText(txt);
-                }
-              } catch {
-                setDecryptedText(txt);
-              }
-            })
-            .catch(() => setDecryptedText(found.description));
-        } catch {
-          setDecryptedText(found.description);
-        }
-      } else {
-        setDecryptedText(found.description);
-      }
-    }
-  }, [initialProtocolId, reports]);
+    setSearchId(initialProtocolId.trim());
+    setAccessPin('');
+    setVerifiedPin('');
+    setActiveReport(null);
+    setErrorMsg(null);
+    setDecryptedText(null);
+    setParsedDecrypted(null);
+  }, [initialProtocolId]);
 
   const handleSearchAndDecrypt = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setDecryptedText(null);
     setParsedDecrypted(null);
+    setActiveReport(null);
+    setVerifiedPin('');
     setIsDecrypting(true);
 
-    const found = reports.find(
-      (r) => r.id.toLowerCase().trim() === searchId.toLowerCase().trim()
-    );
+    const typedPin = accessPin.trim();
 
-    if (!found) {
-      setErrorMsg('Não encontramos esse código por aqui. Confira se está certinho e tente de novo.');
-      setIsDecrypting(false);
-      return;
-    }
-
-    if (found.accessKey && found.accessKey !== accessPin.trim()) {
+    if (!supabase) {
       setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
       setIsDecrypting(false);
       return;
     }
 
-    setActiveReport(found);
+    const { data, error } = await supabase.rpc('get_report_by_protocol_and_pin', {
+      p_id: searchId.trim(),
+      p_pin: typedPin
+    });
 
-    if (found.encryptedPayload) {
+    if (error || !data) {
+      setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
+      setIsDecrypting(false);
+      return;
+    }
+
+    const rpcReport = data as RpcReportLookupResult;
+    setVerifiedPin(typedPin);
+    const found = reports.find(
+      (r) => r.id.toLowerCase().trim() === (rpcReport.id || searchId).toLowerCase().trim()
+    );
+
+    let parsedPayloadContent: ParsedDecryptedContent | null = null;
+
+    if (rpcReport.encrypted_payload) {
       try {
-        const payloadObj = JSON.parse(found.encryptedPayload);
-        const decrypted = await decryptData(payloadObj, accessPin.trim() || found.accessKey);
+        const payloadObj =
+          typeof rpcReport.encrypted_payload === 'string'
+            ? (JSON.parse(rpcReport.encrypted_payload) as {
+                ciphertext: string;
+                iv: string;
+                salt: string;
+              })
+            : rpcReport.encrypted_payload;
+        const decrypted = await decryptData(payloadObj, typedPin);
         try {
           const parsed = JSON.parse(decrypted) as ParsedDecryptedContent;
           if (parsed && typeof parsed === 'object' && parsed.description) {
+            parsedPayloadContent = parsed;
             setParsedDecrypted(parsed);
           } else {
             setDecryptedText(decrypted);
@@ -109,21 +119,83 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
           setDecryptedText(decrypted);
         }
       } catch {
-        setDecryptedText(found.description || 'Conteúdo protegido pelo PIN informado.');
+        setDecryptedText(found?.description || 'Conteúdo protegido pelo PIN informado.');
       }
-    } else {
+    } else if (found?.description) {
       setDecryptedText(found.description);
+    }
+
+    const serializedEncryptedPayload =
+      typeof rpcReport.encrypted_payload === 'string'
+        ? rpcReport.encrypted_payload
+        : rpcReport.encrypted_payload
+        ? JSON.stringify(rpcReport.encrypted_payload)
+        : undefined;
+
+    if (found) {
+      setActiveReport({
+        ...found,
+        id: rpcReport.id || found.id,
+        accessKey: '',
+        status: rpcReport.status || found.status,
+        timeline: Array.isArray(rpcReport.timeline) ? rpcReport.timeline : found.timeline,
+        encryptedPayload: serializedEncryptedPayload ?? found.encryptedPayload
+      });
+    } else {
+      const nowIso = new Date().toISOString();
+      setActiveReport({
+        id: rpcReport.id || searchId.trim(),
+        accessKey: '',
+        isAnonymous: parsedPayloadContent?.userEmail
+          ? parsedPayloadContent.userEmail === 'ANONIMO'
+          : true,
+        title: parsedPayloadContent?.title || 'Relato protegido',
+        category: 'importunacao_sexual',
+        socialPlatforms: parsedPayloadContent?.socialPlatforms,
+        aggressorProfile: parsedPayloadContent?.aggressorProfile,
+        locationType: 'outros',
+        address: 'Localização protegida',
+        city: 'Santa Catarina',
+        state: 'SC',
+        lat: -27.5954,
+        lng: -48.548,
+        dateTime: parsedPayloadContent?.createdAt || nowIso,
+        periodOfDay: 'noite',
+        description: parsedPayloadContent?.description || '',
+        aggressorDetails: parsedPayloadContent?.aggressorDetails,
+        witnesses: parsedPayloadContent?.witnesses,
+        riskLevel: 'alto',
+        status: rpcReport.status || 'registrada',
+        createdAt: parsedPayloadContent?.createdAt || nowIso,
+        updatedAt: nowIso,
+        encryptedPayload: serializedEncryptedPayload,
+        timeline: Array.isArray(rpcReport.timeline) ? rpcReport.timeline : [],
+        hideLocation: true
+      });
     }
 
     setIsDecrypting(false);
   };
 
-  const handleAddNote = (e: React.FormEvent) => {
+  const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeReport || !newNote.trim()) return;
 
+    const noteText = newNote.trim();
+    const pinToUse = verifiedPin || accessPin.trim();
+    setErrorMsg(null);
+
     if (onAddTimelineNote) {
-      onAddTimelineNote(activeReport.id, newNote);
+      const ok = await onAddTimelineNote(
+        activeReport.id,
+        noteText,
+        pinToUse,
+        activeReport.timeline
+      );
+      if (ok === false) {
+        setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
+        return;
+      }
     }
 
     const updatedTimeline = [
@@ -132,7 +204,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
         id: 'tl-' + Date.now(),
         date: new Date().toISOString(),
         title: 'Atualização registrada por você',
-        note: newNote,
+        note: noteText,
         actor: 'Usuária' as const
       }
     ];

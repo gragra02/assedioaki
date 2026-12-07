@@ -15,7 +15,8 @@ import { INITIAL_REPORTS, SUPPORT_CENTERS } from './lib/initialData';
 import {
   Report,
   User,
-  ReportComment
+  ReportComment,
+  TimelineEvent
 } from './types';
 import { supabase, mapDbRowToReport, mapReportToDbRow } from './lib/supabase';
 import { addAccessLog } from './lib/accessLogs';
@@ -30,6 +31,36 @@ const VALID_SECTIONS: NavSection[] = [
   'support',
   'track'
 ];
+
+const PUBLIC_REPORT_COLUMNS =
+  'id, title, description, category, location_type, address, city, state, lat, lng, date_time, period_of_day, risk_level, status, created_at';
+
+function sanitizeReportForLocalCache(report: Report): Report {
+  return {
+    id: report.id,
+    accessKey: '',
+    isAnonymous: report.isAnonymous ?? true,
+    title: report.title,
+    category: report.category,
+    locationType: report.locationType,
+    address: report.address,
+    city: report.city,
+    state: report.state,
+    lat: report.hideLocation ? 0 : report.lat,
+    lng: report.hideLocation ? 0 : report.lng,
+    dateTime: report.dateTime,
+    periodOfDay: report.periodOfDay,
+    description: report.description,
+    riskLevel: report.riskLevel,
+    status: report.status,
+    createdAt: report.createdAt,
+    updatedAt: report.updatedAt,
+    timeline: [],
+    attachments: [],
+    hideLocation: report.hideLocation,
+    comments: report.comments
+  };
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSection>(() => {
@@ -69,17 +100,20 @@ export default function App() {
           const missing = INITIAL_REPORTS.filter((r) => !existingIds.has(r.id));
           const merged = parsed.map((r: any) => {
             const initialMatch = INITIAL_REPORTS.find((init) => init.id === r.id);
-            if (
-              initialMatch &&
-              (!r.comments || r.comments.length === 0) &&
-              initialMatch.comments &&
-              initialMatch.comments.length > 0
-            ) {
-              return { ...r, comments: initialMatch.comments };
+            if (initialMatch) {
+              return {
+                ...initialMatch,
+                accessKey: '',
+                comments:
+                  r.comments && r.comments.length > 0 ? r.comments : initialMatch.comments
+              };
             }
-            return r;
+            return sanitizeReportForLocalCache(r as Report);
           });
-          return [...merged, ...missing];
+          return [
+            ...merged,
+            ...missing.map((ir) => ({ ...ir, accessKey: '' }))
+          ];
         }
         return INITIAL_REPORTS;
       } catch {
@@ -112,6 +146,7 @@ export default function App() {
     address?: string;
   }>({});
   const [editingReport, setEditingReport] = useState<Report | null>(null);
+  const [editingPin, setEditingPin] = useState<string>('');
 
   // Optional Supabase OAuth session listener (e.g. Google/Gmail redirect)
   useEffect(() => {
@@ -172,32 +207,60 @@ export default function App() {
     };
   }, []);
 
-  // Optional Supabase sync when configured
+  const isAdminSessionCandidate = Boolean(
+    user && !user.isAnonymous && user.role === 'admin' && isOfficialAdminEmail(user.email)
+  );
+
+  // Sync with Supabase (admin uses 'reports', everyone else uses 'reports_public')
   useEffect(() => {
+    let cancelled = false;
+
     async function fetchFromSupabase() {
       if (!supabase) return;
 
       try {
-        const { data: reportsData, error: reportsError } = await supabase
-          .from('reports')
-          .select('*')
-          .order('created_at', { ascending: false });
+        let canReadFullReportsTable = false;
+        if (isAdminSessionCandidate) {
+          const { data: sessionData } = await supabase.auth.getSession();
+          const sessionEmail = sessionData?.session?.user?.email;
+          canReadFullReportsTable = Boolean(
+            sessionEmail && isOfficialAdminEmail(sessionEmail)
+          );
+        }
 
-        const { data: commentsData } = await supabase
+        const reportsQuery = canReadFullReportsTable
+          ? supabase
+              .from('reports')
+              .select('*')
+              .order('created_at', { ascending: false })
+          : supabase
+              .from('reports_public')
+              .select(PUBLIC_REPORT_COLUMNS)
+              .order('created_at', { ascending: false });
+
+        const { data: reportsData, error: reportsError } = await reportsQuery;
+
+        if (reportsError) {
+          console.error('Erro ao carregar relatos do Supabase:', reportsError.message);
+        }
+
+        const { data: commentsData, error: commentsError } = await supabase
           .from('report_comments')
           .select('*')
           .order('created_at', { ascending: false });
 
-        if (!reportsError && reportsData && reportsData.length > 0) {
-          let localSavedMap = new Map<string, Partial<Report>>();
+        if (commentsError) {
+          console.error('Erro ao carregar comentários do Supabase:', commentsError.message);
+        }
+
+        if (!cancelled && !reportsError && reportsData) {
+          let currentMyIds = new Set<string>();
           try {
-            const rawLocal = localStorage.getItem('assedioaki_reports');
-            if (rawLocal) {
-              const parsedLocal = JSON.parse(rawLocal);
-              if (Array.isArray(parsedLocal)) {
-                parsedLocal.forEach((item: Report) => {
-                  if (item?.id) localSavedMap.set(item.id, item);
-                });
+            const savedIds = localStorage.getItem('assedioaki_my_report_ids');
+            if (savedIds) {
+              const parsedIds = JSON.parse(savedIds);
+              if (Array.isArray(parsedIds)) {
+                parsedIds.forEach((id: string) => currentMyIds.add(id));
               }
             }
           } catch {
@@ -218,44 +281,33 @@ export default function App() {
                 timeZone: c.time_zone
               }));
             const baseMapped = mapDbRowToReport(row, rowComments);
-            const localExtra = localSavedMap.get(row.id) || INITIAL_REPORTS.find((ir) => ir.id === row.id);
-            if (!localExtra) return baseMapped;
-            return {
-              ...baseMapped,
-              isOnlineStalking: localExtra.isOnlineStalking ?? baseMapped.isOnlineStalking,
-              socialPlatform: localExtra.socialPlatform ?? baseMapped.socialPlatform,
-              socialPlatforms: localExtra.socialPlatforms ?? baseMapped.socialPlatforms,
-              socialPlatformOther: localExtra.socialPlatformOther ?? baseMapped.socialPlatformOther,
-              aggressorProfile: localExtra.aggressorProfile ?? baseMapped.aggressorProfile,
-              hasLocationOffset: localExtra.hasLocationOffset ?? baseMapped.hasLocationOffset,
-              locationOffsetMeters: localExtra.locationOffsetMeters ?? baseMapped.locationOffsetMeters,
-              hideLocation: localExtra.hideLocation ?? baseMapped.hideLocation,
-              registeredByCurrentUser: localExtra.registeredByCurrentUser ?? baseMapped.registeredByCurrentUser,
-              authorUserId: localExtra.authorUserId ?? baseMapped.authorUserId,
-              authorEmail: localExtra.authorEmail ?? baseMapped.authorEmail
-            };
+            const initialDemo = INITIAL_REPORTS.find((ir) => ir.id === row.id);
+            if (initialDemo) {
+              return {
+                ...baseMapped,
+                isOnlineStalking: initialDemo.isOnlineStalking,
+                socialPlatform: initialDemo.socialPlatform,
+                socialPlatforms: initialDemo.socialPlatforms,
+                socialPlatformOther: initialDemo.socialPlatformOther,
+                aggressorProfile: initialDemo.aggressorProfile,
+                hasLocationOffset: initialDemo.hasLocationOffset,
+                locationOffsetMeters: initialDemo.locationOffsetMeters,
+                hideLocation: baseMapped.hideLocation ?? initialDemo.hideLocation
+              };
+            }
+            if (currentMyIds.has(row.id)) {
+              return {
+                ...baseMapped,
+                registeredByCurrentUser: true
+              };
+            }
+            return baseMapped;
           });
           const mappedIds = new Set(mappedReports.map((r) => r.id));
-          const missingInitial = INITIAL_REPORTS.filter((ir) => !mappedIds.has(ir.id));
+          const missingInitial = INITIAL_REPORTS.filter((ir) => !mappedIds.has(ir.id)).map(
+            (ir) => ({ ...ir, accessKey: '' })
+          );
           setReports([...mappedReports, ...missingInitial]);
-        } else if (!reportsError && reportsData && reportsData.length === 0) {
-          for (const initReport of INITIAL_REPORTS) {
-            await supabase.from('reports').upsert(mapReportToDbRow(initReport));
-            if (initReport.comments && initReport.comments.length > 0) {
-              for (const cmt of initReport.comments) {
-                await supabase.from('report_comments').upsert({
-                  id: cmt.id,
-                  report_id: initReport.id,
-                  author_name: cmt.authorName,
-                  is_anonymous: cmt.isAnonymous ?? true,
-                  content: cmt.content,
-                  ip: cmt.ip || null,
-                  time_zone: cmt.timeZone || null,
-                  created_at: cmt.createdAt
-                });
-              }
-            }
-          }
         }
       } catch (err) {
         console.error('Erro na sincronização inicial com Supabase:', err);
@@ -263,10 +315,14 @@ export default function App() {
     }
 
     fetchFromSupabase();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdminSessionCandidate]);
 
   useEffect(() => {
-    localStorage.setItem('assedioaki_reports', JSON.stringify(reports));
+    const sanitizedForStorage = reports.map(sanitizeReportForLocalCache);
+    localStorage.setItem('assedioaki_reports', JSON.stringify(sanitizedForStorage));
   }, [reports]);
 
   useEffect(() => {
@@ -285,12 +341,17 @@ export default function App() {
     };
   }, [isSafeSpaceOpen]);
 
-  // ESC shortcut activates Quick Exit Mask in capture phase, respecting map fullscreen
+  // ESC shortcut activates Quick Exit Mask in capture phase, respecting map fullscreen and notice modal
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const isEsc = e.key === 'Escape' || e.key === 'Esc' || e.code === 'Escape' || e.keyCode === 27;
       if (!isEsc) return;
-      if (document.body.dataset.mapFullscreen === 'true') return;
+      if (
+        document.body.dataset.mapFullscreen === 'true' ||
+        document.body.dataset.noticeModalOpen === 'true'
+      ) {
+        return;
+      }
       e.preventDefault();
       setIsMasked(true);
     };
@@ -303,24 +364,71 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleAddNewReport = async (newReport: Report) => {
-    setReports((prev) => [newReport, ...prev]);
-    setMyReportIds((prev) => (prev.includes(newReport.id) ? prev : [newReport.id, ...prev]));
+  const handleAddNewReport = async (newReport: Report): Promise<boolean> => {
     if (supabase) {
-      await supabase.from('reports').insert(mapReportToDbRow(newReport));
+      const { error } = await supabase.from('reports').insert(mapReportToDbRow(newReport));
+      if (error) {
+        console.error('Erro ao inserir relato no Supabase:', error.message);
+        return false;
+      }
     }
+    const sanitizedReport: Report = { ...newReport, accessKey: '' };
+    setReports((prev) => [sanitizedReport, ...prev]);
+    setMyReportIds((prev) => (prev.includes(newReport.id) ? prev : [newReport.id, ...prev]));
+    return true;
   };
 
-  const handleUpdateReport = async (updatedReport: Report) => {
+  const handleUpdateReport = async (
+    updatedReport: Report,
+    pin?: string
+  ): Promise<boolean> => {
+    const isAdminUser = Boolean(
+      user && !user.isAnonymous && isOfficialAdminEmail(user.email)
+    );
+
+    if (supabase) {
+      if (isAdminUser) {
+        const { error } = await supabase
+          .from('reports')
+          .update(mapReportToDbRow(updatedReport))
+          .eq('id', updatedReport.id);
+        if (error) {
+          console.error('Erro ao atualizar relato (admin) no Supabase:', error.message);
+          return false;
+        }
+      } else {
+        if (!pin || !pin.trim()) {
+          return false;
+        }
+        const { data, error } = await supabase.rpc('update_report_with_pin', {
+          p_id: updatedReport.id,
+          p_pin: pin.trim(),
+          p_data: mapReportToDbRow(updatedReport)
+        });
+        if (error) {
+          console.error('Erro ao atualizar relato com PIN no Supabase:', error.message);
+          return false;
+        }
+        if (data !== true) {
+          return false;
+        }
+      }
+    }
+
+    const sanitizedUpdated: Report = { ...updatedReport, accessKey: '' };
     setReports((prev) => {
-      const updated = prev.map((r) => (r.id === updatedReport.id ? updatedReport : r));
-      localStorage.setItem('assedioaki_reports', JSON.stringify(updated));
+      const updated = prev.map((r) => (r.id === sanitizedUpdated.id ? sanitizedUpdated : r));
+      localStorage.setItem(
+        'assedioaki_reports',
+        JSON.stringify(updated.map(sanitizeReportForLocalCache))
+      );
       return updated;
     });
-    setMyReportIds((prev) => (prev.includes(updatedReport.id) ? prev : [updatedReport.id, ...prev]));
-    if (supabase) {
-      await supabase.from('reports').upsert(mapReportToDbRow(updatedReport));
-    }
+    setMyReportIds((prev) =>
+      prev.includes(updatedReport.id) ? prev : [updatedReport.id, ...prev]
+    );
+    setEditingPin('');
+    return true;
   };
 
   const handleAddComment = async (reportId: string, newComment: ReportComment) => {
@@ -338,7 +446,7 @@ export default function App() {
     );
 
     if (supabase) {
-      await supabase.from('report_comments').insert({
+      const { error } = await supabase.from('report_comments').insert({
         id: newComment.id,
         report_id: reportId,
         author_name: newComment.authorName,
@@ -348,19 +456,55 @@ export default function App() {
         time_zone: newComment.timeZone || null,
         created_at: newComment.createdAt
       });
+      if (error) {
+        console.error('Erro ao inserir comentário no Supabase:', error.message);
+      }
     }
   };
 
-  const handleDeleteReport = async (reportId: string) => {
+  const handleDeleteReport = async (
+    reportId: string,
+    pin?: string
+  ): Promise<boolean> => {
+    const isAdminUser = Boolean(
+      user && !user.isAnonymous && isOfficialAdminEmail(user.email)
+    );
+
+    if (supabase) {
+      if (isAdminUser) {
+        const { error } = await supabase.from('reports').delete().eq('id', reportId);
+        if (error) {
+          console.error('Erro ao excluir relato (admin) no Supabase:', error.message);
+          return false;
+        }
+      } else {
+        if (!pin || !pin.trim()) {
+          return false;
+        }
+        const { data, error } = await supabase.rpc('delete_report_with_pin', {
+          p_id: reportId,
+          p_pin: pin.trim()
+        });
+        if (error) {
+          console.error('Erro ao excluir relato com PIN no Supabase:', error.message);
+          return false;
+        }
+        if (data !== true) {
+          return false;
+        }
+      }
+    }
+
     setReports((prev) => {
       const updated = prev.filter((r) => r.id !== reportId);
-      localStorage.setItem('assedioaki_reports', JSON.stringify(updated));
+      localStorage.setItem(
+        'assedioaki_reports',
+        JSON.stringify(updated.map(sanitizeReportForLocalCache))
+      );
       return updated;
     });
     setMyReportIds((prev) => prev.filter((id) => id !== reportId));
-    if (supabase) {
-      await supabase.from('reports').delete().eq('id', reportId);
-    }
+    return true;
   };
 
   const handleDeleteComment = async (reportId: string, commentId: string) => {
@@ -374,11 +518,17 @@ export default function App() {
         }
         return rep;
       });
-      localStorage.setItem('assedioaki_reports', JSON.stringify(updated));
+      localStorage.setItem(
+        'assedioaki_reports',
+        JSON.stringify(updated.map(sanitizeReportForLocalCache))
+      );
       return updated;
     });
     if (supabase) {
-      await supabase.from('report_comments').delete().eq('id', commentId);
+      const { error } = await supabase.from('report_comments').delete().eq('id', commentId);
+      if (error) {
+        console.error('Erro ao excluir comentário no Supabase:', error.message);
+      }
     }
   };
 
@@ -389,37 +539,73 @@ export default function App() {
 
   const handleNewReportAtLocation = (lat: number, lng: number, address: string) => {
     setEditingReport(null);
+    setEditingPin('');
     setReportLocationPreload({ lat, lng, address });
     navigateTo('report');
   };
 
-  const handleAddTimelineNote = async (reportId: string, note: string) => {
-    const newEvent = {
+  const handleAddTimelineNote = async (
+    reportId: string,
+    note: string,
+    pin?: string,
+    currentTimeline?: TimelineEvent[]
+  ): Promise<boolean> => {
+    const newEvent: TimelineEvent = {
       id: 'tl-' + Date.now(),
       date: new Date().toISOString(),
       title: 'Atualização registrada por você',
       note,
-      actor: 'Usuária' as const
+      actor: 'Usuária'
     };
 
-    setReports((prev) =>
-      prev.map((r) => {
-        if (r.id === reportId) {
-          const updatedTimeline = [...r.timeline, newEvent];
-          if (supabase) {
-            supabase
-              .from('reports')
-              .update({ timeline: updatedTimeline, updated_at: new Date().toISOString() })
-              .eq('id', reportId);
-          }
-          return {
-            ...r,
-            timeline: updatedTimeline
-          };
-        }
-        return r;
-      })
+    const existingReport = reports.find((r) => r.id === reportId);
+    const baseTimeline = currentTimeline ?? existingReport?.timeline ?? [];
+    const updatedTimeline = [...baseTimeline, newEvent];
+
+    const isAdminUser = Boolean(
+      user && !user.isAnonymous && isOfficialAdminEmail(user.email)
     );
+
+    if (supabase) {
+      if (isAdminUser) {
+        const { error } = await supabase
+          .from('reports')
+          .update({ timeline: updatedTimeline, updated_at: new Date().toISOString() })
+          .eq('id', reportId);
+        if (error) {
+          console.error('Erro ao atualizar timeline (admin) no Supabase:', error.message);
+          return false;
+        }
+      } else {
+        if (!pin || !pin.trim()) {
+          return false;
+        }
+        const { data, error } = await supabase.rpc('update_timeline_with_pin', {
+          p_id: reportId,
+          p_pin: pin.trim(),
+          p_timeline: updatedTimeline
+        });
+        if (error) {
+          console.error('Erro ao atualizar timeline com PIN no Supabase:', error.message);
+          return false;
+        }
+        if (data !== true) {
+          return false;
+        }
+      }
+    }
+
+    setReports((prev) =>
+      prev.map((r) =>
+        r.id === reportId
+          ? {
+              ...r,
+              timeline: updatedTimeline
+            }
+          : r
+      )
+    );
+    return true;
   };
 
   const handleRedirectExternal = () => {
@@ -484,6 +670,7 @@ export default function App() {
         onClose={() => setIsMenuModalOpen(false)}
         onOpenReport={() => {
           setEditingReport(null);
+          setEditingPin('');
           setIsMenuModalOpen(false);
           navigateTo('report');
         }}
@@ -496,8 +683,9 @@ export default function App() {
           setIsMenuModalOpen(false);
           handleSelectReportForTrack(reportId);
         }}
-        onEditReport={(report) => {
+        onEditReport={(report, pin) => {
           setEditingReport(report);
+          setEditingPin(pin || '');
           setIsMenuModalOpen(false);
           navigateTo('report');
         }}
@@ -509,6 +697,7 @@ export default function App() {
         activeSection={activeSection}
         onSelectSection={(sec) => {
           setEditingReport(null);
+          setEditingPin('');
           navigateTo(sec);
         }}
         onQuickExit={() => setIsMasked(true)}
@@ -541,6 +730,7 @@ export default function App() {
               onNewReportAtLocation={handleNewReportAtLocation}
               onOpenNewReport={() => {
                 setEditingReport(null);
+                setEditingPin('');
                 navigateTo('report');
               }}
               onSelectReportForTrack={handleSelectReportForTrack}
@@ -595,15 +785,18 @@ export default function App() {
             initialLng={reportLocationPreload.lng}
             initialAddress={reportLocationPreload.address}
             editingReport={editingReport}
+            editingPin={editingPin}
             onSubmitSuccess={handleAddNewReport}
             onUpdateSuccess={handleUpdateReport}
             onCancel={() => {
               setEditingReport(null);
+              setEditingPin('');
               navigateTo('heatmap');
             }}
             onEmergencyExit={() => setIsMasked(true)}
             onGoToTrack={(protocolId) => {
               setEditingReport(null);
+              setEditingPin('');
               handleSelectReportForTrack(protocolId);
             }}
             onRequireAuth={() => {
@@ -612,6 +805,7 @@ export default function App() {
             }}
             onOpenMyReports={() => {
               setEditingReport(null);
+              setEditingPin('');
               openInfoModal('my_reports');
             }}
           />

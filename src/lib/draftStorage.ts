@@ -9,6 +9,7 @@ export function saveReportDraft(draft: ReportDraft): void {
   try {
     const serialized = JSON.stringify({
       ...draft,
+      secretPin: '',
       savedAt: new Date().toISOString()
     });
     localStorage.setItem(DRAFT_STORAGE_KEY, serialized);

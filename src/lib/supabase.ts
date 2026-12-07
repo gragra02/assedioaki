@@ -54,37 +54,49 @@ export async function isGoogleOAuthEnabled(): Promise<boolean> {
 }
 
 export function mapDbRowToReport(row: any, comments: ReportComment[] = []): Report {
+  const hasCoordinates =
+    row.lat !== null &&
+    row.lat !== undefined &&
+    row.lng !== null &&
+    row.lng !== undefined &&
+    Number.isFinite(Number(row.lat)) &&
+    Number.isFinite(Number(row.lng));
+
+  const createdIso = row.created_at || new Date().toISOString();
+
   return {
     id: row.id,
-    accessKey: row.access_key,
-    isAnonymous: row.is_anonymous,
-    title: row.title,
-    category: row.category,
-    locationType: row.location_type,
-    address: row.address,
-    city: row.city,
-    state: row.state,
-    lat: row.lat,
-    lng: row.lng,
-    dateTime: row.date_time,
-    periodOfDay: row.period_of_day,
-    description: row.description,
+    accessKey: row.access_key ?? '',
+    isAnonymous: row.is_anonymous ?? true,
+    title: row.title || 'Relato sem título',
+    category: row.category || 'importunacao_sexual',
+    locationType: row.location_type || 'outro',
+    address: row.address || '',
+    city: row.city || 'Florianópolis',
+    state: row.state || 'SC',
+    lat: hasCoordinates ? Number(row.lat) : 0,
+    lng: hasCoordinates ? Number(row.lng) : 0,
+    dateTime: row.date_time || createdIso,
+    periodOfDay: row.period_of_day || 'noite',
+    description: row.description || '',
     aggressorDetails: row.aggressor_details || undefined,
     witnesses: row.witnesses || undefined,
-    riskLevel: row.risk_level,
-    status: row.status,
+    riskLevel: row.risk_level || 'alto',
+    status: row.status || 'registrada',
     forwardDestination: row.forward_destination || undefined,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
+    createdAt: createdIso,
+    updatedAt: row.updated_at || createdIso,
     encryptedPayload: row.encrypted_payload || undefined,
     encryptionHash: row.encryption_hash || undefined,
-    timeline: row.timeline || [],
-    attachments: row.attachments || [],
+    timeline: Array.isArray(row.timeline) ? row.timeline : [],
+    attachments: Array.isArray(row.attachments) ? row.attachments : [],
+    hideLocation: Boolean(row.hide_location) || !hasCoordinates ? true : undefined,
     comments
   };
 }
 
 export function mapReportToDbRow(report: Report) {
+  const isHidden = Boolean(report.hideLocation);
   return {
     id: report.id,
     access_key: report.accessKey,
@@ -95,8 +107,8 @@ export function mapReportToDbRow(report: Report) {
     address: report.address,
     city: report.city,
     state: report.state,
-    lat: report.lat,
-    lng: report.lng,
+    lat: isHidden ? null : report.lat,
+    lng: isHidden ? null : report.lng,
     date_time: report.dateTime,
     period_of_day: report.periodOfDay,
     description: report.description,

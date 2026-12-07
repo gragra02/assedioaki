@@ -4,10 +4,13 @@ import {
   CheckCircle2, Copy, Send, ChevronDown, ChevronUp, AlertTriangle, 
   ShieldCheck, ExternalLink, Scale, Heart,
   ShieldAlert, Search, AtSign, ArrowRight, FileText, MapPin, Clock, EyeOff, UserCheck,
-  Pencil, Trash2
+  Pencil, Trash2, Lock, AlertCircle
 } from 'lucide-react';
 import { SC_CITIES_NAMES } from '../lib/scCities';
 import { PRIVACY_TRUTHS } from '../lib/guidanceContent';
+import { supabase } from '../lib/supabase';
+import { decryptData } from '../lib/crypto';
+import { isOfficialAdminEmail } from '../lib/adminAuth';
 import { Report, SocialPlatformType, User } from '../types';
 
 export type MenuModalSection =
@@ -31,8 +34,8 @@ interface MenuModalProps {
   onOpenReport?: () => void;
   onSelectReport?: (reportId: string) => void;
   onTrackReport?: (reportId: string) => void;
-  onEditReport?: (report: Report) => void;
-  onDeleteReport?: (reportId: string) => void;
+  onEditReport?: (report: Report, pin?: string) => void;
+  onDeleteReport?: (reportId: string, pin?: string) => Promise<boolean> | boolean | void;
 }
 
 const PLATFORM_LABELS: Record<SocialPlatformType, string> = {
@@ -144,7 +147,9 @@ export const MenuModal: React.FC<MenuModalProps> = ({
     } else {
       setMobileView('list');
     }
-    setConfirmDeleteReportId(null);
+    setReportPinAction(null);
+    setReportPinInput('');
+    setReportPinError(null);
   }, [initialSection, isOpen]);
 
   // Quiz state for "Identifique o Tipo de Violência"
@@ -156,8 +161,17 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
   // Search & action state for "Meus relatos"
   const [myReportsSearch, setMyReportsSearch] = useState('');
-  const [confirmDeleteReportId, setConfirmDeleteReportId] = useState<string | null>(null);
+  const [reportPinAction, setReportPinAction] = useState<{
+    reportId: string;
+    mode: 'edit' | 'delete';
+  } | null>(null);
+  const [reportPinInput, setReportPinInput] = useState('');
+  const [reportPinError, setReportPinError] = useState<string | null>(null);
+  const [isSubmittingReportPin, setIsSubmittingReportPin] = useState(false);
   const [deletedNotice, setDeletedNotice] = useState<string | null>(null);
+  const isAdminUser = Boolean(
+    currentUser && !currentUser.isAnonymous && isOfficialAdminEmail(currentUser.email)
+  );
 
   // Contact form state
   const [contactName, setContactName] = useState('');
@@ -1121,7 +1135,16 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                             {onEditReport && (
                               <button
                                 type="button"
-                                onClick={() => onEditReport(rep)}
+                                onClick={() => {
+                                  const isSame =
+                                    reportPinAction?.reportId === rep.id &&
+                                    reportPinAction.mode === 'edit';
+                                  setReportPinAction(
+                                    isSame ? null : { reportId: rep.id, mode: 'edit' }
+                                  );
+                                  setReportPinInput('');
+                                  setReportPinError(null);
+                                }}
                                 className="min-h-[36px] px-3 py-1.5 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea] font-semibold text-xs rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
                               >
                                 <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1131,11 +1154,16 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                             {onDeleteReport && (
                               <button
                                 type="button"
-                                onClick={() =>
-                                  setConfirmDeleteReportId(
-                                    confirmDeleteReportId === rep.id ? null : rep.id
-                                  )
-                                }
+                                onClick={() => {
+                                  const isSame =
+                                    reportPinAction?.reportId === rep.id &&
+                                    reportPinAction.mode === 'delete';
+                                  setReportPinAction(
+                                    isSame ? null : { reportId: rep.id, mode: 'delete' }
+                                  );
+                                  setReportPinInput('');
+                                  setReportPinError(null);
+                                }}
                                 className="min-h-[36px] px-3 py-1.5 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] border border-[#e7cbd3] font-semibold text-xs rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
                               >
                                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1164,36 +1192,302 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                           </div>
                         </div>
 
-                        {confirmDeleteReportId === rep.id && onDeleteReport && (
-                          <div className="p-3.5 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                            <div className="flex items-start gap-2 text-xs text-[#7f3347]">
-                              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                              <span>
-                                Quer mesmo apagar o relato <strong className="font-mono">{rep.id}</strong>? Ele será removido do aplicativo e do mapa.
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-2 shrink-0 justify-end">
-                              <button
-                                type="button"
-                                onClick={() => setConfirmDeleteReportId(null)}
-                                className="min-h-[36px] px-3 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#e6dfee] font-medium text-xs rounded-xl transition-colors cursor-pointer"
-                              >
-                                Cancelar
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  onDeleteReport(rep.id);
-                                  setConfirmDeleteReportId(null);
+                        {reportPinAction?.reportId === rep.id && (
+                          <form
+                            onSubmit={async (e) => {
+                              e.preventDefault();
+                              const typedPin = reportPinInput.trim();
+                              setReportPinError(null);
+
+                              if (reportPinAction.mode === 'delete') {
+                                if (!onDeleteReport) return;
+                                if (!isAdminUser && !typedPin) {
+                                  setReportPinError('Digite o PIN deste relato para continuar.');
+                                  return;
+                                }
+                                setIsSubmittingReportPin(true);
+                                try {
+                                  const ok = await onDeleteReport(rep.id, typedPin);
+                                  if (ok === false) {
+                                    setReportPinError('Esse PIN não confere. Tente de novo, sem pressa.');
+                                    return;
+                                  }
+                                  setReportPinAction(null);
+                                  setReportPinInput('');
                                   setDeletedNotice(`Relato ${rep.id} apagado com tranquilidade.`);
                                   setTimeout(() => setDeletedNotice(null), 4000);
-                                }}
-                                className="min-h-[36px] px-3.5 py-1.5 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer"
-                              >
-                                Sim, apagar
-                              </button>
+                                } finally {
+                                  setIsSubmittingReportPin(false);
+                                }
+                                return;
+                              }
+
+                              if (!onEditReport) return;
+                              if (!typedPin) {
+                                setReportPinError('Digite o PIN deste relato para continuar.');
+                                return;
+                              }
+
+                              setIsSubmittingReportPin(true);
+                              try {
+                                let reportForEdit: Report = rep;
+                                if (supabase) {
+                                  const { data, error } = await supabase.rpc(
+                                    'get_report_by_protocol_and_pin',
+                                    {
+                                      p_id: rep.id,
+                                      p_pin: typedPin
+                                    }
+                                  );
+                                  if (error) {
+                                    console.error(
+                                      'Erro ao validar PIN para edição no Supabase:',
+                                      error.message
+                                    );
+                                  }
+                                  if (error || !data) {
+                                    setReportPinError(
+                                      'Esse PIN não confere. Tente de novo, sem pressa.'
+                                    );
+                                    return;
+                                  }
+
+                                  const rpcData = data as {
+                                    id?: string;
+                                    encrypted_payload?: unknown;
+                                    timeline?: Report['timeline'] | null;
+                                    status?: Report['status'] | null;
+                                  };
+
+                                  const rpcPayload = rpcData.encrypted_payload;
+                                  if (rpcPayload) {
+                                    try {
+                                      const payloadObj =
+                                        typeof rpcPayload === 'string'
+                                          ? JSON.parse(rpcPayload)
+                                          : (rpcPayload as {
+                                              ciphertext: string;
+                                              iv: string;
+                                              salt: string;
+                                            });
+                                      const decryptedStr = await decryptData(payloadObj, typedPin);
+                                      const parsed = JSON.parse(decryptedStr) as {
+                                        title?: string;
+                                        description?: string;
+                                        aggressorDetails?: string;
+                                        witnesses?: string;
+                                        socialPlatform?: string;
+                                        socialPlatforms?: SocialPlatformType[];
+                                        socialPlatformOther?: string;
+                                        aggressorProfile?: string;
+                                        isOnlineStalking?: boolean;
+                                        isAnonymous?: boolean;
+                                        userEmail?: string;
+                                        lat?: number | null;
+                                        lng?: number | null;
+                                        hideLocation?: boolean;
+                                        hasLocationOffset?: boolean;
+                                        locationOffsetMeters?: number;
+                                      };
+
+                                      let parsedOtherPlatform = parsed.socialPlatformOther;
+                                      if (!parsedOtherPlatform && parsed.socialPlatform) {
+                                        const matchOther =
+                                          parsed.socialPlatform.match(/Outros\s*\(([^)]+)\)/i);
+                                        if (matchOther?.[1]) {
+                                          parsedOtherPlatform = matchOther[1].trim();
+                                        }
+                                      }
+
+                                      const restoredPlatforms = Array.isArray(parsed.socialPlatforms)
+                                        ? parsed.socialPlatforms
+                                        : rep.socialPlatforms;
+
+                                      reportForEdit = {
+                                        ...rep,
+                                        accessKey: '',
+                                        lat:
+                                          typeof parsed.lat === 'number' &&
+                                          Number.isFinite(parsed.lat)
+                                            ? parsed.lat
+                                            : rep.lat,
+                                        lng:
+                                          typeof parsed.lng === 'number' &&
+                                          Number.isFinite(parsed.lng)
+                                            ? parsed.lng
+                                            : rep.lng,
+                                        status: rpcData.status || rep.status,
+                                        timeline: Array.isArray(rpcData.timeline)
+                                          ? rpcData.timeline
+                                          : rep.timeline,
+                                        title: parsed.title ?? rep.title,
+                                        description: parsed.description ?? rep.description,
+                                        aggressorDetails:
+                                          parsed.aggressorDetails ?? rep.aggressorDetails,
+                                        witnesses: parsed.witnesses ?? rep.witnesses,
+                                        socialPlatforms: restoredPlatforms,
+                                        socialPlatform:
+                                          restoredPlatforms && restoredPlatforms.length > 0
+                                            ? restoredPlatforms[0]
+                                            : rep.socialPlatform,
+                                        socialPlatformOther:
+                                          parsedOtherPlatform ?? rep.socialPlatformOther,
+                                        aggressorProfile:
+                                          parsed.aggressorProfile ?? rep.aggressorProfile,
+                                        isOnlineStalking:
+                                          parsed.isOnlineStalking ??
+                                          rep.isOnlineStalking ??
+                                          Boolean(
+                                            rep.locationType === 'internet' ||
+                                              (restoredPlatforms && restoredPlatforms.length > 0) ||
+                                              parsed.aggressorProfile
+                                          ),
+                                        isAnonymous:
+                                          typeof parsed.isAnonymous === 'boolean'
+                                            ? parsed.isAnonymous
+                                            : parsed.userEmail
+                                            ? parsed.userEmail === 'ANONIMO'
+                                            : rep.isAnonymous,
+                                        authorEmail:
+                                          parsed.userEmail &&
+                                          parsed.userEmail !== 'ANONIMO' &&
+                                          parsed.userEmail !== 'NAO_INFORMADO'
+                                            ? parsed.userEmail
+                                            : rep.authorEmail,
+                                        hideLocation: parsed.hideLocation ?? rep.hideLocation,
+                                        hasLocationOffset:
+                                          parsed.hasLocationOffset ?? rep.hasLocationOffset,
+                                        locationOffsetMeters:
+                                          parsed.locationOffsetMeters ?? rep.locationOffsetMeters
+                                      };
+                                    } catch (decryptErr) {
+                                      console.error(
+                                        'Erro ao descriptografar relato para edição:',
+                                        decryptErr
+                                      );
+                                      setReportPinError(
+                                        'Esse PIN não confere. Tente de novo, sem pressa.'
+                                      );
+                                      return;
+                                    }
+                                  } else {
+                                    reportForEdit = {
+                                      ...rep,
+                                      accessKey: '',
+                                      status: rpcData.status || rep.status,
+                                      timeline: Array.isArray(rpcData.timeline)
+                                        ? rpcData.timeline
+                                        : rep.timeline
+                                    };
+                                  }
+                                }
+                                setReportPinAction(null);
+                                setReportPinInput('');
+                                onEditReport(reportForEdit, typedPin);
+                              } finally {
+                                setIsSubmittingReportPin(false);
+                              }
+                            }}
+                            className={`p-3.5 rounded-xl border space-y-2.5 ${
+                              reportPinAction.mode === 'delete'
+                                ? 'bg-[#fbf2f4] border-[#e7cbd3]'
+                                : 'bg-[#faf8fb] border-[#ddd1ea]'
+                            }`}
+                          >
+                            <div
+                              className={`flex items-start gap-2 text-xs ${
+                                reportPinAction.mode === 'delete'
+                                  ? 'text-[#7f3347]'
+                                  : 'text-[#493d54]'
+                              }`}
+                            >
+                              {reportPinAction.mode === 'delete' ? (
+                                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                              ) : (
+                                <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#6d4c82]" aria-hidden="true" />
+                              )}
+                              <span>
+                                {reportPinAction.mode === 'delete' ? (
+                                  <>
+                                    {isAdminUser ? (
+                                      <>
+                                        Quer mesmo apagar o relato{' '}
+                                        <strong className="font-mono">{rep.id}</strong>? Ele será
+                                        removido do aplicativo e do mapa.
+                                      </>
+                                    ) : (
+                                      <>
+                                        Digite o PIN do relato{' '}
+                                        <strong className="font-mono">{rep.id}</strong> para confirmar a
+                                        exclusão. Ele será removido do aplicativo e do mapa.
+                                      </>
+                                    )}
+                                  </>
+                                ) : (
+                                  <>
+                                    Digite o PIN do relato{' '}
+                                    <strong className="font-mono">{rep.id}</strong> para editar suas
+                                    informações com proteção.
+                                  </>
+                                )}
+                              </span>
                             </div>
-                          </div>
+
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              {(!isAdminUser || reportPinAction.mode === 'edit') && (
+                                <input
+                                  type="password"
+                                  maxLength={6}
+                                  required
+                                  autoFocus
+                                  placeholder="Seu PIN"
+                                  aria-label={`PIN do relato ${rep.id}`}
+                                  value={reportPinInput}
+                                  onChange={(e) => {
+                                    setReportPinInput(e.target.value);
+                                    if (reportPinError) setReportPinError(null);
+                                  }}
+                                  className="w-full sm:w-44 min-h-[38px] px-3 py-1.5 bg-white border border-[#ddd1ea] rounded-xl text-xs text-[#261d2e] tracking-widest font-mono"
+                                />
+                              )}
+
+                              <div className="flex items-center gap-2 shrink-0 justify-end ml-auto">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setReportPinAction(null);
+                                    setReportPinInput('');
+                                    setReportPinError(null);
+                                  }}
+                                  className="min-h-[36px] px-3 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#e6dfee] font-medium text-xs rounded-xl transition-colors cursor-pointer"
+                                >
+                                  Cancelar
+                                </button>
+                                <button
+                                  type="submit"
+                                  disabled={isSubmittingReportPin}
+                                  className={`min-h-[36px] px-3.5 py-1.5 text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50 ${
+                                    reportPinAction.mode === 'delete'
+                                      ? 'bg-[#b05c72] hover:bg-[#914358]'
+                                      : 'bg-[#6d4c82] hover:bg-[#593c6b]'
+                                  }`}
+                                >
+                                  {isSubmittingReportPin
+                                    ? 'Verificando...'
+                                    : reportPinAction.mode === 'delete'
+                                    ? 'Sim, apagar'
+                                    : 'Continuar'}
+                                </button>
+                              </div>
+                            </div>
+
+                            {reportPinError && (
+                              <div className="p-2.5 bg-white border border-[#e7cbd3] rounded-xl text-xs text-[#7f3347] flex items-center gap-2">
+                                <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <span>{reportPinError}</span>
+                              </div>
+                            )}
+                          </form>
                         )}
                       </div>
                     );

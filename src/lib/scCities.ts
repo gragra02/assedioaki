@@ -331,3 +331,32 @@ export const getCityCoordinates = (cityName: string): [number, number] => {
   }
   return [-27.5954, -48.5480]; // Padrão: Florianópolis
 };
+
+// Detecta o município de Santa Catarina mais próximo a partir de coordenadas [lat, lng]
+export const findNearestCityByCoords = (lat: number, lng: number): string => {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || SC_CITIES_DATA.length === 0) {
+    return 'Florianópolis';
+  }
+
+  const R = 6371;
+  let closestName = SC_CITIES_DATA[0].name;
+  let closestDistKm = Infinity;
+
+  for (const city of SC_CITIES_DATA) {
+    const dLat = ((city.lat - lat) * Math.PI) / 180;
+    const dLon = ((city.lng - lng) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat * Math.PI) / 180) *
+        Math.cos((city.lat * Math.PI) / 180) *
+        Math.sin(dLon / 2) *
+        Math.sin(dLon / 2);
+    const distKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    if (distKm < closestDistKm) {
+      closestDistKm = distKm;
+      closestName = city.name;
+    }
+  }
+
+  return closestName;
+};

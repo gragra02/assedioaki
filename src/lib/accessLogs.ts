@@ -87,7 +87,7 @@ export const addAccessLog = async (
   } catch {}
 
   if (supabase) {
-    await supabase.from('access_logs').insert({
+    const { error } = await supabase.from('access_logs').insert({
       id: newLog.id,
       timestamp: newLog.timestamp,
       user_name: newLog.userName,
@@ -100,6 +100,9 @@ export const addAccessLog = async (
       device: newLog.device,
       status: newLog.status
     });
+    if (error) {
+      console.error('Erro ao registrar log de acesso no Supabase:', error.message);
+    }
   }
 
   return updated;
@@ -111,7 +114,10 @@ export const clearAccessLogs = async (): Promise<AccessLog[]> => {
   } catch {}
 
   if (supabase) {
-    await supabase.from('access_logs').delete().neq('id', '');
+    const { error } = await supabase.from('access_logs').delete().neq('id', '');
+    if (error) {
+      console.error('Erro ao limpar logs de acesso no Supabase:', error.message);
+    }
   }
 
   return [];
