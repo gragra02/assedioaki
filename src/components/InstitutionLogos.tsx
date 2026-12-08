@@ -279,6 +279,57 @@ export const NeavitLogo: React.FC<{ className?: string; showText?: boolean }> = 
 };
 
 // ==========================================
+// 5B. OUVIDORIA DAS MULHERES (MPSC)
+// ==========================================
+export const OuvidoriaMpscLogo: React.FC<{ className?: string; showText?: boolean }> = ({
+  className = "w-12 h-12",
+  showText = false
+}) => {
+  return (
+    <div className={`flex flex-col items-center justify-center ${className}`}>
+      <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" stroke="#6d4c82" strokeWidth="8" fill="#ffffff" />
+        <circle cx="100" cy="100" r="74" fill="#4f3461" />
+        {/* Balão de escuta acolhedora */}
+        <path
+          d="M 55 82 C 55 64 75 52 100 52 C 125 52 145 64 145 82 C 145 100 125 112 100 112 L 82 112 L 64 126 L 68 106 C 60 100 55 92 55 82 Z"
+          fill="#ffffff"
+        />
+        <text
+          x="100"
+          y="91"
+          fontFamily="sans-serif"
+          fontWeight="900"
+          fontSize="26"
+          fill="#6d4c82"
+          textAnchor="middle"
+        >
+          127
+        </text>
+        <text
+          x="100"
+          y="150"
+          fontFamily="sans-serif"
+          fontWeight="800"
+          fontSize="16"
+          fill="#f3eef8"
+          textAnchor="middle"
+          letterSpacing="1.5"
+        >
+          MPSC
+        </text>
+      </svg>
+      {showText && (
+        <div className="text-center mt-1">
+          <span className="block text-[10px] font-black text-purple-950 uppercase leading-none">OUVIDORIA</span>
+          <span className="block text-[8px] font-bold text-purple-800 uppercase leading-tight">MPSC</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ==========================================
 // 6. CEAV (CENTRAL ESPECIALIZADA DE ATENDIMENTO ÀS VÍTIMAS - TJSC)
 // ==========================================
 export const CeavLogo: React.FC<{ className?: string; showText?: boolean }> = ({ 

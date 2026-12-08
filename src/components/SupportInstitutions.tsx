@@ -20,11 +20,13 @@ import {
   PcscLogo,
   PmscLogo,
   CeavLogo,
-  MptLogo
+  MptLogo,
+  OuvidoriaMpscLogo
 } from './InstitutionLogos';
 
 export type InstitutionKey =
   | 'neavit'
+  | 'ouvidoria_mulheres_mpsc'
   | 'oab_por_elas'
   | 'defendelas'
   | 'pc_por_elas'
@@ -44,10 +46,16 @@ interface InstitutionData {
   phone: string;
   phoneClean: string;
   phoneLabel?: string;
+  phoneActionLabel?: string;
+  secondaryPhone?: string;
+  secondaryPhoneClean?: string;
+  secondaryPhoneActionLabel?: string;
   whatsapp?: string;
   whatsappClean?: string;
   email?: string;
+  emailActionLabel?: string;
   website: string;
+  websiteActionLabel?: string;
   primaryActionLabel?: string;
   primaryActionAriaLabel?: string;
   appDownloadUrl?: string;
@@ -82,6 +90,36 @@ export const INSTITUTIONS: Record<InstitutionKey, InstitutionData> = {
     ],
     howToAccess:
       'O atendimento pode ser solicitado por e-mail, telefone ou presencialmente em uma Promotoria de Justiça de Santa Catarina.'
+  },
+  ouvidoria_mulheres_mpsc: {
+    id: 'ouvidoria_mulheres_mpsc',
+    name: 'Ouvidoria das Mulheres (MPSC)',
+    shortName: 'Ouvidoria das Mulheres',
+    subtitle: 'MPSC • 127',
+    badge: 'MPSC • Ministério Público de Santa Catarina',
+    organization: 'Ministério Público de Santa Catarina (MPSC)',
+    tagline:
+      'Canal do Ministério Público de Santa Catarina para escuta, orientação e denúncia de violência contra a mulher.',
+    description:
+      'Canal do Ministério Público de Santa Catarina para escuta, orientação e denúncia de violência contra a mulher.',
+    phone: '127',
+    phoneClean: '127',
+    phoneActionLabel: 'Ligar 127',
+    secondaryPhone: '(48) 3229-9306',
+    secondaryPhoneClean: '+554832299306',
+    secondaryPhoneActionLabel: 'Ligar (48) 3229-9306',
+    email: 'ouvidoriadasmulheres@mpsc.mp.br',
+    emailActionLabel: 'Enviar e-mail',
+    website: 'https://www.mpsc.mp.br/ouvidoria',
+    websiteActionLabel: 'Acessar o site',
+    hours: 'Atendimento pelo 127, telefone (48) 3229-9306, e-mail e site oficial',
+    services: [
+      'Escuta acolhedora e qualificada para mulheres em situação de violência',
+      'Orientação sobre canais de apoio e direitos em Santa Catarina',
+      'Recebimento de denúncias e manifestações pelo Ministério Público'
+    ],
+    howToAccess:
+      'Você pode ligar para 127 ou (48) 3229-9306, enviar e-mail para ouvidoriadasmulheres@mpsc.mp.br ou acessar o site da Ouvidoria do MPSC.'
   },
   oab_por_elas: {
     id: 'oab_por_elas',
@@ -264,10 +302,11 @@ export const SupportInstitutions: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 pt-2 border-t border-[#efe9f4]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-[#efe9f4]">
           {(
             [
               { key: 'neavit', Logo: NeavitLogo },
+              { key: 'ouvidoria_mulheres_mpsc', Logo: OuvidoriaMpscLogo },
               { key: 'oab_por_elas', Logo: OabLogo },
               { key: 'defendelas', Logo: DefendelasLogo },
               { key: 'pc_por_elas', Logo: PcscLogo },
@@ -309,6 +348,7 @@ export const SupportInstitutions: React.FC = () => {
           <div className="flex items-start gap-4">
             <div className="w-16 h-16 rounded-2xl bg-[#faf8fb] p-2 border border-[#e6dfee] flex items-center justify-center shrink-0">
               {selectedKey === 'neavit' && <NeavitLogo className="w-full h-full" />}
+              {selectedKey === 'ouvidoria_mulheres_mpsc' && <OuvidoriaMpscLogo className="w-full h-full" />}
               {selectedKey === 'oab_por_elas' && <OabLogo className="w-full h-full" />}
               {selectedKey === 'defendelas' && <DefendelasLogo className="w-full h-full" />}
               {selectedKey === 'pc_por_elas' && <PcscLogo className="w-full h-full" />}
@@ -371,7 +411,28 @@ export const SupportInstitutions: React.FC = () => {
                 }`}
               >
                 <PhoneCall className="w-4 h-4" aria-hidden="true" />
-                <span>Ligar</span>
+                <span>{activeInst.phoneActionLabel || 'Ligar'}</span>
+              </a>
+            )}
+
+            {activeInst.secondaryPhoneClean && (
+              <a
+                href={`tel:${activeInst.secondaryPhoneClean}`}
+                aria-label={activeInst.secondaryPhoneActionLabel || `Ligar para ${activeInst.secondaryPhone}`}
+                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+              >
+                <PhoneCall className="w-4 h-4" aria-hidden="true" />
+                <span>{activeInst.secondaryPhoneActionLabel || activeInst.secondaryPhone}</span>
+              </a>
+            )}
+
+            {activeInst.email && activeInst.emailActionLabel && (
+              <a
+                href={`mailto:${activeInst.email}`}
+                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-medium text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>{activeInst.emailActionLabel}</span>
               </a>
             )}
 
@@ -395,7 +456,7 @@ export const SupportInstitutions: React.FC = () => {
                 className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-medium text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <Globe className="w-4 h-4" aria-hidden="true" />
-                <span>Site oficial</span>
+                <span>{activeInst.websiteActionLabel || 'Site oficial'}</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
@@ -448,6 +509,15 @@ export const SupportInstitutions: React.FC = () => {
                   <PhoneCall className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
                   <span>{activeInst.phone}</span>
                 </a>
+                {activeInst.secondaryPhoneClean && activeInst.secondaryPhone && (
+                  <a
+                    href={`tel:${activeInst.secondaryPhoneClean}`}
+                    className="text-[#261d2e] font-semibold hover:text-[#6d4c82] flex items-center gap-2 pt-1"
+                  >
+                    <PhoneCall className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                    <span>{activeInst.secondaryPhone}</span>
+                  </a>
+                )}
               </div>
 
               {activeInst.whatsapp && (
