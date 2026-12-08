@@ -275,6 +275,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     if (existingDraft) {
       setSavedDraftPrompt(existingDraft);
     }
+    // Depende apenas de `editingReport`: limpar `editingPin` no pai após salvar não deve reiniciar o formulário.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editingReport]);
+
+  useEffect(() => {
+    if (editingReport && editingPin) {
+      setSecretPin(editingPin);
+    }
   }, [editingReport, editingPin]);
 
   // Sync coordinates and detected SC city when opening new report from a map click preload
