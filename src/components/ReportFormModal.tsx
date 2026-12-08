@@ -291,7 +291,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     if (pendingIdentifiedAuth && user && !user.isAnonymous) {
       setIsAnonymous(false);
       setPendingIdentifiedAuth(false);
-      setDraftSavedNotice(`Você entrou como ${user.name}. Seu relato ficará ligado ao seu perfil com sigilo.`);
+      setDraftSavedNotice(`Você entrou como ${user.name}. Seu relato ficará ligado à sua conta, e seu nome não aparece no mapa.`);
       setTimeout(() => setDraftSavedNotice(null), 4000);
     }
   }, [pendingIdentifiedAuth, user]);
@@ -801,7 +801,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 id: 'tl-' + Date.now(),
                 date: nowIso,
                 title: 'Relato atualizado por você',
-                note: `Informações editadas e protegidas novamente com seu PIN${privacyNoteSuffix}`,
+                note: `Informações editadas por você${privacyNoteSuffix}`,
                 actor: 'Usuária'
               }
             ]
@@ -810,7 +810,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 id: 'tl-' + Date.now(),
                 date: nowIso,
                 title: 'Relato salvo no aplicativo',
-                note: `Salvo sob o código ${protocolId} com proteção por PIN${privacyNoteSuffix}`,
+                note: `Salvo sob o código ${protocolId}${privacyNoteSuffix}`,
                 actor: 'Sistema AssédioAki'
               }
             ],
@@ -874,7 +874,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             Onde isso aconteceu na internet? (opcional)
           </h4>
           <p className="text-xs text-[#5a4e66] mt-0.5 leading-relaxed">
-            Se quiser, marque a rede social ou aplicativo e o perfil usado pela pessoa. Sua identidade continua protegida.
+            Se quiser, marque a rede social ou aplicativo e o perfil usado pela pessoa. Seu nome não aparece no mapa.
           </p>
         </div>
       </div>
@@ -977,7 +977,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             </h1>
             <p className="text-xs sm:text-sm text-[#5a4e66]">
               {isEditMode
-                ? 'Ajuste o que precisar, no seu tempo, e salve novamente com proteção.'
+                ? 'Ajuste o que precisar, no seu tempo, e salve novamente.'
                 : 'Você pode usar sem se identificar · Seu rascunho é salvo sozinho neste aparelho'}
             </p>
           </div>
@@ -1176,7 +1176,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     <div className="flex items-center justify-between gap-2 font-semibold text-sm text-[#261d2e]">
                       <span className="flex items-center gap-2">
                         <UserCheck className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
-                        <span>Com meu perfil (em sigilo)</span>
+                        <span>Com meu perfil</span>
                       </span>
                       {(!user || user.isAnonymous) && (
                         <span className="text-[11px] font-medium bg-white text-[#4f3461] px-2 py-0.5 rounded-lg border border-[#ddd1ea]">
@@ -1186,7 +1186,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     </div>
                     <p className="text-xs text-[#5a4e66] mt-1">
                       {user && !user.isAnonymous
-                        ? `Conectada como ${user.name}. Seus dados continuam em sigilo.`
+                        ? `Conectada como ${user.name}. Seu nome não aparece no mapa.`
                         : 'Se preferir vincular à sua conta, abriremos o login e voltaremos direto para cá.'}
                     </p>
                   </button>
@@ -1369,8 +1369,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <label htmlFor="report-title-input" className="block text-xs font-semibold text-[#261d2e] mb-1">
                   Resumo curto da situação
                 </label>
+                <p id="report-title-visibility" className="mb-1.5 text-xs text-[#5a4e66] leading-relaxed">
+                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
+                </p>
                 <input
                   id="report-title-input"
+                  aria-describedby="report-title-visibility"
                   type="text"
                   required
                   placeholder={
@@ -1382,9 +1386,6 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   onChange={(e) => setTitle(e.target.value)}
                   className="w-full min-h-[44px] px-3.5 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                 />
-                <p className="mt-1.5 text-xs text-[#5a4e66] leading-relaxed">
-                  O título e o relato ficam visíveis no mapa para outras mulheres. Evite nomes, telefones ou endereços exatos — use o campo sobre o agressor, que fica protegido pelo seu PIN.
-                </p>
               </div>
 
               <div className="flex justify-end pt-2">
@@ -1464,8 +1465,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   </div>
                 </div>
 
+                <p id="report-address-visibility" className="mb-1.5 text-xs text-[#5a4e66] leading-relaxed">
+                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
+                </p>
                 <input
                   id="report-address-input"
+                  aria-describedby="report-address-visibility"
                   type="text"
                   required={locationPrivacyMode !== 'none' && !isDigitalReportContext && !isAnonymous}
                   placeholder={
@@ -1673,9 +1678,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {step === 3 && (
             <div className="space-y-5">
               <div className="p-3.5 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-xs text-[#493d54] leading-relaxed flex items-start gap-2.5">
-                <Lock className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  O título e o relato ficam visíveis no mapa para outras mulheres. Evite nomes, telefones ou endereços exatos — use o campo sobre o agressor, que fica protegido pelo seu PIN.
+                <AlertCircle className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                <span id="report-description-visibility">
+                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
                 </span>
               </div>
 
@@ -1685,6 +1690,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 </label>
                 <textarea
                   id="report-description"
+                  aria-describedby="report-description-visibility"
                   rows={4}
                   required
                   placeholder="Escreva do seu jeito, apenas o que se sentir confortável em contar..."
@@ -1803,7 +1809,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               <div className="p-4 sm:p-5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl space-y-2.5">
                 <div className="flex items-center gap-2 text-[#4f3461] font-semibold text-sm">
                   <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Como seus dados ficam protegidos</span>
+                  <span>Como seus dados são usados</span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
                   Localização escolhida:{' '}
@@ -1817,7 +1823,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   .
                 </p>
                 <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
-                  O texto completo do seu relato fica protegido com o seu PIN. Você poderá consultar, editar ou apagar quando quiser em <strong>Menu → Meus relatos</strong>.
+                  O título, o relato, a cidade e o local aparecem para quem visita o site, para que outras mulheres possam se apoiar. Seu nome e e-mail, as informações sobre quem fez isso e as testemunhas não aparecem no mapa. O seu PIN serve para consultar, editar e apagar este relato quando quiser em <strong>Menu → Meus relatos</strong>.
                 </p>
               </div>
 
@@ -1889,10 +1895,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {isEncrypting
-                      ? 'Salvando com segurança...'
+                      ? 'Salvando...'
                       : isEditMode
-                      ? 'Salvar alterações com proteção'
-                      : 'Salvar relato com proteção'}
+                      ? 'Salvar alterações'
+                      : 'Salvar relato'}
                   </span>
                 </button>
               </div>
@@ -1907,7 +1913,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#26543b]">
-              {isEditMode ? 'Alterações salvas com proteção' : 'Relato salvo com proteção'}
+              {isEditMode ? 'Alterações salvas' : 'Relato salvo'}
             </p>
             <h2 className="text-2xl font-semibold text-[#261d2e] font-heading">
               {isEditMode ? 'Seu relato foi atualizado' : 'Guarde o código do seu relato'}

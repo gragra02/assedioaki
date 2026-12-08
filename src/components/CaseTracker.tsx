@@ -119,7 +119,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
           setDecryptedText(decrypted);
         }
       } catch {
-        setDecryptedText(found?.description || 'Conteúdo protegido pelo PIN informado.');
+        setDecryptedText(found?.description || 'Não foi possível mostrar o relato agora.');
       }
     } else if (found?.description) {
       setDecryptedText(found.description);
@@ -149,12 +149,12 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
         isAnonymous: parsedPayloadContent?.userEmail
           ? parsedPayloadContent.userEmail === 'ANONIMO'
           : true,
-        title: parsedPayloadContent?.title || 'Relato protegido',
+        title: parsedPayloadContent?.title || 'Relato sem título',
         category: 'importunacao_sexual',
         socialPlatforms: parsedPayloadContent?.socialPlatforms,
         aggressorProfile: parsedPayloadContent?.aggressorProfile,
         locationType: 'outros',
-        address: 'Localização protegida',
+        address: 'Local não informado',
         city: 'Santa Catarina',
         state: 'SC',
         lat: -27.5954,
@@ -230,7 +230,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
               Acompanhar meu relato
             </h2>
             <p className="text-sm text-[#5a4e66]">
-              Digite o código do relato e o seu PIN para abrir o que você salvou com privacidade.
+              Digite o código do relato e o seu PIN para consultar e acompanhar o que você contou.
             </p>
           </div>
         </div>
@@ -360,7 +360,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
                 <ShieldCheck className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
                 <span>O que você contou</span>
               </span>
-              <span className="text-xs text-[#5a4e66]">Protegido com seu PIN</span>
+              <span className="text-xs text-[#5a4e66]">Aberto com seu código e PIN</span>
             </div>
 
             <div className="text-sm text-[#493d54] space-y-2">
@@ -372,7 +372,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
               </p>
               <p>
                 <strong className="text-[#261d2e]">Modalidade:</strong>{' '}
-                {activeReport.isAnonymous ? 'Relato anônimo' : 'Identificado com sigilo'}
+                {activeReport.isAnonymous ? 'Relato anônimo' : 'Ligado à sua conta (seu nome não aparece no mapa)'}
               </p>
               {((activeReport.socialPlatforms && activeReport.socialPlatforms.length > 0) ||
                 activeReport.socialPlatform) && (

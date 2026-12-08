@@ -1427,7 +1427,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                   <>
                                     Digite o PIN do relato{' '}
                                     <strong className="font-mono">{rep.id}</strong> para editar suas
-                                    informações com proteção.
+                                    informações.
                                   </>
                                 )}
                               </span>
@@ -1678,7 +1678,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
               <div className="space-y-4 text-xs sm:text-sm text-[#493d54] leading-relaxed">
                 <p>
-                  O <strong>Assédio Aki</strong> reúne em um único lugar orientações claras sobre direitos, contatos oficiais de atendimento em Santa Catarina, mapa de delegacias e hospitais e uma ferramenta opcional de registro protegido por PIN.
+                  O <strong>Assédio Aki</strong> reúne em um único lugar orientações claras sobre direitos, contatos oficiais de atendimento em Santa Catarina, mapa de delegacias e hospitais e uma ferramenta opcional para registrar relatos, que você pode consultar, editar e apagar com um PIN.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -1916,7 +1916,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   Dúvidas frequentes sobre o Assédio Aki
                 </h4>
                 <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
-                  Explicações claras sobre sigilo, mapa aproximado e como buscar ajuda em Santa Catarina.
+                  Explicações claras sobre o que aparece no mapa, para que serve o PIN e como buscar ajuda em Santa Catarina.
                 </p>
               </div>
 
@@ -1924,7 +1924,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 {[
                   {
                     q: '1. Posso mesmo contar o que aconteceu sem me identificar?',
-                    a: 'Sim. Você pode usar sem se identificar, sem informar nome, CPF ou telefone. Os detalhes que você escreve ficam protegidos pelo PIN escolhido, e no mapa mostramos apenas um ponto aproximado — por isso, evite escrever dados pessoais no título.'
+                    a: 'Sim. Você pode usar sem informar nome, CPF ou telefone. Só lembre que o título, o relato, a cidade e o local que você digitar aparecem no mapa para quem visita o site. Por isso, não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa. As informações sobre quem fez isso e as testemunhas não aparecem no mapa.'
                   },
                   {
                     q: '2. Para que servem o código do relato e o PIN?',
@@ -1936,7 +1936,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   },
                   {
                     q: '4. O que outras pessoas veem no Mapa de Calor?',
-                    a: 'O mapa mostra áreas aproximadas de relatos (nunca o endereço exato de uma casa) e a localização das DPCAMIs / DEAMs (delegacias que atendem mulheres) e hospitais 24h em SC.'
+                    a: 'O mapa mostra o título, o relato, a cidade e o local digitado em cada relato. O ponto no mapa fica aproximado, exato ou não aparece, conforme a escolha de quem contou. O mapa também mostra as DPCAMIs / DEAMs (delegacias que atendem mulheres) e hospitais 24h em SC.'
                   },
                   {
                     q: '5. Como funciona o botão "Sair rápido"?',

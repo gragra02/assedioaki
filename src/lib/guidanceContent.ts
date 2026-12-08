@@ -70,6 +70,6 @@ export const PRIVACY_TRUTHS = [
   },
   {
     title: 'Como cuidamos do que você conta aqui',
-    text: 'Quando você salva um relato no app, os detalhes ficam trancados com o seu PIN, e no mapa aparece apenas um ponto aproximado para proteger você. Para investigação policial oficial, procure sempre o 180, 181, 190 ou a Delegacia Virtual de SC.'
+    text: 'Quando você salva um relato, o título, o relato, a cidade e o local que você digitou aparecem no mapa para quem visita o site. O ponto no mapa fica aproximado, exato ou não aparece, como você escolher. Seu nome e e-mail, as informações sobre quem fez isso e as testemunhas não aparecem no mapa. O PIN serve para você consultar, editar e apagar o relato. Para investigação policial oficial, procure sempre o 180, 181, 190 ou a Delegacia Virtual de SC.'
   }
 ];

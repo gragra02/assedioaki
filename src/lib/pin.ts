@@ -9,7 +9,7 @@
  */
 export function validateNewReportPin(pin: string): string | null {
   if (!pin || pin.trim().length === 0) {
-    return 'Escolha um PIN de 4 a 6 números para proteger o seu relato.';
+    return 'Escolha um PIN de 4 a 6 números para consultar, editar e apagar o seu relato depois.';
   }
 
   if (!/^\d+$/.test(pin)) {

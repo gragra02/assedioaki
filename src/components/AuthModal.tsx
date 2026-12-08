@@ -317,7 +317,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {requireIdentified && (
           <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-xs text-[#493d54] leading-relaxed">
-            Para salvar o relato com <strong className="text-[#261d2e]">seu perfil em sigilo</strong>, entre na sua conta ou crie um perfil abaixo. Logo em seguida, voltaremos direto para o seu relato.
+            Para salvar o relato <strong className="text-[#261d2e]">ligado ao seu perfil</strong> (seu nome não aparece no mapa), entre na sua conta ou crie um perfil abaixo. Logo em seguida, voltaremos direto para o seu relato.
           </div>
         )}
 

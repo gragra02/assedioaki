@@ -89,7 +89,7 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
           <div className="flex items-start gap-2.5">
             <Lock className="w-4 h-4 text-[#6d4c82] shrink-0 mt-1" aria-hidden="true" />
             <p>
-              <strong className="text-[#261d2e]">Sigilo:</strong> você pode usar sem se identificar, e os relatos salvos aqui ficam protegidos pelo seu PIN.
+              <strong className="text-[#261d2e]">Privacidade:</strong> você pode usar sem se identificar. O título, o relato, a cidade e o local aparecem para quem visita o site, e o seu PIN serve para consultar, editar e apagar o seu relato.
             </p>
           </div>
 

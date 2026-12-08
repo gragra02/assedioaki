@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isReportActive = activeSection === 'report';
   const reportTooltip = isDraftAvailable
     ? 'Contar o que aconteceu — Rascunho salvo'
-    : 'Contar o que aconteceu — Protegido';
+    : 'Contar o que aconteceu';
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#e6dfee]">
