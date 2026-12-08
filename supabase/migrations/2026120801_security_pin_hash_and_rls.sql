@@ -295,12 +295,13 @@ SELECT
 FROM public.reports;
 
 GRANT SELECT ON public.reports_public TO anon, authenticated;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.reports_public FROM anon, authenticated;
 
 -- 7. Políticas RLS para reports e report_comments
 ALTER TABLE public.reports ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.report_comments ENABLE ROW LEVEL SECURITY;
 
--- reports: anon só pode inserir; apenas authenticated (admin) pode ler/editar/apagar direto
+-- reports: anon só pode inserir; apenas e-mails admin oficiais podem ler/editar/apagar direto
 DROP POLICY IF EXISTS "reports_anon_insert" ON public.reports;
 CREATE POLICY "reports_anon_insert"
   ON public.reports FOR INSERT
@@ -311,22 +312,42 @@ DROP POLICY IF EXISTS "reports_admin_select" ON public.reports;
 CREATE POLICY "reports_admin_select"
   ON public.reports FOR SELECT
   TO authenticated
-  USING (true);
+  USING (
+    lower(coalesce(auth.jwt() ->> 'email', '')) IN (
+      'admin@assedioaki.com.br',
+      'contato@assedioaki.com.br'
+    )
+  );
 
 DROP POLICY IF EXISTS "reports_admin_update" ON public.reports;
 CREATE POLICY "reports_admin_update"
   ON public.reports FOR UPDATE
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (
+    lower(coalesce(auth.jwt() ->> 'email', '')) IN (
+      'admin@assedioaki.com.br',
+      'contato@assedioaki.com.br'
+    )
+  )
+  WITH CHECK (
+    lower(coalesce(auth.jwt() ->> 'email', '')) IN (
+      'admin@assedioaki.com.br',
+      'contato@assedioaki.com.br'
+    )
+  );
 
 DROP POLICY IF EXISTS "reports_admin_delete" ON public.reports;
 CREATE POLICY "reports_admin_delete"
   ON public.reports FOR DELETE
   TO authenticated
-  USING (true);
+  USING (
+    lower(coalesce(auth.jwt() ->> 'email', '')) IN (
+      'admin@assedioaki.com.br',
+      'contato@assedioaki.com.br'
+    )
+  );
 
--- report_comments: anon pode ler e inserir; apenas authenticated (admin) pode apagar
+-- report_comments: anon pode ler e inserir; apenas e-mails admin oficiais podem apagar
 DROP POLICY IF EXISTS "comments_public_select" ON public.report_comments;
 CREATE POLICY "comments_public_select"
   ON public.report_comments FOR SELECT
@@ -343,4 +364,9 @@ DROP POLICY IF EXISTS "comments_admin_delete" ON public.report_comments;
 CREATE POLICY "comments_admin_delete"
   ON public.report_comments FOR DELETE
   TO authenticated
-  USING (true);
+  USING (
+    lower(coalesce(auth.jwt() ->> 'email', '')) IN (
+      'admin@assedioaki.com.br',
+      'contato@assedioaki.com.br'
+    )
+  );
