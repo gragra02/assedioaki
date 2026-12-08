@@ -22,6 +22,7 @@ import { SC_CITY_COORDINATES_MAP, SC_CITIES_NAMES } from '../lib/scCities';
 import { LocationPrivacyModal } from './LocationPrivacyModal';
 import { supabase } from '../lib/supabase';
 import { escapeHtml } from '../lib/escapeHtml';
+import { formatCityState, joinPlaceParts } from '../lib/reportLocation';
 
 interface NearbyReportRpcRow {
   id: string;
@@ -810,7 +811,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         </div>
         <div style="margin-bottom: 6px;">
           <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Onde foi (aproximado)</span><br/>
-          <strong style="color: #261d2e; font-weight: 600;">${tipoLocal}, ${reportCity}</strong>
+          <strong style="color: #261d2e; font-weight: 600;">${joinPlaceParts(tipoLocal, reportCity)}</strong>
         </div>
         <div style="margin-bottom: 8px;">
           <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Quando foi</span><br/>
@@ -864,7 +865,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
            <div style="font-size: 11px; color: #5a4e66; margin-top: 2px;">
              <span style="font-weight: 700; color: ${color};">● 1 relato</span> · ${categoryLabel} · ${formatRiskLabel(report.riskLevel)}
            </div>
-           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${safeAddress}, ${safeCity}</div>`,
+           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${joinPlaceParts(safeAddress, safeCity)}</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
       } else {
@@ -876,7 +877,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
            <div style="font-size: 11px; color: ${color}; font-weight: 600; margin-top: 2px;">
              Nível mais alto: ${formatRiskLabel(cluster.highestRisk)}
            </div>
-           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${safeClusterAddress}, ${safeClusterCity}</div>
+           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${joinPlaceParts(safeClusterAddress, safeClusterCity)}</div>
            <div style="font-size: 10.5px; color: #6d4c82; font-weight: 600; margin-top: 4px;">Toque para ver os ${cluster.count} relatos</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
@@ -1414,7 +1415,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             </div>
             <div>
               <span className="text-[#5a4e66] font-medium">Onde foi: </span>
-              <strong className="text-[#261d2e] font-semibold">{getTipoLocalPt(selectedReport.locationType, selectedReport.address)}, {selectedReport.city}</strong>
+              <strong className="text-[#261d2e] font-semibold">{joinPlaceParts(getTipoLocalPt(selectedReport.locationType, selectedReport.address), selectedReport.city)}</strong>
             </div>
             <div>
               <span className="text-[#5a4e66] font-medium">Quando foi: </span>
@@ -1450,7 +1451,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           <div className="space-y-1.5 text-xs text-[#5a4e66]">
             <div className="flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
-              <span>{selectedReport.address}, {selectedReport.city} ({selectedReport.state})</span>
+              <span>{joinPlaceParts(selectedReport.address, formatCityState(selectedReport.city, selectedReport.state)) || 'Local não informado'}</span>
             </div>
             {selectedReport.hideLocation ? (
               <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#7f3347] bg-[#fbf2f4] border border-[#e7cbd3] px-2.5 py-1 rounded-lg">
@@ -1581,7 +1582,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     </div>
                     <div>
                       <span className="text-[#5a4e66]">Onde foi: </span>
-                      <strong className="text-[#261d2e] font-semibold">{getTipoLocalPt(rep.locationType, rep.address)}, {rep.city}</strong>
+                      <strong className="text-[#261d2e] font-semibold">{joinPlaceParts(getTipoLocalPt(rep.locationType, rep.address), rep.city)}</strong>
                     </div>
                     <div>
                       <span className="text-[#5a4e66]">Quando foi: </span>

@@ -176,6 +176,8 @@ export interface ReportDraft {
   state: string;
   lat: number;
   lng: number;
+  /** true quando a pessoa marcou um ponto (mapa, "Estou no local agora" ou coordenadas). */
+  pointMarked?: boolean;
   dateTime: string;
   periodOfDay: 'manha' | 'tarde' | 'noite' | 'madrugada';
   description: string;

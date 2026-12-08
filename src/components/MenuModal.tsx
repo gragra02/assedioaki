@@ -7,6 +7,7 @@ import {
   Pencil, Trash2, Lock, AlertCircle
 } from 'lucide-react';
 import { SC_CITIES_NAMES } from '../lib/scCities';
+import { formatCityState, joinPlaceParts } from '../lib/reportLocation';
 import { PRIVACY_TRUTHS } from '../lib/guidanceContent';
 import { supabase } from '../lib/supabase';
 import { decryptData } from '../lib/crypto';
@@ -1121,8 +1122,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                               <MapPin className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
                               <span>
                                 {rep.hideLocation
-                                  ? `${rep.address} (sem ponto no mapa)`
-                                  : `${rep.address}, ${rep.city} (${rep.state})`}
+                                  ? rep.address.trim() ? `${rep.address} (sem ponto no mapa)` : 'Sem ponto no mapa'
+                                  : joinPlaceParts(rep.address, formatCityState(rep.city, rep.state)) || 'Local não informado'}
                               </span>
                             </span>
                             <span className="inline-flex items-center gap-1">

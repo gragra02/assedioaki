@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CaseStatus, Report, SocialPlatformType, TimelineEvent } from '../types';
 import { decryptData } from '../lib/crypto';
+import { formatCityState, joinPlaceParts } from '../lib/reportLocation';
 import { supabase } from '../lib/supabase';
 import { Search, Lock, ShieldCheck, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
@@ -367,8 +368,8 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
               <p>
                 <strong className="text-[#261d2e]">Local:</strong>{' '}
                 {activeReport.hideLocation
-                  ? `${activeReport.address} (sem ponto no mapa)`
-                  : `${activeReport.address}, ${activeReport.city} (${activeReport.state})`}
+                  ? activeReport.address.trim() ? `${activeReport.address} (sem ponto no mapa)` : 'Sem ponto no mapa'
+                  : joinPlaceParts(activeReport.address, formatCityState(activeReport.city, activeReport.state)) || 'Local não informado'}
               </p>
               <p>
                 <strong className="text-[#261d2e]">Modalidade:</strong>{' '}

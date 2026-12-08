@@ -13,7 +13,9 @@ import { validateNewReportPin } from '../lib/pin';
 import { saveReportDraft, getReportDraft, clearReportDraft } from '../lib/draftStorage';
 import { SC_CITIES_NAMES, getCityCoordinates, findNearestCityByCoords } from '../lib/scCities';
 import { applyPrivacyRadiusOffset } from '../lib/geo';
+import { cleanLocationAddress, getCityCenter } from '../lib/reportLocation';
 import { LocationPrivacyModal } from './LocationPrivacyModal';
+import { LocationPickerMap } from './LocationPickerMap';
 import {
   PostReportNoticeModal,
   shouldOpenPostReportNotice
@@ -133,27 +135,36 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     ? editingReport.city
     : hasInitialPreloadCoords
     ? findNearestCityByCoords(initialLat!, initialLng!)
-    : 'Florianópolis';
+    : '';
 
   const [locationType, setLocationType] = useState<LocationType>(editingReport?.locationType ?? 'transporte_publico');
   const [address, setAddress] = useState<string>(
-    editingReport?.address ||
-      initialAddress ||
-      (hasInitialPreloadCoords ? `Localização informada em ${initialDetectedCity}` : '')
+    editingReport
+      ? cleanLocationAddress(editingReport.address, editingReport.city, editingReport.state)
+      : cleanLocationAddress(initialAddress)
   );
   const [city, setCity] = useState<string>(initialDetectedCity);
   const [state, setState] = useState<string>(editingReport?.state || 'SC');
-  const fallbackCityCoords = getCityCoordinates(initialDetectedCity);
+  const fallbackCityCoords = getCityCenter(initialDetectedCity);
   const initialFormLat = editingReport
     ? editingReport.hideLocation
       ? fallbackCityCoords[0]
       : editingReport.lat
-    : initialLat ?? -27.5954;
+    : hasInitialPreloadCoords
+    ? initialLat!
+    : fallbackCityCoords[0];
   const initialFormLng = editingReport
     ? editingReport.hideLocation
       ? fallbackCityCoords[1]
       : editingReport.lng
-    : initialLng ?? -48.5480;
+    : hasInitialPreloadCoords
+    ? initialLng!
+    : fallbackCityCoords[1];
+  // true quando existe um ponto marcado pela pessoa (mapa, "Estou no local agora", coordenadas ou relato salvo).
+  const [pointMarked, setPointMarked] = useState<boolean>(
+    editingReport ? !editingReport.hideLocation : hasInitialPreloadCoords
+  );
+  const pendingMapPointRef = useRef<{ lat: number; lng: number } | null>(null);
 
   const [lat, setLat] = useState<number>(initialFormLat);
   const [lng, setLng] = useState<number>(initialFormLng);
@@ -172,7 +183,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     editingReport?.locationOffsetMeters
   );
   const [pendingPrivacyAction, setPendingPrivacyAction] = useState<
-    'gps' | 'manual_coords' | 'next_step' | 'change_mode' | null
+    'gps' | 'manual_coords' | 'next_step' | 'change_mode' | 'map_pick' | null
   >(null);
   const [showManualCoords, setShowManualCoords] = useState<boolean>(false);
   const [manualLatInput, setManualLatInput] = useState<string>(String(initialFormLat));
@@ -227,10 +238,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setAggressorProfile(editingReport.aggressorProfile || '');
       setTitle(editingReport.title || '');
       setLocationType(editingReport.locationType);
-      setAddress(editingReport.address || '');
-      setCity(editingReport.city || 'Florianópolis');
+      setAddress(cleanLocationAddress(editingReport.address, editingReport.city, editingReport.state));
+      setCity(editingReport.city || '');
       setState(editingReport.state || 'SC');
-      const editFallbackCoords = getCityCoordinates(editingReport.city || 'Florianópolis');
+      setPointMarked(!editingReport.hideLocation);
+      const editFallbackCoords = getCityCenter(editingReport.city);
       const nextEditLat = editingReport.hideLocation ? editFallbackCoords[0] : editingReport.lat;
       const nextEditLng = editingReport.hideLocation ? editFallbackCoords[1] : editingReport.lng;
       setLat(nextEditLat);
@@ -282,7 +294,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setLng(initialLng);
       setManualLatInput(String(initialLat));
       setManualLngInput(String(initialLng));
-      setAddress(initialAddress || `Localização informada em ${detectedCity}`);
+      setPointMarked(true);
+      setAddress(cleanLocationAddress(initialAddress));
     }
   }, [initialLat, initialLng, initialAddress, editingReport]);
 
@@ -324,6 +337,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     state,
     lat,
     lng,
+    pointMarked,
     dateTime,
     periodOfDay,
     description,
@@ -370,6 +384,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     state,
     lat,
     lng,
+    pointMarked,
     dateTime,
     periodOfDay,
     description,
@@ -399,11 +414,20 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     setAggressorProfile(savedDraftPrompt.aggressorProfile || '');
     setTitle(savedDraftPrompt.title || '');
     setLocationType(savedDraftPrompt.locationType || 'transporte_publico');
-    setAddress(savedDraftPrompt.address || '');
-    setCity(savedDraftPrompt.city || 'Florianópolis');
-    setState(savedDraftPrompt.state || 'SC');
-    const draftLat = savedDraftPrompt.lat || -27.5954;
-    const draftLng = savedDraftPrompt.lng || -48.5480;
+    const draftCity = savedDraftPrompt.city || '';
+    const draftState = savedDraftPrompt.state || 'SC';
+    setAddress(cleanLocationAddress(savedDraftPrompt.address, draftCity, draftState));
+    setCity(draftCity);
+    setState(draftState);
+    const draftCityCenter = getCityCenter(draftCity);
+    const draftLat = savedDraftPrompt.lat || draftCityCenter[0];
+    const draftLng = savedDraftPrompt.lng || draftCityCenter[1];
+    // Rascunhos antigos não guardavam essa informação: consideramos marcado se o ponto difere do centro da cidade.
+    setPointMarked(
+      savedDraftPrompt.pointMarked ??
+        (savedDraftPrompt.locationPrivacyMode !== 'none' &&
+          (Math.abs(draftLat - draftCityCenter[0]) > 0.0005 || Math.abs(draftLng - draftCityCenter[1]) > 0.0005))
+    );
     setLat(draftLat);
     setLng(draftLng);
     setRawLat(draftLat);
@@ -486,25 +510,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     }
   }, [isAnonymous, isDigitalModality, locationPrivacyMode]);
 
-  const isAutoGeneratedLocationAddress = (addr: string): boolean => {
-    const trimmed = addr.trim();
-    return (
-      !trimmed ||
-      trimmed.startsWith('Ponto aproximado') ||
-      trimmed.startsWith('Localização informada') ||
-      trimmed.startsWith('Localização exata') ||
-      trimmed.startsWith('Sem localização')
-    );
-  };
-
-  const applyCoordinatesWithPrivacy = (
-    baseLat: number,
-    baseLng: number,
-    useOffset: boolean,
-    forceAddressRefresh = false
-  ) => {
-    const detectedCity = findNearestCityByCoords(baseLat, baseLng);
-    setCity(detectedCity);
+  // Aplica a escolha de aproximado/exato a um ponto. Não mexe no campo de endereço nem na cidade.
+  const applyPrivacyToCoords = (baseLat: number, baseLng: number, useOffset: boolean) => {
     setRawLat(baseLat);
     setRawLng(baseLng);
     setManualLatInput(String(baseLat));
@@ -516,9 +523,6 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setLng(displaced.lng);
       setLocationPrivacyMode('offset');
       setLocationOffsetMeters(displaced.offsetMeters);
-      if (forceAddressRefresh || isAutoGeneratedLocationAddress(address)) {
-        setAddress(`Ponto aproximado em ${detectedCity} (~${displaced.offsetMeters} m)`);
-      }
       setGeoFeedback(
         `Mostramos um ponto aproximado (~${displaced.offsetMeters} m), para proteger você.`
       );
@@ -527,12 +531,55 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setLng(baseLng);
       setLocationPrivacyMode('exact');
       setLocationOffsetMeters(undefined);
-      if (forceAddressRefresh || isAutoGeneratedLocationAddress(address)) {
-        setAddress(`Localização informada em ${detectedCity}`);
-      }
       setGeoFeedback('O ponto exato escolhido será mantido conforme sua preferência.');
     }
     setTimeout(() => setGeoFeedback(null), 4000);
+  };
+
+  // Marca o ponto onde aconteceu. detectCity: atualiza a cidade pelo ponto (GPS/coordenadas).
+  const markPointWithPrivacy = (
+    baseLat: number,
+    baseLng: number,
+    useOffset: boolean,
+    detectCity: boolean
+  ) => {
+    if (detectCity) {
+      setCity(findNearestCityByCoords(baseLat, baseLng));
+    }
+    setPointMarked(true);
+    applyPrivacyToCoords(baseLat, baseLng, useOffset);
+  };
+
+  // Descarta o ponto marcado e volta para o centro da cidade (respeitando a escolha atual).
+  const resetPointToCityCenter = (nextCity: string) => {
+    const center = getCityCenter(nextCity);
+    setPointMarked(false);
+    setRawLat(center[0]);
+    setRawLng(center[1]);
+    setManualLatInput(String(center[0]));
+    setManualLngInput(String(center[1]));
+    if (locationPrivacyMode === 'none') {
+      setLat(0);
+      setLng(0);
+    } else if (locationPrivacyMode === 'offset') {
+      const displaced = applyPrivacyRadiusOffset(center[0], center[1], 200, 500);
+      setLat(displaced.lat);
+      setLng(displaced.lng);
+      setLocationOffsetMeters(displaced.offsetMeters);
+    } else {
+      setLat(center[0]);
+      setLng(center[1]);
+    }
+  };
+
+  const handleMapPick = (pickedLat: number, pickedLng: number) => {
+    if (locationPrivacyMode === 'none') return;
+    if (locationPrivacyMode === null) {
+      pendingMapPointRef.current = { lat: pickedLat, lng: pickedLng };
+      setPendingPrivacyAction('map_pick');
+      return;
+    }
+    markPointWithPrivacy(pickedLat, pickedLng, locationPrivacyMode === 'offset', false);
   };
 
   const executeGpsCapture = (useOffset: boolean) => {
@@ -540,7 +587,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          applyCoordinatesWithPrivacy(pos.coords.latitude, pos.coords.longitude, useOffset, true);
+          markPointWithPrivacy(pos.coords.latitude, pos.coords.longitude, useOffset, true);
         },
         () => {
           setGeoFeedback(
@@ -581,7 +628,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       setGeoFeedback('Confira os números informados (ex.: Latitude -27.5954 e Longitude -48.5480).');
       return;
     }
-    applyCoordinatesWithPrivacy(parsedLat, parsedLng, locationPrivacyMode === 'offset', true);
+    markPointWithPrivacy(parsedLat, parsedLng, locationPrivacyMode === 'offset', true);
   };
 
   const handlePrivacyDecision = (useOffset: boolean) => {
@@ -593,11 +640,20 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       return;
     }
 
+    if (action === 'map_pick') {
+      const picked = pendingMapPointRef.current;
+      pendingMapPointRef.current = null;
+      if (picked) {
+        markPointWithPrivacy(picked.lat, picked.lng, useOffset, false);
+      }
+      return;
+    }
+
     if (action === 'manual_coords') {
       setLocationPrivacyMode(useOffset ? 'offset' : 'exact');
       setShowManualCoords(true);
       if (useOffset) {
-        applyCoordinatesWithPrivacy(rawLat, rawLng, true, false);
+        applyPrivacyToCoords(rawLat, rawLng, true);
       } else {
         setLat(rawLat);
         setLng(rawLng);
@@ -607,12 +663,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     }
 
     if (action === 'change_mode') {
-      applyCoordinatesWithPrivacy(rawLat, rawLng, useOffset, false);
+      applyPrivacyToCoords(rawLat, rawLng, useOffset);
       return;
     }
 
     if (action === 'next_step') {
-      applyCoordinatesWithPrivacy(rawLat, rawLng, useOffset, false);
+      applyPrivacyToCoords(rawLat, rawLng, useOffset);
       setStep(3);
     }
   };
@@ -623,27 +679,15 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     setLocationPrivacyMode('none');
     setLocationOffsetMeters(undefined);
     setShowManualCoords(false);
-    const cityFallback = getCityCoordinates(city);
+    pendingMapPointRef.current = null;
+    setPointMarked(false);
+    const cityFallback = getCityCenter(city);
     setRawLat(cityFallback[0]);
     setRawLng(cityFallback[1]);
     setLat(0);
     setLng(0);
     setManualLatInput(String(cityFallback[0]));
     setManualLngInput(String(cityFallback[1]));
-    const pLabel = getSelectedPlatformLabel();
-    if (
-      !address.trim() ||
-      address.startsWith('Localização') ||
-      address.startsWith('Ponto aproximado') ||
-      address.startsWith('Ambiente Virtual •') ||
-      address.startsWith('Sem localização')
-    ) {
-      setAddress(
-        isDigitalReportContext
-          ? `Ambiente Virtual • ${pLabel || 'Sem localização no mapa'}`
-          : 'Sem localização no mapa (apenas relato)'
-      );
-    }
     setGeoFeedback('Combinado: seu relato será salvo sem marcar nenhum ponto no mapa.');
     setTimeout(() => setGeoFeedback(null), 4000);
     if (action === 'next_step') {
@@ -689,12 +733,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       const platformLabel = getSelectedPlatformLabel();
       const nowIso = new Date().toISOString();
 
-      const isHiddenLocation = locationPrivacyMode === 'none';
+      const isHiddenLocation = locationPrivacyMode === 'none' || !city.trim();
       let finalLat = lat;
       let finalLng = lng;
       let finalOffsetMeters = locationOffsetMeters;
-      const effectivePrivacyMode: 'offset' | 'exact' | 'none' =
-        locationPrivacyMode ?? (editingReport ? 'exact' : 'offset');
+      const effectivePrivacyMode: 'offset' | 'exact' | 'none' = isHiddenLocation
+        ? 'none'
+        : locationPrivacyMode ?? (editingReport ? 'exact' : 'offset');
 
       if (isHiddenLocation) {
         finalLat = 0;
@@ -754,15 +799,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         socialPlatformOther: normalizedPlatformOther,
         aggressorProfile: normalizedAggressorProfile,
         locationType,
-        address:
-          address.trim() ||
-          (isHiddenLocation
-            ? isDigitalReportContext
-              ? `Ambiente Virtual • ${platformLabel || 'Sem localização no mapa'}`
-              : 'Sem localização no mapa (apenas relato)'
-            : platformLabel
-            ? `Ambiente Virtual • ${platformLabel}`
-            : `${city} (${state})`),
+        address: address.trim(),
         city,
         state,
         lat: finalLat,
@@ -1094,7 +1131,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <div className="grid grid-cols-4 gap-2 text-xs font-medium text-[#6b5e77]">
               {[
                 { num: 1, label: '1. Tipo' },
-                { num: 2, label: '2. Local e data' },
+                { num: 2, label: '2. Onde aconteceu' },
                 { num: 3, label: '3. Relato' },
                 { num: 4, label: isEditMode ? '4. Salvar' : '4. Proteção' }
               ].map((st) =>
@@ -1407,14 +1444,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <div className="space-y-5">
               <div className="p-4 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-xs sm:text-sm text-[#493d54] leading-relaxed">
                 <strong className="text-[#261d2e] block mb-1">
-                  Você escolhe como cuidar da sua localização
+                  Onde aconteceu
                 </strong>
-                Mostramos um ponto aproximado por padrão para proteger você — ou, se preferir, você pode deixar o relato sem marcar localização no mapa.
+                Marque o lugar onde aconteceu, que pode ser diferente de onde você está agora. Mostramos um ponto aproximado por padrão para proteger você — ou, se preferir, você pode deixar o relato sem marcar localização no mapa.
               </div>
 
               <div>
                 <label htmlFor="report-location-type" className="block text-xs font-semibold text-[#261d2e] mb-1">
-                  Onde aconteceu?
+                  Que tipo de lugar era?
                 </label>
                 <select
                   id="report-location-type"
@@ -1442,10 +1479,35 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               {isDigitalReportContext && renderDigitalPlatformFields()}
 
               <div>
+                <label htmlFor="report-city-select" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                  Cidade onde aconteceu{isDigitalReportContext ? ' (opcional)' : ''}
+                </label>
+                <select
+                  id="report-city-select"
+                  value={city}
+                  required={!isDigitalReportContext}
+                  onChange={(e) => {
+                    const newCity = e.target.value;
+                    setCity(newCity);
+                    // Ao trocar a cidade, o ponto marcado antes deixa de valer.
+                    resetPointToCityCenter(newCity);
+                  }}
+                  className="w-full min-h-[44px] px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e] cursor-pointer"
+                >
+                  <option value="">Escolha a cidade onde aconteceu</option>
+                  {SC_CITIES_NAMES.map((cName) => (
+                    <option key={cName} value={cName}>
+                      {cName} (SC)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <label htmlFor="report-address-input" className="block text-xs font-semibold text-[#261d2e]">
-                    Bairro ou ponto de referência
-                  </label>
+                  <span className="block text-xs font-semibold text-[#261d2e]">
+                    Toque no mapa onde aconteceu (opcional)
+                  </span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -1460,10 +1522,50 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       className="text-xs text-[#6d4c82] hover:text-[#4f3461] inline-flex items-center gap-1 cursor-pointer font-semibold"
                     >
                       <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Usar minha localização</span>
+                      <span>Estou no local agora</span>
                     </button>
                   </div>
                 </div>
+
+                {locationPrivacyMode === 'none' ? (
+                  <p className="p-3 rounded-xl bg-[#faf8fb] border border-[#e6dfee] text-xs text-[#5a4e66] leading-relaxed">
+                    Você escolheu deixar o relato sem ponto no mapa. Se mudar de ideia, toque em “Trocar opção” logo abaixo.
+                  </p>
+                ) : !city ? (
+                  <p className="p-3 rounded-xl bg-[#faf8fb] border border-[#e6dfee] text-xs text-[#5a4e66] leading-relaxed">
+                    Escolha a cidade acima para ver o mapa e marcar onde aconteceu.
+                  </p>
+                ) : (
+                  <div className="space-y-1.5">
+                    <LocationPickerMap
+                      center={getCityCenter(city)}
+                      point={pointMarked ? { lat: rawLat, lng: rawLng } : null}
+                      onPick={handleMapPick}
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5a4e66]">
+                      <span>
+                        {pointMarked
+                          ? 'Ponto marcado. Toque em outro lugar para mudar.'
+                          : `Se não marcar, usamos o centro de ${city}.`}
+                      </span>
+                      {pointMarked && (
+                        <button
+                          type="button"
+                          onClick={() => resetPointToCityCenter(city)}
+                          className="text-xs font-semibold text-[#4f3461] hover:text-[#261d2e] underline cursor-pointer"
+                        >
+                          Tirar o ponto
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="report-address-input" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                  Bairro ou ponto de referência
+                </label>
 
                 <p id="report-address-visibility" className="mb-1.5 text-xs text-[#5a4e66] leading-relaxed">
                   Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
@@ -1475,7 +1577,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   required={locationPrivacyMode !== 'none' && !isDigitalReportContext && !isAnonymous}
                   placeholder={
                     locationPrivacyMode === 'none'
-                      ? 'Sem localização no mapa (apenas relato)'
+                      ? 'Bairro ou referência (opcional)'
                       : 'Evite colocar o número exato de casa; informe apenas bairro ou ponto de referência'
                   }
                   value={address}
@@ -1558,58 +1660,21 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="report-city-select" className="block text-xs font-semibold text-[#261d2e] mb-1">
-                    Cidade em Santa Catarina
-                  </label>
-                  <select
-                    id="report-city-select"
-                    value={city}
-                    onChange={(e) => {
-                      const newCity = e.target.value;
-                      setCity(newCity);
-                      const coords = getCityCoordinates(newCity);
-                      setRawLat(coords[0]);
-                      setRawLng(coords[1]);
-                      setManualLatInput(String(coords[0]));
-                      setManualLngInput(String(coords[1]));
-                      if (locationPrivacyMode === 'offset') {
-                        const displaced = applyPrivacyRadiusOffset(coords[0], coords[1], 200, 500);
-                        setLat(displaced.lat);
-                        setLng(displaced.lng);
-                        setLocationOffsetMeters(displaced.offsetMeters);
-                      } else {
-                        setLat(coords[0]);
-                        setLng(coords[1]);
-                      }
-                    }}
-                    className="w-full min-h-[44px] px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e] cursor-pointer"
-                  >
-                    {SC_CITIES_NAMES.map((cName) => (
-                      <option key={cName} value={cName}>
-                        {cName} (SC)
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="report-period-select" className="block text-xs font-semibold text-[#261d2e] mb-1">
-                    Horário aproximado
-                  </label>
-                  <select
-                    id="report-period-select"
-                    value={periodOfDay}
-                    onChange={(e) => setPeriodOfDay(e.target.value as 'manha' | 'tarde' | 'noite' | 'madrugada')}
-                    className="w-full min-h-[44px] px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
-                  >
-                    <option value="manha">Manhã (06h às 12h)</option>
-                    <option value="tarde">Tarde (12h às 18h)</option>
-                    <option value="noite">Noite (18h às 00h)</option>
-                    <option value="madrugada">Madrugada (00h às 06h)</option>
-                  </select>
-                </div>
+              <div>
+                <label htmlFor="report-period-select" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                  Horário aproximado
+                </label>
+                <select
+                  id="report-period-select"
+                  value={periodOfDay}
+                  onChange={(e) => setPeriodOfDay(e.target.value as 'manha' | 'tarde' | 'noite' | 'madrugada')}
+                  className="w-full sm:w-72 min-h-[44px] px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
+                >
+                  <option value="manha">Manhã (06h às 12h)</option>
+                  <option value="tarde">Tarde (12h às 18h)</option>
+                  <option value="noite">Noite (18h às 00h)</option>
+                  <option value="madrugada">Madrugada (00h às 06h)</option>
+                </select>
               </div>
 
               <div>
@@ -1643,21 +1708,22 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <button
                   type="button"
                   disabled={
-                    !isAnonymous &&
-                    !address.trim() &&
-                    locationPrivacyMode !== 'none' &&
-                    !(isDigitalReportContext && (socialPlatforms.length > 0 || aggressorProfile.trim() !== ''))
+                    (!city && !isDigitalReportContext) ||
+                    (!isAnonymous &&
+                      !address.trim() &&
+                      locationPrivacyMode !== 'none' &&
+                      !(isDigitalReportContext && (socialPlatforms.length > 0 || aggressorProfile.trim() !== '')))
                   }
                   onClick={() => {
-                    if (!address.trim() && (isDigitalReportContext || locationPrivacyMode === 'none')) {
-                      const pLabel = getSelectedPlatformLabel();
-                      setAddress(
-                        isDigitalReportContext
-                          ? `Ambiente Virtual • ${
-                              pLabel || (locationPrivacyMode === 'none' ? 'Sem localização no mapa' : 'Internet')
-                            }${aggressorProfile.trim() ? ` (${aggressorProfile.trim()})` : ''}`
-                          : 'Sem localização no mapa (apenas relato)'
-                      );
+                    if (!city && isDigitalReportContext) {
+                      // Relato virtual sem cidade: não há ponto para mostrar no mapa.
+                      setLocationPrivacyMode('none');
+                      setLocationOffsetMeters(undefined);
+                      setPointMarked(false);
+                      setLat(0);
+                      setLng(0);
+                      setStep(3);
+                      return;
                     }
                     if (locationPrivacyMode === null) {
                       setPendingPrivacyAction('next_step');
@@ -1814,11 +1880,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
                   Localização escolhida:{' '}
                   <strong>
-                    {locationPrivacyMode === 'none'
+                    {locationPrivacyMode === 'none' || !city
                       ? 'Sem ponto no mapa (apenas relato)'
                       : locationPrivacyMode === 'offset'
                       ? `Ponto aproximado em ${city} (~${locationOffsetMeters || 300} m)`
-                      : `${address || city} (${state})`}
+                      : pointMarked
+                      ? `Ponto exato marcado em ${city} (${state})`
+                      : `Centro de ${city} (${state})`}
                   </strong>
                   .
                 </p>

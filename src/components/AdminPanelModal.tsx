@@ -6,6 +6,7 @@ import {
 import { 
   getAccessLogs, exportAccessLogsToCSV, clearAccessLogs, getSystemTimeZone, getClientIp, addAccessLog 
 } from '../lib/accessLogs';
+import { joinPlaceParts } from '../lib/reportLocation';
 import { 
   ShieldAlert, ShieldCheck, Lock, Trash2, FileText, Download, Printer, 
   Users, MessageSquare, AlertTriangle, Search, CheckCircle2, X, RefreshCw, KeyRound, Globe, Clock, Ban
@@ -338,7 +339,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         </p>
 
                         <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                          <span>📍 {rep.address}, {rep.city}</span>
+                          <span>📍 {joinPlaceParts(rep.address, rep.city) || 'Local não informado'}</span>
                           <span>💬 {rep.comments ? rep.comments.length : 0} comentários</span>
                         </div>
                       </div>

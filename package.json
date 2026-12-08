@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "tsx --test src/lib/geo.test.ts src/lib/guidanceContent.test.ts src/lib/supabase.test.ts src/lib/crypto.test.ts src/lib/securityAndForm.test.ts src/lib/pin.test.ts src/lib/escapeHtml.test.ts src/components/PostReportNoticeModal.test.tsx",
+    "test": "tsx --test src/lib/geo.test.ts src/lib/guidanceContent.test.ts src/lib/supabase.test.ts src/lib/crypto.test.ts src/lib/securityAndForm.test.ts src/lib/pin.test.ts src/lib/escapeHtml.test.ts src/lib/reportLocation.test.ts src/components/PostReportNoticeModal.test.tsx",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
