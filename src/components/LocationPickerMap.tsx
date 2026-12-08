@@ -137,12 +137,12 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({ center, po
   }, [pointLat, pointLng]);
 
   return (
-    <div className="relative z-0 isolate">
+    <div className="relative z-0 isolate w-full h-56 sm:h-64">
       <div
         ref={containerRef}
         role="application"
         aria-label="Mapa para marcar onde aconteceu. Toque no mapa para marcar o ponto."
-        className="w-full h-56 sm:h-64 rounded-xl border border-[#e6dfee] overflow-hidden bg-[#faf8fb]"
+        className="w-full h-full rounded-xl border border-[#e6dfee] overflow-hidden bg-[#faf8fb]"
       />
     </div>
   );
