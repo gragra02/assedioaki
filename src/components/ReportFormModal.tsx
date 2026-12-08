@@ -84,7 +84,7 @@ interface ReportFormModalProps {
   initialAddress?: string;
   editingReport?: Report | null;
   editingPin?: string;
-  onSubmitSuccess: (newReport: Report) => Promise<boolean> | boolean | void;
+  onSubmitSuccess: (newReport: Report) => Promise<boolean | string> | boolean | void;
   onUpdateSuccess?: (updatedReport: Report, pin: string) => Promise<boolean> | boolean | void;
   onCancel: () => void;
   onEmergencyExit?: () => void;
@@ -925,9 +925,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         setSubmittedReport(savedReport);
       } else {
         const savedOk = await onSubmitSuccess(savedReport);
-        if (savedOk === false) {
+        if (savedOk === false || typeof savedOk === 'string') {
           setSubmitError(
-            'Não conseguimos enviar agora. Seus dados não foram perdidos. Tente de novo em instantes.'
+            typeof savedOk === 'string'
+              ? savedOk
+              : 'Não conseguimos enviar agora. Seus dados não foram perdidos. Tente de novo em instantes.'
           );
           return;
         }

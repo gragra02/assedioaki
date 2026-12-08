@@ -111,7 +111,7 @@ interface HeatmapViewProps {
   onSelectReportForTrack?: (reportId: string) => void;
   mode?: 'heatmap' | 'locator';
   currentUser?: User | null;
-  onAddComment?: (reportId: string, comment: ReportComment) => void;
+  onAddComment?: (reportId: string, comment: ReportComment) => Promise<true | string>;
   focusedReportRequest?: { reportId: string; nonce: number } | null;
 }
 

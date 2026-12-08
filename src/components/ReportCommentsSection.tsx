@@ -7,7 +7,7 @@ interface ReportCommentsSectionProps {
   reportId: string;
   comments?: ReportComment[];
   currentUser?: User | null;
-  onAddComment: (reportId: string, comment: ReportComment) => void;
+  onAddComment: (reportId: string, comment: ReportComment) => Promise<true | string>;
 }
 
 export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
@@ -23,9 +23,9 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
   const [successMsg, setSuccessMsg] = useState(false);
   const [cooldownMsg, setCooldownMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!commentText.trim()) return;
+    if (!commentText.trim() || isSubmitting) return;
     setCooldownMsg(null);
 
     const lastRaw = localStorage.getItem('assedioaki_last_comment_submit_at');
@@ -52,7 +52,12 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
       timeZone: clientTimeZone
     };
 
-    onAddComment(reportId, newComment);
+    const result = await onAddComment(reportId, newComment);
+    if (result !== true) {
+      setCooldownMsg(result);
+      setIsSubmitting(false);
+      return;
+    }
 
     addAccessLog(
       `Comentário Registrado na Denúncia #${reportId.replace(/^ASK-\d{4}-/, '')} (IP: ${clientIp})`,

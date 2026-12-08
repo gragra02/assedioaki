@@ -20,6 +20,7 @@ import {
   TimelineEvent
 } from './types';
 import { supabase, mapDbRowToReport, mapReportToDbRow } from './lib/supabase';
+import { getServerRefusal } from './lib/serverMessage';
 import { addAccessLog } from './lib/accessLogs';
 import { saveRegisteredUser, isUserBlocked, isOfficialAdminEmail } from './lib/adminAuth';
 import appLogo from './assets/logo.jpg';
@@ -330,12 +331,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleAddNewReport = async (newReport: Report): Promise<boolean> => {
+  const handleAddNewReport = async (newReport: Report): Promise<true | string> => {
     if (supabase) {
       const { error } = await supabase.from('reports').insert(mapReportToDbRow(newReport));
       if (error) {
         console.error('Erro ao inserir relato no Supabase:', error.message);
-        return false;
+        return getServerRefusal(
+          error.message,
+          'Não conseguimos enviar agora. Seus dados não foram perdidos. Tente de novo em instantes.'
+        );
       }
     }
     const sanitizedReport: Report = { ...newReport, accessKey: '' };
@@ -397,20 +401,10 @@ export default function App() {
     return true;
   };
 
-  const handleAddComment = async (reportId: string, newComment: ReportComment) => {
-    setReports((prev) =>
-      prev.map((rep) => {
-        if (rep.id === reportId) {
-          const existing = rep.comments || [];
-          return {
-            ...rep,
-            comments: [newComment, ...existing]
-          };
-        }
-        return rep;
-      })
-    );
-
+  const handleAddComment = async (
+    reportId: string,
+    newComment: ReportComment
+  ): Promise<true | string> => {
     if (supabase) {
       const { error } = await supabase.from('report_comments').insert({
         id: newComment.id,
@@ -424,8 +418,21 @@ export default function App() {
       });
       if (error) {
         console.error('Erro ao inserir comentário no Supabase:', error.message);
+        return getServerRefusal(
+          error.message,
+          'Não conseguimos enviar agora. Seu texto continua aqui. Tente de novo em instantes.'
+        );
       }
     }
+
+    setReports((prev) =>
+      prev.map((rep) =>
+        rep.id === reportId
+          ? { ...rep, comments: [newComment, ...(rep.comments || [])] }
+          : rep
+      )
+    );
+    return true;
   };
 
   const handleDeleteReport = async (
