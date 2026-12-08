@@ -13,6 +13,7 @@ import { validateNewReportPin } from '../lib/pin';
 import { saveReportDraft, getReportDraft, clearReportDraft } from '../lib/draftStorage';
 import { SC_CITIES_NAMES, getCityCoordinates, findNearestCityByCoords } from '../lib/scCities';
 import { applyPrivacyRadiusOffset } from '../lib/geo';
+import { findDuplicateOwnReport } from '../lib/duplicateCheck';
 import { cleanLocationAddress, getCityCenter } from '../lib/reportLocation';
 import { LocationPrivacyModal } from './LocationPrivacyModal';
 import { LocationPickerMap } from './LocationPickerMap';
@@ -77,6 +78,7 @@ export function getPeriodOfDayFromLocalDateTime(dateTimeValue: string): PeriodOf
 
 interface ReportFormModalProps {
   user: User | null;
+  ownReports?: Report[];
   initialLat?: number;
   initialLng?: number;
   initialAddress?: string;
@@ -93,6 +95,7 @@ interface ReportFormModalProps {
 
 export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   user,
+  ownReports = [],
   initialLat,
   initialLng,
   initialAddress,
@@ -214,6 +217,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const [draftSavedNotice, setDraftSavedNotice] = useState<string | null>(null);
   const [geoFeedback, setGeoFeedback] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [duplicateConfirmReport, setDuplicateConfirmReport] = useState<Report | null>(null);
 
   // Sync form state when editingReport changes or check draft for new reports
   useEffect(() => {
@@ -552,7 +556,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     detectCity: boolean
   ) => {
     if (detectCity) {
-      setCity(findNearestCityByCoords(baseLat, baseLng));
+      const detectedCity = findNearestCityByCoords(baseLat, baseLng);
+      if (detectedCity) {
+        setCity(detectedCity);
+        setGeoFeedback(
+          `Cidade detectada pelo GPS: ${detectedCity}. Confirme se é sua cidade antes de continuar.`
+        );
+      }
     }
     setPointMarked(true);
     applyPrivacyToCoords(baseLat, baseLng, useOffset);
@@ -703,8 +713,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     }
   };
 
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitReport = async (bypassDuplicateCheck = false) => {
     setSubmitError(null);
     setPinError(null);
 
@@ -715,8 +724,38 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         pinInputRef.current?.focus();
         return;
       }
+
+      const lastSubmitRaw = localStorage.getItem('assedioaki_last_report_submit_at');
+      const lastSubmitAt = lastSubmitRaw ? Number(lastSubmitRaw) : 0;
+      const cooldownMs = 60_000;
+      if (Number.isFinite(lastSubmitAt) && lastSubmitAt > 0 && Date.now() - lastSubmitAt < cooldownMs) {
+        const remainingSec = Math.ceil((cooldownMs - (Date.now() - lastSubmitAt)) / 1000);
+        setSubmitError(
+          `Aguarde ${remainingSec} segundos antes de enviar outro relato para evitar envios repetidos.`
+        );
+        return;
+      }
+
+      if (!bypassDuplicateCheck) {
+        const isHiddenLoc = locationPrivacyMode === 'none' || !city.trim();
+        const duplicate = findDuplicateOwnReport(
+          {
+            title,
+            description,
+            city,
+            lat: isHiddenLoc ? 0 : lat || rawLat,
+            lng: isHiddenLoc ? 0 : lng || rawLng
+          },
+          ownReports
+        );
+        if (duplicate) {
+          setDuplicateConfirmReport(duplicate);
+          return;
+        }
+      }
     }
 
+    setDuplicateConfirmReport(null);
     setIsEncrypting(true);
 
     try {
@@ -892,6 +931,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           );
           return;
         }
+        localStorage.setItem('assedioaki_last_report_submit_at', String(Date.now()));
         clearReportDraft();
         setShowSubmittedPin(false);
         setSubmittedReport(savedReport);
@@ -906,6 +946,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
     } finally {
       setIsEncrypting(false);
     }
+  };
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitReport(false);
   };
 
   const renderDigitalPlatformFields = () => (
@@ -1421,6 +1466,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   id="report-title-input"
                   aria-describedby="report-title-visibility"
                   type="text"
+                  maxLength={120}
                   required
                   placeholder={
                     isDigitalReportContext
@@ -1766,6 +1812,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   id="report-description"
                   aria-describedby="report-description-visibility"
                   rows={4}
+                  maxLength={2000}
                   required
                   placeholder="Escreva do seu jeito, apenas o que se sentir confortável em contar..."
                   value={description}
@@ -1781,6 +1828,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <input
                   id="report-aggressor"
                   type="text"
+                  maxLength={500}
                   placeholder="Ex: roupas, linha de ônibus, função no local ou se era alguém conhecido"
                   value={aggressorDetails}
                   onChange={(e) => setAggressorDetails(e.target.value)}
@@ -1795,6 +1843,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <input
                   id="report-witnesses"
                   type="text"
+                  maxLength={500}
                   placeholder="Ex: motorista, colegas, câmeras próximas"
                   value={witnesses}
                   onChange={(e) => setWitnesses(e.target.value)}
@@ -1905,7 +1954,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
               <div>
                 <label htmlFor="report-pin-input" className="block text-xs font-semibold text-[#261d2e] mb-1">
-                  Escolha um PIN de 4 a 6 números para abrir este relato depois
+                  {editingReport
+                    ? 'Digite o PIN deste relato para salvar as alterações'
+                    : 'Escolha um PIN de 6 números para abrir este relato depois'}
                 </label>
                 <input
                   ref={pinInputRef}
@@ -1913,7 +1964,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   type="password"
                   inputMode="numeric"
                   autoComplete="new-password"
-                  minLength={editingReport ? undefined : 4}
+                  minLength={editingReport ? undefined : 6}
                   maxLength={6}
                   required
                   aria-invalid={Boolean(pinError)}
@@ -1952,6 +2003,45 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <strong className="text-[#261d2e] block mb-0.5">Bom saber</strong>
                 Este relato ajuda você a guardar informações e fortalece o mapa de segurança, mas não vai automaticamente para a polícia. Se quiser denunciar oficialmente, você pode ligar 180, 181, 190 ou usar a Delegacia Virtual.
               </div>
+
+              {duplicateConfirmReport && (
+                <div
+                  role="alertdialog"
+                  aria-labelledby="duplicate-report-alert-title"
+                  className="p-4 bg-[#fef9ee] border border-[#ebd7aa] rounded-xl space-y-3"
+                >
+                  <div className="flex items-start gap-2.5">
+                    <AlertTriangle className="w-4 h-4 text-[#8a6116] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="space-y-1 text-xs text-[#4f3a12] leading-relaxed">
+                      <p id="duplicate-report-alert-title" className="font-semibold">
+                        Você já tem um relato igual neste local ({duplicateConfirmReport.id}).
+                      </p>
+                      <p>
+                        Tem certeza de que quer enviar de novo? Se foi um clique repetido, clique em Cancelar.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDuplicateConfirmReport(null)}
+                      className="min-h-[38px] px-3.5 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#ddd1ea] rounded-lg text-xs font-medium cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isEncrypting}
+                      onClick={() => {
+                        void submitReport(true);
+                      }}
+                      className="min-h-[38px] px-3.5 py-1.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    >
+                      Enviar mesmo assim
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div className="flex justify-between pt-2">
                 <button

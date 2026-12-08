@@ -84,7 +84,13 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
     });
 
     if (error || !data) {
-      setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
+      if (error?.message?.includes('TOO_MANY_ATTEMPTS')) {
+        setErrorMsg(
+          'Muitas tentativas incorretas. Por segurança, aguarde 15 minutos antes de tentar novamente.'
+        );
+      } else {
+        setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
+      }
       setIsDecrypting(false);
       return;
     }

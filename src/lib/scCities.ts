@@ -314,7 +314,7 @@ export const SC_CITY_COORDINATES_MAP: Record<string, [number, number]> = Object.
   SC_CITIES_DATA.map(c => [c.name, [c.lat, c.lng] as [number, number]])
 );
 
-// Obter coordenadas de uma cidade ou retornar o centro de Florianópolis
+// Obter coordenadas de uma cidade ou retornar o centro geográfico de Santa Catarina
 export const getCityCoordinates = (cityName: string): [number, number] => {
   if (SC_CITY_COORDINATES_MAP[cityName]) {
     return SC_CITY_COORDINATES_MAP[cityName];
@@ -329,13 +329,13 @@ export const getCityCoordinates = (cityName: string): [number, number] => {
   if (found) {
     return [found.lat, found.lng];
   }
-  return [-27.5954, -48.5480]; // Padrão: Florianópolis
+  return [-27.2423, -50.2189]; // Padrão: Centro de Santa Catarina
 };
 
 // Detecta o município de Santa Catarina mais próximo a partir de coordenadas [lat, lng]
 export const findNearestCityByCoords = (lat: number, lng: number): string => {
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || SC_CITIES_DATA.length === 0) {
-    return 'Florianópolis';
+    return '';
   }
 
   const R = 6371;

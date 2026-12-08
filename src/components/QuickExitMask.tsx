@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Sun, Cloud, Thermometer, Search, ExternalLink, Lock, ShieldCheck } from 'lucide-react';
+import React from 'react';
+import { Sun, Cloud, Thermometer, Search, ExternalLink, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { hasReportDraft } from '../lib/draftStorage';
 
 interface QuickExitMaskProps {
@@ -13,37 +13,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
   onUnmask,
   onRedirectExternal
 }) => {
-  const [pinInput, setPinInput] = useState('');
-  const [pinError, setPinError] = useState(false);
-  const [clickCount, setClickCount] = useState(0);
-
-  useEffect(() => {
-    if (!isMasked) {
-      setPinInput('');
-      setPinError(false);
-      setClickCount(0);
-    }
-  }, [isMasked]);
-
   if (!isMasked) return null;
-
-  const handlePinSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (pinInput === '1234' || pinInput === '0000' || pinInput.length >= 4) {
-      onUnmask();
-    } else {
-      setPinError(true);
-      setTimeout(() => setPinError(false), 2500);
-    }
-  };
-
-  const handleHeaderClick = () => {
-    const newCount = clickCount + 1;
-    setClickCount(newCount);
-    if (newCount >= 3) {
-      onUnmask();
-    }
-  };
 
   return (
     <div
@@ -55,12 +25,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
       {/* Neutral Weather & Lifestyle Portal Header */}
       <header className="bg-white border-b border-slate-200 px-4 py-3 sticky top-0 z-10">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={handleHeaderClick}
-            className="flex items-center gap-2.5 min-h-[44px] cursor-pointer select-none text-left"
-            title="Clique 3 vezes para voltar ao aplicativo"
-          >
+          <div className="flex items-center gap-2.5 min-h-[44px] select-none text-left">
             <div className="p-2 bg-amber-100 text-amber-700 rounded-lg">
               <Sun className="w-5 h-5" aria-hidden="true" />
             </div>
@@ -70,7 +35,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
               </span>
               <span className="text-xs text-slate-500">Previsão do tempo e receitas</span>
             </div>
-          </button>
+          </div>
 
           <button
             type="button"
@@ -173,34 +138,18 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
           </div>
         </div>
 
-        {/* Discreet Unlock & Honest Browser History Notice */}
+        {/* Discreet Return & Honest Browser History Notice */}
         <div className="mt-10 pt-8 border-t border-slate-200 max-w-lg mx-auto text-center space-y-3">
-          <form onSubmit={handlePinSubmit} className="flex flex-wrap items-center justify-center gap-2">
-            <Lock className="w-4 h-4 text-slate-400" aria-hidden="true" />
-            <label htmlFor="mask-pin-input" className="sr-only">
-              PIN para voltar
-            </label>
-            <input
-              id="mask-pin-input"
-              type="password"
-              placeholder="PIN (ex: 1234)"
-              value={pinInput}
-              onChange={(e) => setPinInput(e.target.value)}
-              className="min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 w-44 text-center"
-            />
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <button
-              type="submit"
-              className="min-h-[44px] px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer"
+              type="button"
+              onClick={onUnmask}
+              className="min-h-[44px] px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
-              Voltar ao app
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Voltar ao aplicativo</span>
             </button>
-          </form>
-
-          {pinError && (
-            <p className="text-xs text-rose-700">
-              Digite pelo menos 4 caracteres (ex: 1234) ou clique 3 vezes no título acima.
-            </p>
-          )}
+          </div>
 
           {hasReportDraft() && (
             <div className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-700 bg-slate-100 py-1.5 px-3 rounded-lg border border-slate-200">
@@ -210,7 +159,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
           )}
 
           <p className="text-xs text-slate-500 leading-relaxed">
-            Este modo disfarça a tela imediatamente (ou tecle <kbd className="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded text-[11px]">ESC</kbd>), mas não apaga o histórico do navegador. Se precisar, use o botão “Ir para Google.com” ou feche a aba.
+            Esta é apenas uma tela de disfarce visual (ativada com <kbd className="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded text-[11px]">ESC</kbd>) e não bloqueia o retorno nem apaga o histórico do navegador. Se alguém estiver por perto ou puder pegar o aparelho, use “Ir para Google.com” ou feche a aba.
           </p>
         </div>
       </main>

@@ -11,7 +11,14 @@ export async function generateSHA256Hash(text: string): Promise<string> {
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function deriveKeyFromSecret(secret: string, salt: Uint8Array): Promise<CryptoKey> {
+export const PBKDF2_ITERATIONS = 600000;
+export const LEGACY_PBKDF2_ITERATIONS = 100000;
+
+async function deriveKeyFromSecret(
+  secret: string,
+  salt: Uint8Array,
+  iterations: number = PBKDF2_ITERATIONS
+): Promise<CryptoKey> {
   const encoder = new TextEncoder();
   const keyMaterial = await window.crypto.subtle.importKey(
     'raw',
@@ -25,7 +32,7 @@ async function deriveKeyFromSecret(secret: string, salt: Uint8Array): Promise<Cr
     {
       name: 'PBKDF2',
       salt,
-      iterations: 100000,
+      iterations,
       hash: 'SHA-256'
     },
     keyMaterial,
@@ -35,7 +42,10 @@ async function deriveKeyFromSecret(secret: string, salt: Uint8Array): Promise<Cr
   );
 }
 
-export async function encryptData(data: string, secretKey: string): Promise<{ ciphertext: string; iv: string; salt: string; hash: string }> {
+export async function encryptData(
+  data: string,
+  secretKey: string
+): Promise<{ ciphertext: string; iv: string; salt: string; hash: string; iterations: number }> {
   try {
     const encoder = new TextEncoder();
     const encodedData = encoder.encode(data);
@@ -44,7 +54,7 @@ export async function encryptData(data: string, secretKey: string): Promise<{ ci
     const salt = window.crypto.getRandomValues(new Uint8Array(16));
     const iv = window.crypto.getRandomValues(new Uint8Array(12));
     
-    const derivedKey = await deriveKeyFromSecret(secretKey, salt);
+    const derivedKey = await deriveKeyFromSecret(secretKey, salt, PBKDF2_ITERATIONS);
     
     const encryptedBuffer = await window.crypto.subtle.encrypt(
       {
@@ -64,7 +74,8 @@ export async function encryptData(data: string, secretKey: string): Promise<{ ci
       ciphertext,
       iv: ivBase64,
       salt: saltBase64,
-      hash
+      hash,
+      iterations: PBKDF2_ITERATIONS
     };
   } catch (error) {
     console.error('Encryption failed:', error);
@@ -72,13 +83,17 @@ export async function encryptData(data: string, secretKey: string): Promise<{ ci
   }
 }
 
-export async function decryptData(encryptedObj: { ciphertext: string; iv: string; salt: string }, secretKey: string): Promise<string> {
+export async function decryptData(
+  encryptedObj: { ciphertext: string; iv: string; salt: string; iterations?: number },
+  secretKey: string
+): Promise<string> {
   try {
     const ciphertextBytes = Uint8Array.from(atob(encryptedObj.ciphertext), c => c.charCodeAt(0));
     const iv = Uint8Array.from(atob(encryptedObj.iv), c => c.charCodeAt(0));
     const salt = Uint8Array.from(atob(encryptedObj.salt), c => c.charCodeAt(0));
 
-    const derivedKey = await deriveKeyFromSecret(secretKey, salt);
+    const preferredIterations = encryptedObj.iterations || LEGACY_PBKDF2_ITERATIONS;
+    const derivedKey = await deriveKeyFromSecret(secretKey, salt, preferredIterations);
 
     const decryptedBuffer = await window.crypto.subtle.decrypt(
       {

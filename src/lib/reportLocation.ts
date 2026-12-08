@@ -1,7 +1,7 @@
 import { getCityCoordinates } from './scCities';
 
-/** Centro usado quando ainda não há cidade escolhida (apenas para o mapa não ficar vazio). */
-export const DEFAULT_MAP_CENTER: [number, number] = [-27.5954, -48.548];
+/** Centro de Santa Catarina usado quando ainda não há cidade escolhida. */
+export const DEFAULT_MAP_CENTER: [number, number] = [-27.2423, -50.2189];
 
 /** Coordenadas do centro da cidade, ou um centro padrão se a cidade ainda não foi escolhida. */
 export function getCityCenter(city: string | null | undefined): [number, number] {

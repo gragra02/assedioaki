@@ -62,8 +62,8 @@ test('SC_CITIES_DATA and getCityCoordinates resolve Santa Catarina cities and ac
   assert.ok(Math.abs(flnLng - -48.548) < 0.05);
 
   const [fallbackLat, fallbackLng] = getCityCoordinates('Cidade Inexistente');
-  assert.equal(fallbackLat, -27.5954);
-  assert.equal(fallbackLng, -48.548);
+  assert.equal(fallbackLat, -27.2423);
+  assert.equal(fallbackLng, -50.2189);
 });
 
 test('findNearestCityByCoords detects Palhoça and other SC municipalities from GPS/map coordinates', () => {

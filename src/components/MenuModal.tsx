@@ -194,7 +194,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
   // Donation state
   const [pixCopied, setPixCopied] = useState(false);
-  const pixKey = 'apoie@assedioaki.com.br';
+  const pixKey = 'admin@assedioaki.com.br';
 
   // FAQs state
   const [openFaq, setOpenFaq] = useState<number | null>(0);

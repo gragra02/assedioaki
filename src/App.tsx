@@ -490,7 +490,7 @@ export default function App() {
       );
       return updated;
     });
-    if (supabase) {
+    if (supabase && user && !user.isAnonymous && isOfficialAdminEmail(user.email)) {
       const { error } = await supabase.from('report_comments').delete().eq('id', commentId);
       if (error) {
         console.error('Erro ao excluir comentário no Supabase:', error.message);
@@ -747,6 +747,7 @@ export default function App() {
         {activeSection === 'report' && (
           <ReportFormModal
             user={user}
+            ownReports={reports.filter((r) => myReportIds.includes(r.id) || r.registeredByCurrentUser)}
             initialLat={reportLocationPreload.lat}
             initialLng={reportLocationPreload.lng}
             initialAddress={reportLocationPreload.address}

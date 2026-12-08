@@ -32,28 +32,6 @@ const INITIAL_USERS: User[] = [
     declarationAcceptedAt: '2026-08-01T08:00:00.000Z',
     createdAt: '2026-08-01T08:00:00.000Z',
     status: 'ativo'
-  },
-  {
-    id: 'usr-google-maria',
-    name: 'Maria Clara Silva',
-    email: 'maria.clara@gmail.com',
-    isAnonymous: false,
-    role: 'user',
-    authProvider: 'google',
-    declarationAcceptedAt: '2026-09-12T14:22:10.000Z',
-    createdAt: '2026-09-12T14:20:00.000Z',
-    status: 'ativo'
-  },
-  {
-    id: 'usr-reg-amanda',
-    name: 'Amanda R.',
-    email: 'amanda.rodrigues@hotmail.com',
-    isAnonymous: false,
-    role: 'user',
-    authProvider: 'email',
-    declarationAcceptedAt: '2026-09-20T10:15:00.000Z',
-    createdAt: '2026-09-20T10:14:00.000Z',
-    status: 'ativo'
   }
 ];
 
@@ -129,10 +107,10 @@ export const changeAdminPassword = async (
     };
   }
 
-  if (!newPasswordInput || newPasswordInput.trim().length < 6) {
+  if (!newPasswordInput || newPasswordInput.trim().length < 12) {
     return {
       success: false,
-      message: 'A nova senha deve possuir no mínimo 6 caracteres.'
+      message: 'A nova senha deve possuir no mínimo 12 caracteres.'
     };
   }
 

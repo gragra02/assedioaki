@@ -143,3 +143,32 @@ test('mapReportToDbRow sends null lat/lng when hideLocation is true so exact coo
   assert.strictEqual(hiddenRow.lat, null);
   assert.strictEqual(hiddenRow.lng, null);
 });
+
+test('mapReportToDbRow never sends aggressor_details or witnesses in plaintext', () => {
+  const row = mapReportToDbRow({
+    id: 'ASK-2026-99112',
+    accessKey: '482915',
+    isAnonymous: true,
+    title: 'Relato protegido',
+    category: 'importunacao_sexual',
+    locationType: 'via_publica',
+    address: 'Centro',
+    city: 'Palhoça',
+    state: 'SC',
+    lat: -27.645,
+    lng: -48.669,
+    dateTime: '2026-12-08T15:00',
+    periodOfDay: 'tarde',
+    description: 'Texto público',
+    aggressorDetails: 'Camisa azul',
+    witnesses: 'Motorista do ônibus',
+    riskLevel: 'alto',
+    status: 'registrada',
+    createdAt: '2026-12-08T18:00:00.000Z',
+    updatedAt: '2026-12-08T18:00:00.000Z',
+    timeline: []
+  });
+
+  assert.strictEqual(row.aggressor_details, null);
+  assert.strictEqual(row.witnesses, null);
+});

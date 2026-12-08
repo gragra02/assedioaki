@@ -21,10 +21,21 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
   const [isAnonymous, setIsAnonymous] = useState(!currentUser || currentUser.isAnonymous);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState(false);
+  const [cooldownMsg, setCooldownMsg] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!commentText.trim()) return;
+    setCooldownMsg(null);
+
+    const lastRaw = localStorage.getItem('assedioaki_last_comment_submit_at');
+    const lastAt = lastRaw ? Number(lastRaw) : 0;
+    const cooldownMs = 15_000;
+    if (Number.isFinite(lastAt) && lastAt > 0 && Date.now() - lastAt < cooldownMs) {
+      const remaining = Math.ceil((cooldownMs - (Date.now() - lastAt)) / 1000);
+      setCooldownMsg(`Aguarde ${remaining}s antes de enviar outro comentário.`);
+      return;
+    }
 
     setIsSubmitting(true);
     const clientIp = getClientIp();
@@ -53,6 +64,7 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
       'sucesso'
     );
 
+    localStorage.setItem('assedioaki_last_comment_submit_at', String(Date.now()));
     setCommentText('');
     setIsSubmitting(false);
     setSuccessMsg(true);
@@ -175,6 +187,12 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
             <span>Enviar apoio</span>
           </button>
         </div>
+
+        {cooldownMsg && (
+          <p role="alert" className="text-xs text-[#7f3347] font-medium">
+            {cooldownMsg}
+          </p>
+        )}
 
         {/* Honest visibility guidance */}
         <div className="flex items-start gap-2 text-[11px] text-[#5a4e66] pt-2 border-t border-[#efe9f4]">

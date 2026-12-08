@@ -637,10 +637,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     if (!mapContainerRef.current) return;
 
     if (!mapInstanceRef.current) {
-      const initialCoords: [number, number] = [-27.5954, -48.5480]; // Default Florianópolis SC
+      const initialCoords: [number, number] = [-27.2423, -50.2189]; // Centro de Santa Catarina
       const map = L.map(mapContainerRef.current, {
         center: initialCoords,
-        zoom: 12,
+        zoom: 7,
         zoomControl: false
       });
 
