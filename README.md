@@ -1,6 +1,6 @@
 # AssédioAki — Santa Catarina
 
-> **Você não está sozinha.** Plataforma acolhedora de orientação, mapa aproximado de segurança e registro protegido de relatos de violência e assédio em Santa Catarina.
+> **Você não está sozinha.** Plataforma acolhedora de orientação, mapa aproximado de segurança e registro de relatos de violência e assédio em Santa Catarina.
 
 🌐 **Site no ar:** [assedioaki.com.br](https://assedioaki.com.br/)
 
@@ -17,7 +17,7 @@ A violência contra a mulher é uma realidade que muitas vezes acontece em silê
 O AssédioAki nasce para quebrar esse silêncio — com acolhimento, informação e proteção:
 
 - **Denúncia anônima, sem cadastro obrigatório.** Ninguém precisa se identificar para contar o que aconteceu.
-- **Mapa de calor de segurança**, com relatos aproximados, para que cada mulher saiba o que acontece perto dela — e para que vítimas se ajudem.
+- **Mapa de calor de segurança**, com localização aproximada por padrão, para que cada mulher saiba o que acontece perto dela — e para que vítimas se ajudem.
 - **Ajuda imediata:** telefones 190 (emergência), 180 (apoio à mulher, 24h), 181 (denúncia anônima em SC) e WhatsApp de apoio.
 - **Saída rápida:** a qualquer momento, a tecla ESC leva para uma tela de disfarce.
 - **Linguagem simples e acolhedora**, pensada para quem está em um momento difícil.
@@ -26,16 +26,20 @@ O AssédioAki nasce para quebrar esse silêncio — com acolhimento, informaçã
 
 ---
 
-## 🛡️ A visão de segurança — privacidade por desenho
+## 🛡️ A visão de segurança — privacidade e transparência
 
-A segurança não é um recurso do AssédioAki: ela é a base do projeto. Cada decisão técnica foi tomada para proteger quem relata:
+O AssédioAki funciona como uma rede de apoio: para que uma mulher possa ajudar a outra, **parte do relato é pública**. Por isso, é importante saber o que aparece e o que não aparece.
 
-- **Criptografia de ponta a ponta:** os dados sensíveis do relato são cifrados com **AES-GCM 256 bits**, com chave derivada por **PBKDF2** (salt e IV aleatórios).
-- **Anonimato por padrão:** não é preciso criar conta nem informar nome, e-mail ou telefone.
-- **Localização aproximada:** o mapa nunca mostra o endereço exato. As coordenadas passam por uma grade de anonimização (~660 m) e por um deslocamento aleatório de 200 a 500 m. É possível ainda registrar um relato "virtual", só com cidade e setor aproximado.
-- **Separação entre dados públicos e privados:** o mapa público lê uma visão restrita do banco (`reports_public`), com poucas colunas. Os dados completos ficam em uma tabela separada, protegida por políticas de acesso por linha (RLS) no Supabase.
-- **PIN de acesso:** cada relato tem um PIN definido pela própria pessoa, que permite acompanhar o caso sem se identificar. O PIN não é guardado em rascunhos no aparelho.
-- **Sem rastros desnecessários:** o app avisa com honestidade que o histórico do navegador não é apagado pela saída rápida.
+**O que quem visita o site vê:** título, relato, categoria, cidade, referência de local digitada, ponto no mapa (quando houver), data, nível de risco, situação e comentários de apoio. Evite escrever nomes ou detalhes que identifiquem você.
+
+**Como protegemos quem relata:**
+
+- **Anonimato como opção:** não é preciso criar conta nem informar nome, e-mail ou telefone.
+- **Localização aproximada por padrão:** o ponto é deslocado de 200 a 500 m, e o mapa agrupa relatos próximos. A pessoa pode escolher mostrar o local exato; em relatos anônimos ou virtuais, pode também não marcar nenhum ponto.
+- **Dados sensíveis fora da área pública:** detalhes sobre o agressor e testemunhas não são gravados em texto aberto. Vão em um pacote cifrado com **AES-GCM 256 bits**, com chave derivada do PIN por **PBKDF2**.
+- **PIN de 6 números:** permite consultar, editar e apagar o relato. O banco guarda apenas o hash do PIN e bloqueia por 15 minutos após 5 tentativas erradas.
+- **Acesso controlado no banco:** o público lê uma visão restrita (`reports_public`). A tabela completa é protegida por políticas de acesso por linha (RLS), liberada para leitura direta só à administração.
+- **Saída rápida:** disfarça a tela, mas não apaga o histórico do navegador.
 
 ---
 
@@ -43,14 +47,14 @@ A segurança não é um recurso do AssédioAki: ela é a base do projeto. Cada d
 
 | Camada | Tecnologias |
 |---|---|
-| **Interface** | React, TypeScript, Vite, Leaflet (mapa) |
-| **Backend / BaaS** | Supabase (Auth, Banco de Dados, TLS 1.3, AES-256) |
-| **Banco de dados** | PostgreSQL + PostGIS, Row Level Security (RLS) |
-| **Hospedagem** | Vercel / GitHub Pages |
+| **Interface** | React, TypeScript, Vite, Tailwind CSS, Leaflet (mapa) |
+| **Backend / BaaS** | Supabase (autenticação, API e funções no banco) |
+| **Banco de dados** | PostgreSQL, com Row Level Security (RLS) |
+| **Hospedagem** | Hostinger ([assedioaki.com.br](https://assedioaki.com.br/)) |
 
-**Como o sistema funciona, em resumo:** a primeira camada, que é a interface, chama a segunda, que faz o processamento e a comunicação, que chama a terceira, que armazena os dados — e a resposta volta pelo mesmo caminho, em menos de 2 segundos.
+**Como o sistema funciona, em resumo:** a interface no navegador conversa com o Supabase, que aplica as regras de acesso e grava os dados no PostgreSQL. O formulário de contato é enviado por um script PHP na hospedagem.
 
-**Qualidade do código:** testes automatizados para as partes críticas (criptografia, PIN, localização, anonimização), verificação de tipos com TypeScript e deploy automatizado por GitHub Actions.
+**Qualidade do código:** testes automatizados para as partes críticas (criptografia, PIN, localização, relato duplicado) e verificação de tipos com TypeScript.
 
 ---
 
@@ -76,16 +80,26 @@ VITE_GOOGLE_CLIENT_ID=opcional_para_popup_google
 
 > Nunca commite o arquivo `.env` nem nenhuma chave secreta.
 
+### Banco de dados
+
+Os scripts de segurança estão em `supabase/migrations/`. Eles pressupõem que as tabelas do projeto já existem no Supabase.
+
+### Publicação
+
+Rode `npm run build` e envie o conteúdo da pasta `dist/` (incluindo o `.htaccess`) para a Hostinger.
+
 ---
 
 ## 🗺️ Próximos passos
 
+- Moderação de comentários e relatos, inclusive com PLN (Processamento de Linguagem Natural)
+- Limite de envios no servidor
+- Proteção contra bloqueio de um relato por tentativas de PIN de terceiros
+- Atualização da situação do relato pela administração
 - Versão mobile (Apple App Store e Google Play Store)
-- Moderação por PLN (Processamento de Linguagem Natural)
 - Parcerias com órgãos públicos
 - Expansão para todo o Brasil
 - Módulo de BI (Business Intelligence)
-- Alerta de relato duplicado: avisar quando a pessoa repete um relato igual no mesmo local, pedindo confirmação — como o aviso do Pix
 
 ---
 
