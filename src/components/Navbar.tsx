@@ -16,7 +16,9 @@ import {
   Info,
   HelpCircle,
   Mail,
-  Users
+  Users,
+  Map as MapIcon,
+  MapPin
 } from 'lucide-react';
 import appLogo from '../assets/logo.jpg';
 import { hasReportDraft } from '../lib/draftStorage';
@@ -217,10 +219,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-current={isReportActive ? 'page' : undefined}
             aria-label="Contar o que aconteceu"
             title={reportTooltip}
-            className={`relative min-h-[42px] sm:min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-xl text-white text-sm sm:text-[13px] min-[1440px]:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+            className={`relative min-h-[52px] px-3 sm:px-4 py-2 rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
               isReportActive
-                ? 'bg-[#8d3d52] ring-2 ring-[#e3c5ce]'
-                : 'bg-[#a44d63] hover:bg-[#8d3d52]'
+                ? 'bg-[#7A1F38] ring-2 ring-[#e3c5ce]'
+                : 'bg-[#a44d63] hover:bg-[#7A1F38]'
             }`}
           >
             <MessageCircleHeart className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -309,11 +311,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onQuickExit}
             title="Disfarçar esta tela imediatamente (tecla ESC)"
             aria-label="Sair rápido e disfarçar tela (ESC)"
-            className="min-h-[42px] sm:min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-[#fbf2f4] border border-[#e3c5ce] text-[#7a2e43] text-sm sm:text-[13px] min-[1440px]:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0"
+            className="min-h-[52px] px-3 py-2 rounded-xl bg-white hover:bg-[#FDEEF2] border-2 border-[#9B2C4A] text-[#7A1F38] text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0"
           >
-            <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <EyeOff className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>Sair rápido</span>
-            <span className="hidden xl:inline text-sm font-medium text-[#8d3d52] bg-[#fbf2f4] px-1.5 py-0.5 rounded border border-[#edd7de]">
+            <span className="hidden xl:inline text-sm font-medium text-[#7A1F38] bg-[#FDEEF2] px-1.5 py-0.5 rounded border border-[#edd7de]">
               ESC
             </span>
           </button>
@@ -324,7 +326,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="lg:hidden min-h-[42px] sm:min-h-[44px] min-w-[42px] sm:min-w-[44px] p-2 text-[#493857] hover:text-[#261d2e] bg-white hover:bg-[#f5f0fa] rounded-xl border border-[#e6dfee] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="lg:hidden min-h-[52px] min-w-[52px] p-2 text-[#493857] hover:text-[#261d2e] bg-white hover:bg-[#f5f0fa] rounded-xl border-2 border-[#e6dfee] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -466,6 +468,82 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
       )}
+
+      {/* Fixed Mobile Bottom Navigation Bar (<1024px) */}
+      <nav
+        aria-label="Barra de navegação inferior"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#e6dfee] pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-4 h-[72px] max-w-lg mx-auto px-1">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onSelectSection('heatmap');
+            }}
+            aria-current={activeSection === 'heatmap' ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors cursor-pointer ${
+              activeSection === 'heatmap'
+                ? 'text-[#5B3A7E] bg-[#f5f0fa]'
+                : 'text-[#4B3D57] hover:text-[#261d2e]'
+            }`}
+          >
+            <MapIcon className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
+            <span className="text-base font-bold leading-none">Mapa</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onSelectSection('heatmap');
+              setTimeout(() => {
+                document.getElementById('report-inspector-card')?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start'
+                });
+              }, 100);
+            }}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#4B3D57] hover:text-[#261d2e] transition-colors cursor-pointer"
+          >
+            <FileText className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
+            <span className="text-base font-bold leading-none">Relatos</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onSelectSection('locator');
+            }}
+            aria-current={activeSection === 'locator' ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-0.5 rounded-xl transition-colors cursor-pointer ${
+              activeSection === 'locator'
+                ? 'text-[#5B3A7E] bg-[#f5f0fa]'
+                : 'text-[#4B3D57] hover:text-[#261d2e]'
+            }`}
+          >
+            <MapPin className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
+            <span className="text-base font-bold leading-none">Locais</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              if (onOpenMenuSection) {
+                onOpenMenuSection('identify');
+              } else {
+                setMobileMenuOpen((prev) => !prev);
+              }
+            }}
+            className="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#4B3D57] hover:text-[#261d2e] transition-colors cursor-pointer"
+          >
+            <Menu className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
+            <span className="text-base font-bold leading-none">Mais</span>
+          </button>
+        </div>
+      </nav>
     </header>
   );
 };

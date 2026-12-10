@@ -17,6 +17,7 @@
   html {
     font-size: calc(100% * var(--fs-scale, 1.125));
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -24,6 +25,22 @@
     background-color: #faf8fb;
     color: #261d2e;
     line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+
+  @media (any-pointer: coarse) {
+    button,
+    input,
+    select,
+    textarea {
+      min-height: 48px;
+    }
   }
 
   h1, h2, h3, h4, .font-heading {

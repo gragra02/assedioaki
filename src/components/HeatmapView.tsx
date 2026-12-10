@@ -167,6 +167,18 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
   const [activeNearestTab, setActiveNearestTab] = useState<'delegacia' | 'hospital'>('delegacia');
   const [isClickToLocateActive, setIsClickToLocateActive] = useState<boolean>(false);
   const [isMapFullscreen, setIsMapFullscreen] = useState<boolean>(false);
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isMobileFiltersOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMobileFiltersOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileFiltersOpen]);
   const nearestTargetRef = useRef<'both' | 'delegacia' | 'hospital'>(nearestTarget);
   nearestTargetRef.current = nearestTarget;
   const reportsRef = useRef<Report[]>(reports);
@@ -1551,7 +1563,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               filteredReports.map((rep) => (
                 <article 
                   key={rep.id}
-                  className="p-3.5 bg-[#faf8fb] hover:bg-[#f3eef8]/50 border border-[#e6dfee] rounded-xl space-y-2 transition-colors"
+                  className="min-h-[72px] p-4 bg-[#faf8fb] hover:bg-[#f3eef8]/50 border-2 border-[#e6dfee] rounded-xl space-y-2 transition-colors"
                 >
                   <div className="flex items-center justify-between border-b border-[#efe9f4] pb-1.5">
                     <span className={`text-sm font-semibold px-2 py-0.5 rounded-lg ${
@@ -2160,9 +2172,35 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             : 'grid grid-cols-1 lg:grid-cols-3 gap-6 items-start min-h-[500px]'
         }
       >
-        {/* Left Column (xl): Filtros de Ocorrências */}
+        {/* Mobile Filters Trigger (< lg) */}
         {!isMapFullscreen && mode === 'heatmap' && (
-          <aside className="min-w-0 bg-white border-2 border-[#e6dfee] rounded-2xl p-5 space-y-4">
+          <div className="lg:hidden">
+            <button
+              type="button"
+              onClick={() => setIsMobileFiltersOpen(true)}
+              className="w-full min-h-14 px-4 py-3 bg-white border-2 border-[#5B3A7E] rounded-xl flex items-center justify-between gap-3 text-left cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2 font-bold text-base text-[#261d2e]">
+                <SlidersHorizontal className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Filtros</span>
+              </span>
+              <span className="text-sm font-semibold text-[#5B3A7E]">
+                {riskFilter === 'grave'
+                  ? 'Nível grave'
+                  : riskFilter === 'medio' || riskFilter === 'moderado'
+                  ? 'Nível médio'
+                  : riskFilter === 'baixo' || riskFilter === 'leve'
+                  ? 'Nível baixo'
+                  : 'Todos os relatos'}
+                {selectedCity !== 'all' ? ` · ${selectedCity}` : ''}
+              </span>
+            </button>
+          </div>
+        )}
+
+        {/* Left Column (lg+): Filtros de Ocorrências */}
+        {!isMapFullscreen && mode === 'heatmap' && (
+          <aside className="hidden lg:block min-w-0 bg-white border-2 border-[#e6dfee] rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-bold text-[#261d2e] font-heading flex items-center gap-2">
                 <SlidersHorizontal className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
@@ -2566,6 +2604,194 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           </div>
         )}
       </div>
+
+      {/* Mobile Bottom Filters Drawer (< lg) */}
+      {isMobileFiltersOpen && mode === 'heatmap' && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-filters-drawer-title"
+          className="lg:hidden fixed inset-0 z-50 flex items-end justify-center bg-[#261d2e]/50 backdrop-blur-xs"
+        >
+          <div className="bg-white border-t-2 border-[#e6dfee] rounded-t-3xl w-full max-h-[88vh] overflow-y-auto p-5 pb-8 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-[#efe9f4] pb-3">
+              <h2
+                id="mobile-filters-drawer-title"
+                className="text-xl font-bold text-[#261d2e] font-heading flex items-center gap-2"
+              >
+                <SlidersHorizontal className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Filtros</span>
+              </h2>
+              <button
+                type="button"
+                onClick={() => setIsMobileFiltersOpen(false)}
+                className="min-h-14 min-w-[48px] px-4 py-2 rounded-xl bg-[#faf8fb] border-2 border-[#e6dfee] text-[#261d2e] font-semibold text-base cursor-pointer"
+              >
+                Fechar
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-base font-semibold text-[#261d2e] block">
+                Nível da ocorrência
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('all')}
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-base font-semibold transition-colors cursor-pointer ${
+                    riskFilter === 'all'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
+                      : 'bg-white text-[#261d2e] border-[#e6dfee]'
+                  }`}
+                >
+                  Todos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('grave')}
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-base font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    riskFilter === 'grave'
+                      ? 'bg-[#7A1F38] text-white border-[#7A1F38]'
+                      : 'bg-[#FDEEF2] text-[#7A1F38] border-[#9B2C4A]'
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${riskFilter === 'grave' ? 'bg-white' : 'bg-[#7A1F38]'}`} />
+                  <span>Grave</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('medio')}
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-base font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    riskFilter === 'medio' || riskFilter === 'moderado'
+                      ? 'bg-[#6B4600] text-white border-[#6B4600]'
+                      : 'bg-[#FFF4DC] text-[#6B4600] border-[#8A5A00]'
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${riskFilter === 'medio' || riskFilter === 'moderado' ? 'bg-white' : 'bg-[#6B4600]'}`} />
+                  <span>Médio</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('baixo')}
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-base font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    riskFilter === 'baixo' || riskFilter === 'leve'
+                      ? 'bg-[#352C7A] text-white border-[#352C7A]'
+                      : 'bg-[#ECEAFB] text-[#352C7A] border-[#4A3F9A]'
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${riskFilter === 'baixo' || riskFilter === 'leve' ? 'bg-white' : 'bg-[#352C7A]'}`} />
+                  <span>Baixo</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label htmlFor="mobile-heatmap-city-filter" className="block text-base text-[#261d2e] font-semibold mb-1">
+                  Em qual cidade?
+                </label>
+                <select
+                  id="mobile-heatmap-city-filter"
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                >
+                  <option value="all">Todas as cidades de SC</option>
+                  {SC_CITIES_NAMES.map(city => (
+                    <option key={city} value={city}>{city} (SC)</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="mobile-heatmap-category-filter" className="block text-base text-[#261d2e] font-semibold mb-1">
+                  O que aconteceu?
+                </label>
+                <select
+                  id="mobile-heatmap-category-filter"
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                >
+                  <option value="all">Todos os tipos</option>
+                  <option value="importunacao_sexual">Importunação sexual</option>
+                  <option value="estupro">Estupro</option>
+                  <option value="assedio_sexual">Assédio sexual</option>
+                  <option value="assedio_moral">Assédio moral</option>
+                  <option value="perseguicao">Perseguição (stalking)</option>
+                  <option value="violencia_psicologica">Violência emocional</option>
+                  <option value="violencia_virtual">Violência na internet</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="mobile-heatmap-period-filter" className="block text-base text-[#261d2e] font-semibold mb-1">
+                  Em que horário?
+                </label>
+                <select
+                  id="mobile-heatmap-period-filter"
+                  value={periodFilter}
+                  onChange={(e) => setPeriodFilter(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                >
+                  <option value="all">Qualquer horário</option>
+                  <option value="manha">Manhã (6h às 12h)</option>
+                  <option value="tarde">Tarde (12h às 18h)</option>
+                  <option value="noite">Noite (18h às 0h)</option>
+                  <option value="madrugada">Madrugada (0h às 6h)</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label htmlFor="mobile-heatmap-date-from" className="block text-base text-[#261d2e] font-semibold mb-1">
+                    Do dia
+                  </label>
+                  <input
+                    id="mobile-heatmap-date-from"
+                    type="date"
+                    value={dateFrom}
+                    max={dateTo || undefined}
+                    onChange={(e) => setDateFrom(e.target.value)}
+                    className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="mobile-heatmap-date-to" className="block text-base text-[#261d2e] font-semibold mb-1">
+                    Até o dia
+                  </label>
+                  <input
+                    id="mobile-heatmap-date-to"
+                    type="date"
+                    value={dateTo}
+                    min={dateFrom || undefined}
+                    onChange={(e) => setDateTo(e.target.value)}
+                    className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <button
+                type="button"
+                onClick={handleClearReportFilters}
+                className="min-h-14 px-4 py-2 rounded-xl bg-white border-2 border-[#ddd1ea] text-[#4f3461] font-semibold text-base cursor-pointer"
+              >
+                Limpar
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsMobileFiltersOpen(false)}
+                className="min-h-14 px-4 py-2 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base cursor-pointer"
+              >
+                Ver no mapa
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

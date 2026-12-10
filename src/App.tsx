@@ -691,7 +691,7 @@ export default function App() {
       />
 
       {/* Main Container Content */}
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 pt-5 sm:pt-8 pb-24 w-full flex-1">
+      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 pt-5 sm:pt-8 pb-32 lg:pb-24 w-full flex-1">
         {activeSection === 'heatmap' && (
           <div className="max-w-[1440px] mx-auto">
             <HeatmapView
