@@ -24,6 +24,7 @@ import appLogo from '../assets/logo.jpg';
 import { hasReportDraft } from '../lib/draftStorage';
 import { User } from '../types';
 import { MenuModalSection } from './MenuModal';
+import { FontSizeControls } from './FontSizeControls';
 
 export type AppSection =
   | 'report'
@@ -209,6 +210,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right: "Contar o que aconteceu" (only filled button) + "Entrar"/Account (≥1024px) + "Sair rápido" (always visible) + Hamburger (<1024px) */}
         <div className="order-2 flex items-center flex-wrap gap-2 py-2 shrink-0">
+          {/* Reading Size Controls (A- / A / A+) on desktop */}
+          <div className="hidden lg:flex items-center">
+            <FontSizeControls />
+          </div>
+
           {/* 1. Primary Action: ONLY filled button in the top bar (soft burnt rose) */}
           <button
             type="button"
@@ -380,7 +386,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {mobileSubMenuOpen && (
-                <div className="pl-2 pr-1 pt-1 space-y-1">
+                <div className="pl-2 pr-1 pt-1 space-y-2">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl">
+                    <span className="text-sm font-semibold text-[#261d2e]">Tamanho do texto</span>
+                    <FontSizeControls compact />
+                  </div>
                   {MENU_SUBITEMS.map((sub) => {
                     const SubIcon = sub.icon;
                     return (

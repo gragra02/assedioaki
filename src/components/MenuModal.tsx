@@ -12,6 +12,7 @@ import { PRIVACY_TRUTHS } from '../lib/guidanceContent';
 import { supabase } from '../lib/supabase';
 import { decryptData } from '../lib/crypto';
 import { isOfficialAdminEmail } from '../lib/adminAuth';
+import { FontSizeControls } from './FontSizeControls';
 import { Report, SocialPlatformType, User } from '../types';
 
 export type MenuModalSection =
@@ -492,6 +493,10 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               mobileView === 'list' ? 'flex' : 'hidden'
             } md:flex flex-col w-full md:w-[272px] shrink-0 bg-[#faf8fb] md:border-r border-[#e6dfee] p-3.5 md:p-3 gap-2 md:gap-1.5 overflow-y-auto`}
           >
+            <div className="lg:hidden flex items-center justify-between gap-2 px-3 py-2.5 bg-white border-2 border-[#e6dfee] rounded-xl mb-1">
+              <span className="text-sm font-semibold text-[#261d2e]">Tamanho do texto</span>
+              <FontSizeControls compact />
+            </div>
             {menuNavItems.map((item, idx) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
