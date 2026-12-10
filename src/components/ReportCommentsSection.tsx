@@ -116,12 +116,12 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
               key={cmt.id}
               className="bg-white p-3 rounded-xl border border-[#efe9f4] space-y-1 text-sm"
             >
-              <div className="flex items-center justify-between text-sm">
-                <div className="flex items-center gap-1.5 font-semibold text-[#261d2e]">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-sm min-w-0">
+                <div className="flex items-center gap-1.5 font-semibold text-[#261d2e] min-w-0">
                   <div className="w-5 h-5 rounded-full bg-[#f3eef8] text-[#5B3A7E] flex items-center justify-center shrink-0">
                     {cmt.isAnonymous ? <Lock className="w-2.5 h-2.5" aria-hidden="true" /> : <UserIcon className="w-2.5 h-2.5" aria-hidden="true" />}
                   </div>
-                  <span>{cmt.authorName}</span>
+                  <span className="break-words min-w-0">{cmt.authorName}</span>
                   {cmt.isAnonymous && (
                     <span className="text-sm bg-[#faf8fb] text-[#5a4e66] border border-[#efe9f4] px-1.5 rounded font-normal">
                       Sem se identificar

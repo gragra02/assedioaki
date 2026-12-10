@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#e6dfee]">
-      <div className="w-full px-2.5 sm:px-6 min-[1366px]:px-6 min-[1536px]:px-8 flex flex-wrap min-[1366px]:flex-nowrap items-center justify-between gap-x-2 sm:gap-x-3 min-[1366px]:h-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         {/* Left: Brand Logo + Title + Subtitle */}
         <button
           type="button"
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             setMobileMenuOpen(false);
             onSelectSection('heatmap');
           }}
-          className="order-1 flex items-center gap-2 sm:gap-2.5 min-h-[44px] py-2 min-[1366px]:py-0 pr-1 rounded-xl text-left cursor-pointer shrink-0 hover:opacity-90 transition-opacity"
+          className="order-1 flex items-center gap-2.5 min-h-14 py-2 pr-1 rounded-xl text-left cursor-pointer shrink-0 hover:opacity-90 transition-opacity"
           aria-label="Voltar para o Mapa de Calor do Assédio Aki"
         >
           <img
@@ -129,10 +129,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        {/* Center (≥1366px single row) / Bottom full-width row (1024px–1365px): Plain text tabs + "Mais ▾" */}
+        {/* Bottom full-width row (≥1024px): Plain text tabs + "Mais ▾" */}
         <nav
           aria-label="Navegação principal"
-          className="hidden lg:flex order-3 min-[1366px]:order-2 w-full min-[1366px]:w-auto items-center justify-between min-[1366px]:justify-center gap-1 min-[1440px]:gap-2 border-t border-[#efe9f4] min-[1366px]:border-t-0 py-1.5 min-[1366px]:py-0"
+          className="hidden lg:flex order-3 w-full flex-wrap items-center justify-start gap-2 border-t border-[#efe9f4] py-2"
         >
           {CENTER_TABS.map((item) => {
             const isActive = activeSection === item.id;
@@ -206,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right: "Contar o que aconteceu" (only filled button) + "Entrar"/Account (≥1024px) + "Sair rápido" (always visible) + Hamburger (<1024px) */}
-        <div className="order-2 min-[1366px]:order-3 flex items-center gap-1 sm:gap-2 py-2 min-[1366px]:py-0 shrink-0">
+        <div className="order-2 flex items-center flex-wrap gap-2 py-2 shrink-0">
           {/* 1. Primary Action: ONLY filled button in the top bar (soft burnt rose) */}
           <button
             type="button"

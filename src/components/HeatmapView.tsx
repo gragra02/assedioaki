@@ -1342,10 +1342,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
     if (selectedReport) {
       return (
-        <div className="space-y-4 animate-in fade-in duration-200">
-          <div className="flex items-start justify-between gap-2 border-b border-[#efe9f4] pb-3">
-            <div>
-              <span className={`text-sm font-semibold px-2.5 py-0.5 rounded-lg border inline-block ${
+        <div className="space-y-4 animate-in fade-in duration-200 min-w-0">
+          <div className="flex items-start justify-between gap-2 border-b border-[#efe9f4] pb-3 min-w-0">
+            <div className="min-w-0">
+              <span className={`text-sm font-semibold px-2.5 py-0.5 rounded-lg border-2 inline-block ${
                 (selectedReport.riskLevel === 'grave' || selectedReport.riskLevel === 'urgente' || selectedReport.riskLevel === 'alto')
                   ? 'bg-[#FDEEF2] text-[#7A1F38] border-[#9B2C4A]' :
                 (selectedReport.riskLevel === 'moderado' || selectedReport.riskLevel === 'medio')
@@ -1357,7 +1357,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   (selectedReport.riskLevel === 'moderado' || selectedReport.riskLevel === 'medio') ? 'médio' : 'baixo'
                 }
               </span>
-              <h3 className="text-base font-semibold text-[#261d2e] mt-1.5 font-heading">
+              <h3 className="text-lg font-bold text-[#261d2e] mt-1.5 font-heading break-words">
                 {selectedReport.title}
               </h3>
             </div>
@@ -1367,7 +1367,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 setSelectedReport(null);
                 setSelectedCluster(null);
               }}
-              className="min-h-[44px] min-w-[44px] text-[#5a4e66] hover:text-[#261d2e] text-sm bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] px-3 py-2 rounded-xl font-semibold cursor-pointer"
+              className="min-h-14 min-w-[48px] text-[#4B3D57] hover:text-[#261d2e] text-sm bg-[#faf8fb] hover:bg-[#f3eef8] border-2 border-[#e6dfee] px-3.5 py-2 rounded-xl font-semibold cursor-pointer shrink-0"
             >
               Fechar
             </button>
@@ -1468,9 +1468,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             ) : null}
           </div>
 
-          <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#efe9f4] text-sm sm:text-sm text-[#493d54] leading-relaxed max-h-36 overflow-y-auto">
+          <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#efe9f4] text-sm text-[#493d54] leading-relaxed break-words">
             <p className="font-semibold text-[#261d2e] mb-1">O que foi contado:</p>
-            {selectedReport.description}
+            <p className="whitespace-pre-wrap break-words">{selectedReport.description}</p>
           </div>
 
           <div className="pt-1 space-y-2">
@@ -1512,7 +1512,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             </span>
           </div>
 
-          <div className="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+          <div className="space-y-2.5">
             {filteredReports.length === 0 ? (
               <div className="p-5 text-center bg-[#faf8fb] rounded-xl border border-dashed border-[#ddd1ea] text-[#5a4e66] space-y-3">
                 <p className="text-sm font-semibold text-[#261d2e]">
@@ -1590,8 +1590,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#efe9f4] flex items-center justify-between gap-2">
-                    <span className="text-sm text-[#5a4e66] truncate max-w-[165px]" title={rep.address}>
+                  <div className="pt-2 border-t border-[#efe9f4] flex flex-wrap items-center justify-between gap-2 min-w-0">
+                    <span className="text-sm text-[#4B3D57] break-words min-w-0 flex-1" title={rep.address}>
                       {rep.address}
                     </span>
                     <button
@@ -1603,10 +1603,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                           mapInstanceRef.current.setView([rep.lat, rep.lng], 15);
                         }
                       }}
-                      className="min-h-[44px] px-3.5 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white rounded-xl text-sm font-semibold transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                      className="min-h-14 px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white rounded-xl border-2 border-[#5B3A7E] text-sm font-semibold transition-colors flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <span>Ver detalhes</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                 </article>
@@ -1651,44 +1651,46 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       {/* Heatmap Hero Header Card ("Você não está sozinha") */}
       {mode === 'heatmap' && (
-        <div className="bg-gradient-to-br from-[#f4eef9] via-[#faf6fc] to-[#fdf1f5] border border-[#e5dcef] rounded-2xl p-6 sm:p-8 text-center space-y-4">
-          <div className="space-y-2">
-            <p className="text-sm sm:text-sm font-semibold text-[#5B3A7E]">
-              Mapa de segurança em Santa Catarina
-            </p>
-            <h1 className="text-[34px] sm:text-5xl xl:text-[60px] leading-[1.12] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
-              Você não está sozinha
-            </h1>
-            <p className="text-base sm:text-lg text-[#3E314A] max-w-2xl mx-auto leading-relaxed">
-              Estamos aqui para ajudar você a encontrar orientação e apoio sem precisar se identificar. Os pontos no mapa são aproximados para proteger quem conta o que viveu, e aqui você também encontra delegacias e hospitais de SC.
-            </p>
-          </div>
+        <div className="bg-gradient-to-br from-[#f4eef9] via-[#faf6fc] to-[#fdf1f5] border-2 border-[#e5dcef] rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center text-center lg:text-left">
+          <div className="min-w-0 space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-[#5B3A7E]">
+                Mapa de segurança em Santa Catarina
+              </p>
+              <h1 className="text-[34px] sm:text-5xl xl:text-[60px] leading-[1.12] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
+                Você não está sozinha
+              </h1>
+              <p className="text-base sm:text-lg text-[#3E314A] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Estamos aqui para ajudar você a encontrar orientação e apoio sem precisar se identificar. Os pontos no mapa são aproximados para proteger quem conta o que viveu, e aqui você também encontra delegacias e hospitais de SC.
+              </p>
+            </div>
 
-          {/* Trust Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-0.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
-              <Lock className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
-              <span>Anônimo</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
-              <span>Seguro</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
-              <HeartHandshake className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
-              <span>Gratuito</span>
-            </span>
+            {/* Trust Badges */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-0.5">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
+                <Lock className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Anônimo</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
+                <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Seguro</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
+                <HeartHandshake className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Gratuito</span>
+              </span>
+            </div>
           </div>
 
           {/* Primary & Secondary Actions */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1">
+          <div className="flex flex-col gap-3 w-full lg:w-[320px] shrink-0">
             {onOpenNewReport && (
               <button
                 type="button"
                 onClick={onOpenNewReport}
-                className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+                className="w-full min-h-[64px] px-6 py-3 rounded-xl border-2 border-[#5B3A7E] bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-lg inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-xs"
               >
-                <MessageCircleHeart className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <MessageCircleHeart className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Contar o que aconteceu</span>
               </button>
             )}
@@ -1697,17 +1699,18 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               type="button"
               onClick={() => handleLocateGPS(nearestTarget)}
               disabled={isLocating}
-              className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border border-[#5B3A7E] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full min-h-[64px] px-6 py-3 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border-2 border-[#5B3A7E] font-semibold text-lg inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
             >
-              <Locate className={`w-4 h-4 text-[#5B3A7E] shrink-0 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <Locate className={`w-5 h-5 text-[#5B3A7E] shrink-0 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>{isLocating ? 'Buscando sua região...' : 'Encontrar ajuda perto de mim'}</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Map Header (locator mode) & Filter Controls Card */}
-      <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-5">
+      {/* Map Header (locator mode) */}
+      {mode === 'locator' && (
+        <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-5">
         {mode === 'locator' && (
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
@@ -2082,347 +2085,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             )}
           </div>
         )}
-
-        {/* Primary Interactive Filters: Risk Level & Delegacia da Mulher (ONLY in heatmap mode) */}
-        {mode === 'heatmap' && (
-          <div className="space-y-3.5">
-            {/* Filter Section Title + Clear Filters Button */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-[#261d2e] font-heading flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
-                <span>Filtros de Ocorrências</span>
-              </h3>
-              {hasActiveReportFilters && (
-                <button
-                  type="button"
-                  onClick={handleClearReportFilters}
-                  className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#ddd1ea] text-sm font-semibold text-[#4f3461] transition-colors cursor-pointer"
-                >
-                  Limpar filtros
-                </button>
-              )}
-            </div>
-
-            {/* Clear Victim Guidance Box (above gravity buttons and filter fields) */}
-            <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-xl p-3.5 flex items-start gap-2.5 text-sm sm:text-sm text-[#493d54] leading-relaxed">
-              <Compass className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
-              <p>
-                Você pode filtrar os relatos do mapa por cidade, por o que aconteceu, por horário e por data. Deixe em{' '}
-                <strong className="font-semibold text-[#261d2e]">“Todas/Todos/Qualquer”</strong> para ver tudo.
-              </p>
-            </div>
-
-            {/* Row 1: Calm Risk Selection Chips */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 bg-[#faf8fb] p-3 rounded-xl border border-[#efe9f4]">
-              <span className="text-sm sm:text-sm font-semibold text-[#261d2e] shrink-0">
-                O que você quer ver no mapa?
-              </span>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setRiskFilter('all')}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer border ${
-                    riskFilter === 'all'
-                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
-                      : 'bg-white text-[#493d54] hover:bg-[#f3eef8] border-[#e6dfee]'
-                  }`}
-                >
-                  Todos os relatos
-                </button>
-
-                {/* Grave — soft burnt rose */}
-                <div className="relative group">
-                  <button
-                    type="button"
-                    onClick={() => setRiskFilter('grave')}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
-                      riskFilter === 'grave'
-                        ? 'bg-[#b05c72] text-white border-[#b05c72]'
-                        : 'bg-[#fbf2f4] text-[#7f3347] hover:bg-[#f5e4e9] border-[#ead4dc]'
-                    }`}
-                    title="Situações com contato físico, ameaça direta ou perseguição"
-                  >
-                    <span className={`w-2 h-2 rounded-full ${riskFilter === 'grave' ? 'bg-white' : 'bg-[#b05c72]'}`} />
-                    <span>Grave</span>
-                    <HelpCircle className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-                  </button>
-
-                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus-within:flex flex-col items-center z-50 pointer-events-none w-60 text-center">
-                    <div className="bg-white text-[#261d2e] text-sm rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
-                      <strong className="text-[#7f3347] block mb-0.5 font-semibold">Nível grave</strong>
-                      Situações com contato físico, ameaça direta ou perseguição insistente.
-                    </div>
-                  </div>
-                </div>
-
-                {/* Médio — soft warm sand/ochre */}
-                <div className="relative group">
-                  <button
-                    type="button"
-                    onClick={() => setRiskFilter('medio')}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
-                      riskFilter === 'medio' || riskFilter === 'moderado'
-                        ? 'bg-[#9a6b4c] text-white border-[#9a6b4c]'
-                        : 'bg-[#faf5ee] text-[#6b4f2d] hover:bg-[#f3eadc] border-[#e8dcc8]'
-                    }`}
-                    title="Constrangimento repetido ou assédio verbal frequente"
-                  >
-                    <span className={`w-2 h-2 rounded-full ${riskFilter === 'medio' || riskFilter === 'moderado' ? 'bg-white' : 'bg-[#9a6b4c]'}`} />
-                    <span>Médio</span>
-                    <HelpCircle className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-                  </button>
-
-                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus-within:flex flex-col items-center z-50 pointer-events-none w-60 text-center">
-                    <div className="bg-white text-[#261d2e] text-sm rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
-                      <strong className="text-[#6b4f2d] block mb-0.5 font-semibold">Nível médio</strong>
-                      Constrangimento ou assédio com palavras que se repete no trabalho, estudo ou trajeto.
-                    </div>
-                  </div>
-                </div>
-
-                {/* Baixo — soft plum/lavender */}
-                <div className="relative group">
-                  <button
-                    type="button"
-                    onClick={() => setRiskFilter('baixo')}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
-                      riskFilter === 'baixo' || riskFilter === 'leve'
-                        ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
-                        : 'bg-[#f3eef8] text-[#4f3461] hover:bg-[#eae1f3] border-[#ddd1ea]'
-                    }`}
-                    title="Comentário ou abordagem pontual que causou desconforto"
-                  >
-                    <span className={`w-2 h-2 rounded-full ${riskFilter === 'baixo' || riskFilter === 'leve' ? 'bg-white' : 'bg-[#5B3A7E]'}`} />
-                    <span>Baixo</span>
-                    <HelpCircle className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-                  </button>
-
-                  <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus-within:flex flex-col items-center z-50 pointer-events-none w-60 text-center">
-                    <div className="bg-white text-[#261d2e] text-sm rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
-                      <strong className="text-[#4f3461] block mb-0.5 font-semibold">Nível baixo</strong>
-                      Abordagem ou comentário isolado que causou desconforto.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Row 2: Support Places Focus & Visibility */}
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5">
-              <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2 bg-[#f3eef8]/70 border border-[#e6dfee] rounded-xl px-3.5 py-2 text-sm">
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
-                  <label htmlFor="heatmap-support-select" className="font-semibold text-[#261d2e]">
-                    Ver um lugar de ajuda:
-                  </label>
-                </div>
-                <select
-                  id="heatmap-support-select"
-                  value={selectedDeamId}
-                  onChange={(e) => handleSelectDeam(e.target.value)}
-                  className="w-full min-h-[38px] bg-white border border-[#ddd1ea] rounded-lg px-2.5 py-1 text-sm text-[#261d2e] font-medium focus:outline-none cursor-pointer"
-                >
-                  <option value="all">Escolha uma delegacia da mulher ou um hospital</option>
-                  {userLocation && closestUnitResult && (
-                    <optgroup label="Mais perto de você">
-                      <option value={closestUnitResult.center.id}>
-                        Mais perto: {formatSupportUnitLabel(closestUnitResult.center)} ({formatDistance(closestUnitResult.distanceKm)})
-                      </option>
-                      {nearestResult?.delegacia && nearestResult.delegacia.center.id !== closestUnitResult.center.id && (
-                        <option value={nearestResult.delegacia.center.id}>
-                          Delegacia mais próxima: {formatSupportUnitLabel(nearestResult.delegacia.center)} ({formatDistance(nearestResult.delegacia.distanceKm)})
-                        </option>
-                      )}
-                      {nearestResult?.hospital && nearestResult.hospital.center.id !== closestUnitResult.center.id && (
-                        <option value={nearestResult.hospital.center.id}>
-                          Hospital mais próximo: {formatSupportUnitLabel(nearestResult.hospital.center)} ({formatDistance(nearestResult.hospital.distanceKm)})
-                        </option>
-                      )}
-                    </optgroup>
-                  )}
-                  <optgroup label="DPCAMI / DEAM — Delegacias que atendem mulheres">
-                    {delegacias.map(deam => (
-                      <option key={deam.id} value={deam.id}>
-                        {formatSupportUnitLabel(deam)}
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Hospitais 24h de Santa Catarina">
-                    {hospitais.map(hosp => (
-                      <option key={hosp.id} value={hosp.id}>
-                        {formatSupportUnitLabel(hosp)}
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-              </div>
-
-              <div className="flex items-center gap-1 bg-[#faf8fb] border border-[#e6dfee] rounded-xl p-1 text-sm shrink-0 flex-wrap sm:flex-nowrap">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCenterTypeFilter('all');
-                    setNearestTarget('both');
-                    nearestTargetRef.current = 'both';
-                  }}
-                  className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
-                    centerTypeFilter === 'all'
-                      ? 'bg-[#5B3A7E] text-white'
-                      : 'text-[#493d54] hover:bg-[#f3eef8]'
-                  }`}
-                >
-                  Todas
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCenterTypeFilter('delegacia');
-                    setNearestTarget('delegacia');
-                    nearestTargetRef.current = 'delegacia';
-                    setActiveNearestTab('delegacia');
-                    if (selectedCenter && selectedCenter.type !== 'delegacia') {
-                      setSelectedCenter(null);
-                    }
-                  }}
-                  title="DPCAMI / DEAM — Delegacias que atendem mulheres"
-                  className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
-                    centerTypeFilter === 'delegacia'
-                      ? 'bg-[#5B3A7E] text-white'
-                      : 'text-[#493d54] hover:bg-[#f3eef8]'
-                  }`}
-                >
-                  <span>DPCAMI / DEAM</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCenterTypeFilter('hospital');
-                    setNearestTarget('hospital');
-                    nearestTargetRef.current = 'hospital';
-                    setActiveNearestTab('hospital');
-                    if (selectedCenter && selectedCenter.type !== 'hospital') {
-                      setSelectedCenter(null);
-                    }
-                  }}
-                  className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
-                    centerTypeFilter === 'hospital'
-                      ? 'bg-[#5B3A7E] text-white'
-                      : 'text-[#493d54] hover:bg-[#f3eef8]'
-                  }`}
-                >
-                  <span>Hospitais</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCenterTypeFilter('none');
-                    setSelectedCenter(null);
-                  }}
-                  className={`min-h-[36px] px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
-                    centerTypeFilter === 'none'
-                      ? 'bg-[#e6dfee] text-[#261d2e] font-semibold'
-                      : 'text-[#5a4e66] hover:text-[#261d2e]'
-                  }`}
-                >
-                  Ocultar
-                </button>
-              </div>
-            </div>
-
-            <p className="text-sm text-[#5a4e66] px-0.5">
-              <strong className="font-semibold text-[#4f3461]">DPCAMI / DEAM:</strong> delegacias da Polícia Civil especializadas que atendem mulheres em SC.
-            </p>
-
-            {/* Row 3: Secondary Filters Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm pt-0.5">
-              <div>
-                <label htmlFor="heatmap-city-filter" className="block text-[#261d2e] font-semibold mb-1">
-                  Em qual cidade?
-                </label>
-                <select
-                  id="heatmap-city-filter"
-                  value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
-                >
-                  <option value="all">Todas as cidades de SC</option>
-                  {SC_CITIES_NAMES.map(city => (
-                    <option key={city} value={city}>{city} (SC)</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="heatmap-category-filter" className="block text-[#261d2e] font-semibold mb-1">
-                  O que aconteceu?
-                </label>
-                <select
-                  id="heatmap-category-filter"
-                  value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
-                >
-                  <option value="all">Todos os tipos</option>
-                  <option value="importunacao_sexual">Importunação sexual</option>
-                  <option value="estupro">Estupro</option>
-                  <option value="assedio_sexual">Assédio sexual</option>
-                  <option value="assedio_moral">Assédio moral</option>
-                  <option value="perseguicao">Perseguição (stalking)</option>
-                  <option value="violencia_psicologica">Violência emocional</option>
-                  <option value="violencia_virtual">Violência na internet</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="heatmap-period-filter" className="block text-[#261d2e] font-semibold mb-1">
-                  Em que horário?
-                </label>
-                <select
-                  id="heatmap-period-filter"
-                  value={periodFilter}
-                  onChange={(e) => setPeriodFilter(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
-                >
-                  <option value="all">Qualquer horário</option>
-                  <option value="manha">Manhã (6h às 12h)</option>
-                  <option value="tarde">Tarde (12h às 18h)</option>
-                  <option value="noite">Noite (18h às 0h)</option>
-                  <option value="madrugada">Madrugada (0h às 6h)</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="heatmap-date-from" className="block text-[#261d2e] font-semibold mb-1">
-                  Do dia
-                </label>
-                <input
-                  id="heatmap-date-from"
-                  type="date"
-                  value={dateFrom}
-                  max={dateTo || undefined}
-                  onChange={(e) => setDateFrom(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="heatmap-date-to" className="block text-[#261d2e] font-semibold mb-1">
-                  Até o dia
-                </label>
-                <input
-                  id="heatmap-date-to"
-                  type="date"
-                  value={dateTo}
-                  min={dateFrom || undefined}
-                  onChange={(e) => setDateTo(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
-                />
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Nearby Occurrences Summary & Radius Selector (after Geolocation) */}
       {nearbyCoords && (
@@ -2487,13 +2151,187 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       )}
 
       {/* Main Map Canvas & Details Split View */}
-      <div className={isMapFullscreen ? '' : 'grid grid-cols-1 lg:grid-cols-3 gap-5 min-h-[500px]'}>
-        {/* OpenStreetMap Container */}
-        <div className={
+      <div
+        className={
           isMapFullscreen
-            ? 'fixed inset-0 z-[9999] bg-[#faf8fb] w-screen h-screen overflow-hidden'
-            : 'lg:col-span-2 relative bg-[#f3eef8] rounded-2xl border border-[#e6dfee] overflow-hidden min-h-[420px] lg:min-h-[520px]'
-        }>
+            ? ''
+            : mode === 'heatmap'
+            ? 'grid grid-cols-1 xl:grid-cols-[320px_minmax(0,1fr)_400px] gap-6 items-start min-h-[500px]'
+            : 'grid grid-cols-1 lg:grid-cols-3 gap-6 items-start min-h-[500px]'
+        }
+      >
+        {/* Left Column (xl): Filtros de Ocorrências */}
+        {!isMapFullscreen && mode === 'heatmap' && (
+          <aside className="min-w-0 bg-white border-2 border-[#e6dfee] rounded-2xl p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-xl font-bold text-[#261d2e] font-heading flex items-center gap-2">
+                <SlidersHorizontal className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Filtros de Ocorrências</span>
+              </h2>
+              {hasActiveReportFilters && (
+                <button
+                  type="button"
+                  onClick={handleClearReportFilters}
+                  className="min-h-14 px-3.5 py-2 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border-2 border-[#ddd1ea] text-sm font-semibold text-[#4f3461] transition-colors cursor-pointer"
+                >
+                  Limpar filtros
+                </button>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-sm font-semibold text-[#261d2e] block">
+                Nível da ocorrência
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('all')}
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    riskFilter === 'all'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
+                      : 'bg-white text-[#261d2e] hover:bg-[#f3eef8] border-[#e6dfee]'
+                  }`}
+                >
+                  Todos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('grave')}
+                  title="Situações com contato físico, ameaça direta ou perseguição"
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    riskFilter === 'grave'
+                      ? 'bg-[#7A1F38] text-white border-[#7A1F38]'
+                      : 'bg-[#FDEEF2] text-[#7A1F38] hover:bg-[#f9dce4] border-[#9B2C4A]'
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${riskFilter === 'grave' ? 'bg-white' : 'bg-[#7A1F38]'}`} />
+                  <span>Grave</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('medio')}
+                  title="Constrangimento repetido ou assédio verbal frequente"
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    riskFilter === 'medio' || riskFilter === 'moderado'
+                      ? 'bg-[#6B4600] text-white border-[#6B4600]'
+                      : 'bg-[#FFF4DC] text-[#6B4600] hover:bg-[#fce9be] border-[#8A5A00]'
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${riskFilter === 'medio' || riskFilter === 'moderado' ? 'bg-white' : 'bg-[#6B4600]'}`} />
+                  <span>Médio</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRiskFilter('baixo')}
+                  title="Comentário ou abordagem pontual que causou desconforto"
+                  className={`min-h-14 px-3 py-2 rounded-xl border-2 text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    riskFilter === 'baixo' || riskFilter === 'leve'
+                      ? 'bg-[#352C7A] text-white border-[#352C7A]'
+                      : 'bg-[#ECEAFB] text-[#352C7A] hover:bg-[#ded9f8] border-[#4A3F9A]'
+                  }`}
+                >
+                  <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${riskFilter === 'baixo' || riskFilter === 'leve' ? 'bg-white' : 'bg-[#352C7A]'}`} />
+                  <span>Baixo</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <div>
+                <label htmlFor="heatmap-city-filter" className="block text-[#261d2e] font-semibold mb-1">
+                  Em qual cidade?
+                </label>
+                <select
+                  id="heatmap-city-filter"
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                >
+                  <option value="all">Todas as cidades de SC</option>
+                  {SC_CITIES_NAMES.map(city => (
+                    <option key={city} value={city}>{city} (SC)</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="heatmap-category-filter" className="block text-[#261d2e] font-semibold mb-1">
+                  O que aconteceu?
+                </label>
+                <select
+                  id="heatmap-category-filter"
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                >
+                  <option value="all">Todos os tipos</option>
+                  <option value="importunacao_sexual">Importunação sexual</option>
+                  <option value="estupro">Estupro</option>
+                  <option value="assedio_sexual">Assédio sexual</option>
+                  <option value="assedio_moral">Assédio moral</option>
+                  <option value="perseguicao">Perseguição (stalking)</option>
+                  <option value="violencia_psicologica">Violência emocional</option>
+                  <option value="violencia_virtual">Violência na internet</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="heatmap-period-filter" className="block text-[#261d2e] font-semibold mb-1">
+                  Em que horário?
+                </label>
+                <select
+                  id="heatmap-period-filter"
+                  value={periodFilter}
+                  onChange={(e) => setPeriodFilter(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                >
+                  <option value="all">Qualquer horário</option>
+                  <option value="manha">Manhã (6h às 12h)</option>
+                  <option value="tarde">Tarde (12h às 18h)</option>
+                  <option value="noite">Noite (18h às 0h)</option>
+                  <option value="madrugada">Madrugada (0h às 6h)</option>
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="heatmap-date-from" className="block text-[#261d2e] font-semibold mb-1">
+                  Do dia
+                </label>
+                <input
+                  id="heatmap-date-from"
+                  type="date"
+                  value={dateFrom}
+                  max={dateTo || undefined}
+                  onChange={(e) => setDateFrom(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="heatmap-date-to" className="block text-[#261d2e] font-semibold mb-1">
+                  Até o dia
+                </label>
+                <input
+                  id="heatmap-date-to"
+                  type="date"
+                  value={dateTo}
+                  min={dateFrom || undefined}
+                  onChange={(e) => setDateTo(e.target.value)}
+                  className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#e6dfee] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium"
+                />
+              </div>
+            </div>
+          </aside>
+        )}
+
+        {/* Center Column: OpenStreetMap Container + "Ver um lugar de ajuda" card below it */}
+        <div className={isMapFullscreen ? '' : mode === 'heatmap' ? 'min-w-0 space-y-5' : 'lg:col-span-2 min-w-0 space-y-5'}>
+          <div className={
+            isMapFullscreen
+              ? 'fixed inset-0 z-[9999] bg-[#faf8fb] w-screen h-screen overflow-hidden'
+              : 'relative bg-[#f3eef8] rounded-2xl border-2 border-[#e6dfee] overflow-hidden min-h-[420px] lg:min-h-[540px]'
+          }>
           <div ref={mapContainerRef} className="absolute inset-0 z-10 h-full w-full" />
 
           {isMapFullscreen && (
@@ -2596,11 +2434,134 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               {renderInspectorContent()}
             </div>
           )}
+          </div>
+
+          {/* Support Places Card below the map (heatmap mode) */}
+          {!isMapFullscreen && mode === 'heatmap' && (
+            <div className="bg-white border-2 border-[#e6dfee] rounded-2xl p-5 space-y-3">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <label htmlFor="heatmap-support-select" className="text-base font-bold text-[#261d2e]">
+                  Ver um lugar de ajuda
+                </label>
+              </div>
+              <select
+                id="heatmap-support-select"
+                value={selectedDeamId}
+                onChange={(e) => handleSelectDeam(e.target.value)}
+                className="w-full min-h-14 bg-[#faf8fb] border-2 border-[#ddd1ea] rounded-xl px-3 py-2 text-base text-[#261d2e] font-medium cursor-pointer"
+              >
+                <option value="all">Escolha uma delegacia da mulher ou um hospital</option>
+                {userLocation && closestUnitResult && (
+                  <optgroup label="Mais perto de você">
+                    <option value={closestUnitResult.center.id}>
+                      Mais perto: {formatSupportUnitLabel(closestUnitResult.center)} ({formatDistance(closestUnitResult.distanceKm)})
+                    </option>
+                    {nearestResult?.delegacia && nearestResult.delegacia.center.id !== closestUnitResult.center.id && (
+                      <option value={nearestResult.delegacia.center.id}>
+                        Delegacia mais próxima: {formatSupportUnitLabel(nearestResult.delegacia.center)} ({formatDistance(nearestResult.delegacia.distanceKm)})
+                      </option>
+                    )}
+                    {nearestResult?.hospital && nearestResult.hospital.center.id !== closestUnitResult.center.id && (
+                      <option value={nearestResult.hospital.center.id}>
+                        Hospital mais próximo: {formatSupportUnitLabel(nearestResult.hospital.center)} ({formatDistance(nearestResult.hospital.distanceKm)})
+                      </option>
+                    )}
+                  </optgroup>
+                )}
+                <optgroup label="DPCAMI / DEAM — Delegacias que atendem mulheres">
+                  {delegacias.map(deam => (
+                    <option key={deam.id} value={deam.id}>
+                      {formatSupportUnitLabel(deam)}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Hospitais 24h de Santa Catarina">
+                  {hospitais.map(hosp => (
+                    <option key={hosp.id} value={hosp.id}>
+                      {formatSupportUnitLabel(hosp)}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCenterTypeFilter('all');
+                    setNearestTarget('both');
+                    nearestTargetRef.current = 'both';
+                  }}
+                  className={`min-h-14 px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    centerTypeFilter === 'all'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
+                      : 'bg-white text-[#261d2e] border-[#e6dfee] hover:bg-[#f3eef8]'
+                  }`}
+                >
+                  Todas
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCenterTypeFilter('delegacia');
+                    setNearestTarget('delegacia');
+                    nearestTargetRef.current = 'delegacia';
+                    setActiveNearestTab('delegacia');
+                    if (selectedCenter && selectedCenter.type !== 'delegacia') {
+                      setSelectedCenter(null);
+                    }
+                  }}
+                  title="DPCAMI / DEAM — Delegacias que atendem mulheres"
+                  className={`min-h-14 px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    centerTypeFilter === 'delegacia'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
+                      : 'bg-white text-[#261d2e] border-[#e6dfee] hover:bg-[#f3eef8]'
+                  }`}
+                >
+                  DPCAMI / DEAM
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCenterTypeFilter('hospital');
+                    setNearestTarget('hospital');
+                    nearestTargetRef.current = 'hospital';
+                    setActiveNearestTab('hospital');
+                    if (selectedCenter && selectedCenter.type !== 'hospital') {
+                      setSelectedCenter(null);
+                    }
+                  }}
+                  className={`min-h-14 px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    centerTypeFilter === 'hospital'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
+                      : 'bg-white text-[#261d2e] border-[#e6dfee] hover:bg-[#f3eef8]'
+                  }`}
+                >
+                  Hospitais
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCenterTypeFilter('none');
+                    setSelectedCenter(null);
+                  }}
+                  className={`min-h-14 px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-colors cursor-pointer ${
+                    centerTypeFilter === 'none'
+                      ? 'bg-[#e6dfee] text-[#261d2e] border-[#5B3A7E]'
+                      : 'bg-white text-[#4B3D57] border-[#e6dfee] hover:text-[#261d2e]'
+                  }`}
+                >
+                  Ocultar
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Selected Inspector (Standard layout) */}
+        {/* Selected Inspector (Right column in xl) */}
         {!isMapFullscreen && (
-          <div id="report-inspector-card" className="bg-white border border-[#e6dfee] rounded-2xl p-5 flex flex-col justify-between space-y-4 scroll-mt-24">
+          <div id="report-inspector-card" className="min-w-0 bg-white border-2 border-[#e6dfee] rounded-2xl p-5 flex flex-col justify-between space-y-4 scroll-mt-24 xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto">
             {renderInspectorContent()}
           </div>
         )}

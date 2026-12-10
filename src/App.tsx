@@ -691,9 +691,9 @@ export default function App() {
       />
 
       {/* Main Container Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-24 w-full flex-1">
+      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 pt-5 sm:pt-8 pb-24 w-full flex-1">
         {activeSection === 'heatmap' && (
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-[1440px] mx-auto">
             <HeatmapView
               reports={reports}
               supportCenters={SUPPORT_CENTERS}
@@ -713,7 +713,7 @@ export default function App() {
         )}
 
         {activeSection === 'locator' && (
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-[1440px] mx-auto">
             <HeatmapView
               reports={reports}
               supportCenters={SUPPORT_CENTERS}
@@ -787,7 +787,7 @@ export default function App() {
       </main>
 
       {/* Calm Institutional & Privacy Footer */}
-      <footer className="max-w-7xl mx-auto px-4 sm:px-6 w-full mb-20 lg:mb-16">
+      <footer className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 w-full mb-20 lg:mb-16">
         <div className="bg-white border border-[#e6dfee] rounded-2xl p-6 sm:p-7 space-y-4 text-center">
           <div className="flex items-center justify-center gap-2.5">
             <img
