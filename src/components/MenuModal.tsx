@@ -461,14 +461,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-5 py-4 bg-[#6d4c82] text-white flex items-center justify-between border-b border-[#593c6b] shrink-0">
+        <div className="px-5 py-4 bg-[#5B3A7E] text-white flex items-center justify-between border-b border-[#492D66] shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
               <Scale className="w-4 h-4 text-white" aria-hidden="true" />
             </div>
             <div>
               <h3 className="text-base font-semibold tracking-tight font-heading">Informações e Privacidade</h3>
-              <p className="text-xs text-[#f3eef8]">Assédio Aki · Santa Catarina</p>
+              <p className="text-sm text-[#f3eef8]">Assédio Aki · Santa Catarina</p>
             </div>
           </div>
           <button
@@ -510,20 +510,20 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`w-full min-h-[48px] md:min-h-[42px] px-3.5 py-2.5 md:py-2 rounded-xl border text-left text-sm md:text-[13px] flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#6d4c82] border-[#6d4c82] text-white font-semibold'
+                      ? 'bg-[#5B3A7E] border-[#5B3A7E] text-white font-semibold'
                       : 'bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] font-medium'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <Icon
-                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#6d4c82]'}`}
+                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-[#5B3A7E]'}`}
                       aria-hidden="true"
                     />
                     <span className="truncate">{item.label}</span>
                   </span>
                   <ArrowRight
                     className={`w-4 h-4 shrink-0 md:hidden ${
-                      isActive ? 'text-white/90' : 'text-[#7c6f88]'
+                      isActive ? 'text-white/90' : 'text-[#4B3D57]'
                     }`}
                     aria-hidden="true"
                   />
@@ -546,7 +546,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileView('list')}
-                className="min-h-[40px] px-3 py-1.5 -ml-2 rounded-xl text-xs sm:text-sm font-semibold text-[#4f3461] hover:text-[#261d2e] hover:bg-[#f3eef8] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="min-h-[40px] px-3 py-1.5 -ml-2 rounded-xl text-sm sm:text-sm font-semibold text-[#4f3461] hover:text-[#261d2e] hover:bg-[#f3eef8] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 ← Voltar
               </button>
@@ -561,7 +561,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'privacy' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">Transparência e segurança digital</p>
+                <p className="text-sm font-semibold text-[#5B3A7E]">Transparência e segurança digital</p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Como protegemos sua navegação e quais são os limites deste app
                 </h4>
@@ -570,7 +570,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 {PRIVACY_TRUTHS.map((item) => (
                   <div key={item.title} className="p-4 rounded-xl bg-[#faf8fb] border border-[#e6dfee] space-y-1.5">
                     <h5 className="text-sm font-semibold text-[#261d2e]">{item.title}</h5>
-                    <p className="text-xs sm:text-sm text-[#5a4e66] leading-relaxed">{item.text}</p>
+                    <p className="text-sm sm:text-sm text-[#5a4e66] leading-relaxed">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -581,13 +581,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'identify' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Entenda de forma simples
                 </p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Entender o que vivi
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
+                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
                   Nem sempre é fácil dar nome ao que aconteceu. Se uma atitude deixou você constrangida, assustada ou sem liberdade, seus sentimentos são válidos — escolha abaixo a situação mais parecida para ver como a lei protege você.
                 </p>
               </div>
@@ -609,14 +609,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     aria-pressed={selectedIncidentType === item.id}
                     className={`min-h-[56px] p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                       selectedIncidentType === item.id
-                        ? 'border-[#6d4c82] bg-[#f3eef8] text-[#261d2e]'
+                        ? 'border-[#5B3A7E] bg-[#f3eef8] text-[#261d2e]'
                         : 'border-[#e6dfee] hover:bg-[#faf8fb] bg-white text-[#261d2e]'
                     }`}
                   >
-                    <p className="text-xs sm:text-sm font-semibold text-[#261d2e]">
+                    <p className="text-sm sm:text-sm font-semibold text-[#261d2e]">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#5a4e66] mt-0.5">{item.law}</p>
+                    <p className="text-sm text-[#5a4e66] mt-0.5">{item.law}</p>
                   </button>
                 ))}
               </div>
@@ -626,14 +626,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 {selectedIncidentType === 'importunacao' && (
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-[#8c3d52] font-semibold text-xs sm:text-sm">
+                      <div className="flex items-center gap-2 text-[#7A1F38] font-semibold text-sm sm:text-sm">
                         <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>1. Importunação sexual (Art. 215-A · é crime)</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                      <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                         <strong>O que é:</strong> Qualquer ato de cunho sexual feito sem a sua permissão, sem uso de força física grave ou ameaça direta. A culpa nunca é sua.
                       </p>
-                      <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                      <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                         <li>Toques sem permissão no ônibus, na rua ou em festas.</li>
                         <li>Beijo forçado, puxão pelo braço ou encoxada.</li>
                         <li>Mostrar partes íntimas ou fazer gestos obscenos para você.</li>
@@ -641,14 +641,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     </div>
 
                     <div className="pt-3 border-t border-[#e6dfee] space-y-2">
-                      <div className="flex items-center gap-2 text-[#7f3347] font-semibold text-xs sm:text-sm">
+                      <div className="flex items-center gap-2 text-[#7f3347] font-semibold text-sm sm:text-sm">
                         <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>2. Estupro (Arts. 213 e 217-A · crime grave)</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                      <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                         <strong>O que é:</strong> Qualquer ato sexual forçado com violência física, ameaça grave ou quando a pessoa não tinha condições de consentir (por exemplo, desacordada, dopada ou sob efeito forte de bebida).
                       </p>
-                      <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                      <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                         <li>Relação ou ato sexual imposto mediante força, intimidação ou ameaça.</li>
                         <li>Qualquer ato praticado quando você não podia dizer sim ou se defender.</li>
                         <li><strong>Cuidado médico urgente:</strong> procure um hospital 24h o quanto antes (idealmente em até 72h para medicação preventiva gratuita) e, quando puder, o 190 ou uma DPCAMI / DEAM.</li>
@@ -659,14 +659,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                 {selectedIncidentType === 'assedio_sexual' && (
                   <>
-                    <div className="flex items-center gap-2 text-[#8c3d52] font-semibold text-xs sm:text-sm">
+                    <div className="flex items-center gap-2 text-[#7A1F38] font-semibold text-sm sm:text-sm">
                       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Assédio sexual (no trabalho ou estudo)</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                       <strong>O que é:</strong> Quando alguém em posição de poder usa o cargo para pressionar você a aceitar investidas sexuais.
                     </p>
-                    <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                    <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                       <li>Chefe cobrando encontros em troca de vaga, promoção ou para não demitir você.</li>
                       <li>Professor prometendo nota ou aprovação em troca de algo íntimo.</li>
                       <li>Pressões ou chantagens ligadas ao seu trabalho ou curso.</li>
@@ -676,14 +676,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                 {selectedIncidentType === 'assedio_moral' && (
                   <>
-                    <div className="flex items-center gap-2 text-[#6d4c82] font-semibold text-xs sm:text-sm">
+                    <div className="flex items-center gap-2 text-[#5B3A7E] font-semibold text-sm sm:text-sm">
                       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Assédio moral no trabalho ou estudo</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                       <strong>O que é:</strong> Humilhações, ofensas ou constrangimentos repetidos no ambiente de trabalho ou de ensino.
                     </p>
-                    <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                    <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                       <li>Gritos, apelidos ofensivos ou piadas que diminuem você na frente de outras pessoas.</li>
                       <li>Isolar você da equipe ou cobrar metas impossíveis de propósito.</li>
                       <li>Perseguição constante no dia a dia de trabalho ou aula.</li>
@@ -693,14 +693,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                 {selectedIncidentType === 'stalking' && (
                   <>
-                    <div className="flex items-center gap-2 text-[#6d4c82] font-semibold text-xs sm:text-sm">
+                    <div className="flex items-center gap-2 text-[#5B3A7E] font-semibold text-sm sm:text-sm">
                       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Perseguição insistente (Stalking)</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                       <strong>O que é:</strong> Seguir, vigiar ou procurar você sem parar, pessoalmente ou pela internet, tirando sua paz e liberdade.
                     </p>
-                    <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                    <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                       <li>Aparecer sempre na saída do seu trabalho, curso ou casa.</li>
                       <li>Ligar sem parar, criar perfis falsos ou mandar mensagens mesmo depois de um "não".</li>
                       <li>Mandar recados que dão medo ou presentes que você não pediu.</li>
@@ -710,14 +710,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                 {selectedIncidentType === 'psicologica' && (
                   <>
-                    <div className="flex items-center gap-2 text-[#6d4c82] font-semibold text-xs sm:text-sm">
+                    <div className="flex items-center gap-2 text-[#5B3A7E] font-semibold text-sm sm:text-sm">
                       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Violência psicológica</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                       <strong>O que é:</strong> Machucar você emocionalmente, diminuir sua autoestima ou tentar controlar sua vida e suas escolhas.
                     </p>
-                    <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                    <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                       <li>Ameaças, humilhações, chantagens e afastar você de amigas ou família.</li>
                       <li>Controlar seu celular, sua roupa ou seu dinheiro, ou fazer você duvidar do que viu.</li>
                     </ul>
@@ -726,14 +726,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                 {selectedIncidentType === 'digital' && (
                   <>
-                    <div className="flex items-center gap-2 text-[#8c3d52] font-semibold text-xs sm:text-sm">
+                    <div className="flex items-center gap-2 text-[#7A1F38] font-semibold text-sm sm:text-sm">
                       <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Exposição íntima sem permissão</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                    <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                       <strong>O que é:</strong> Espalhar, postar ou mostrar fotos e vídeos íntimos seus sem a sua autorização — mesmo que você tenha enviado antes em confiança.
                     </p>
-                    <ul className="text-xs sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
+                    <ul className="text-sm sm:text-sm text-[#5a4e66] space-y-1 list-disc pl-5">
                       <li>Vazar fotos ou vídeos em grupos ou redes sociais.</li>
                       <li>Ameaçar mostrar imagens íntimas para forçar você a fazer algo.</li>
                     </ul>
@@ -741,7 +741,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 )}
 
                 <div className="pt-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[#e6dfee]">
-                  <span className="text-xs text-[#5a4e66]">
+                  <span className="text-sm text-[#5a4e66]">
                     Você pode contar e guardar o que viveu neste aplicativo quando se sentir segura.
                   </span>
                   {onOpenReport && (
@@ -751,7 +751,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                         onClose();
                         onOpenReport();
                       }}
-                      className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                      className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
                     >
                       <span>Contar o que aconteceu</span>
                     </button>
@@ -766,13 +766,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold text-[#6d4c82]">
+                  <span className="text-sm font-semibold text-[#5B3A7E]">
                     Prevenção digital em Santa Catarina
                   </span>
                   <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                     Perfis denunciados por perseguição ou violência virtual
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#5a4e66] mt-1 max-w-2xl">
+                  <p className="text-sm sm:text-sm text-[#5a4e66] mt-1 max-w-2xl">
                     Contas e contatos citados em relatos de perseguição online, chantagem ou exposição íntima sem permissão. Parte das letras fica oculta por cuidado legal, e quem contou nunca é identificada.
                   </p>
                 </div>
@@ -783,7 +783,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       onClose();
                       onOpenReport();
                     }}
-                    className="min-h-[44px] px-4 py-2 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold rounded-xl text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="min-h-[44px] px-4 py-2 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold rounded-xl text-sm sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Contar sobre um perfil
                   </button>
@@ -793,13 +793,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               {/* Filter & Search Bar */}
               <div className="space-y-3 bg-[#faf8fb] border border-[#e6dfee] rounded-xl p-3.5">
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#7c6f88] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <Search className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   <input
                     type="text"
                     value={suspectSearch}
                     onChange={(e) => setSuspectSearch(e.target.value)}
                     placeholder="Buscar por @perfil, aplicativo, cidade de SC ou resumo..."
-                    className="w-full min-h-[42px] bg-white border border-[#e6dfee] rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-[#261d2e]"
+                    className="w-full min-h-[42px] bg-white border border-[#e6dfee] rounded-xl pl-9 pr-3 py-2 text-sm sm:text-sm text-[#261d2e]"
                   />
                 </div>
 
@@ -819,9 +819,9 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       key={plat.id}
                       type="button"
                       onClick={() => setSuspectPlatformFilter(plat.id)}
-                      className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`min-h-[36px] px-3 py-1.5 rounded-xl text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         suspectPlatformFilter === plat.id
-                          ? 'bg-[#6d4c82] text-white font-semibold'
+                          ? 'bg-[#5B3A7E] text-white font-semibold'
                           : 'bg-white border border-[#e6dfee] text-[#493d54] hover:bg-[#f3eef8]'
                       }`}
                     >
@@ -832,8 +832,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               </div>
 
               {/* Gentle guidance notice */}
-              <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-xs text-[#493d54] flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-sm text-[#493d54] flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="leading-relaxed">
                   <strong>Dica de proteção:</strong> se você passou por algo parecido, guarde prints das mensagens e links do perfil antes de bloquear. Isso ajuda muito caso decida fazer um Boletim de Ocorrência na DPCAMI ou Delegacia Virtual.
                 </p>
@@ -842,12 +842,12 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               {/* Results List */}
               {filteredSuspectProfiles.length === 0 ? (
                 <div className="p-7 bg-[#faf8fb] border border-[#e6dfee] rounded-2xl text-center space-y-3">
-                  <ShieldAlert className="w-8 h-8 text-[#7c6f88] mx-auto" aria-hidden="true" />
+                  <ShieldAlert className="w-8 h-8 text-[#4B3D57] mx-auto" aria-hidden="true" />
                   <div className="space-y-1">
                     <p className="text-sm font-semibold text-[#261d2e]">
                       Nenhum perfil encontrado com este filtro
                     </p>
-                    <p className="text-xs text-[#5a4e66] max-w-md mx-auto">
+                    <p className="text-sm text-[#5a4e66] max-w-md mx-auto">
                       Tente limpar a busca ou escolher outro aplicativo. Quando alguém informa um perfil em um relato de perseguição online ou violência virtual, ele aparece aqui para alerta comunitário.
                     </p>
                   </div>
@@ -858,7 +858,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                         setSuspectSearch('');
                         setSuspectPlatformFilter('all');
                       }}
-                      className="min-h-[40px] px-4 py-1.5 bg-white border border-[#ddd1ea] hover:bg-[#f3eef8] text-[#4f3461] font-semibold rounded-xl text-xs cursor-pointer"
+                      className="min-h-[40px] px-4 py-1.5 bg-white border border-[#ddd1ea] hover:bg-[#f3eef8] text-[#4f3461] font-semibold rounded-xl text-sm cursor-pointer"
                     >
                       Limpar filtros
                     </button>
@@ -883,15 +883,15 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                           className="group flex items-center gap-2 min-w-0 text-left cursor-pointer flex-wrap"
                         >
                           <AtSign className="w-4 h-4 text-[#b05c72] shrink-0" aria-hidden="true" />
-                          <span className="text-sm font-semibold text-[#261d2e] group-hover:text-[#6d4c82] underline decoration-[#ddd1ea] group-hover:decoration-[#6d4c82] underline-offset-4 font-mono break-all transition-colors">
+                          <span className="text-sm font-semibold text-[#261d2e] group-hover:text-[#5B3A7E] underline decoration-[#ddd1ea] group-hover:decoration-[#5B3A7E] underline-offset-4 font-mono break-all transition-colors">
                             {item.profileHandle}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4f3461] bg-[#f3eef8] px-2.5 py-0.5 rounded-lg border border-[#ddd1ea] shrink-0">
+                          <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#4f3461] bg-[#f3eef8] px-2.5 py-0.5 rounded-lg border border-[#ddd1ea] shrink-0">
                             <span>Ver no mapa</span>
                             <ArrowRight className="w-3 h-3" aria-hidden="true" />
                           </span>
                         </button>
-                        <div className="flex items-center gap-2 text-xs text-[#5a4e66] tabular-nums shrink-0">
+                        <div className="flex items-center gap-2 text-sm text-[#5a4e66] tabular-nums shrink-0">
                           <span className="font-semibold text-[#4f3461]">{item.platformLabel}</span>
                           <span aria-hidden="true">·</span>
                           <span className="font-semibold text-[#7f3347]">
@@ -900,11 +900,11 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                         </div>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                      <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                         {item.summary}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6b5e77] tabular-nums">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#4B3D57] tabular-nums">
                         <span className="font-medium text-[#493d54]">{item.categoryLabel}</span>
                         <span aria-hidden="true">·</span>
                         <span>{item.cities.join(', ')} (SC)</span>
@@ -941,13 +941,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold text-[#6d4c82]">
+                  <span className="text-sm font-semibold text-[#5B3A7E]">
                     Seus relatos neste espaço · Sigilo preservado
                   </span>
                   <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                     Meus relatos
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#5a4e66] mt-1 max-w-2xl">
+                  <p className="text-sm sm:text-sm text-[#5a4e66] mt-1 max-w-2xl">
                     Veja, edite ou apague os relatos que você salvou aqui{currentUser && !currentUser.isAnonymous ? ` (${currentUser.name})` : ''}, no seu tempo e com privacidade.
                   </p>
                 </div>
@@ -958,7 +958,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       onClose();
                       onOpenReport();
                     }}
-                    className="min-h-[44px] px-4 py-2 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold rounded-xl text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="min-h-[44px] px-4 py-2 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold rounded-xl text-sm sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     + Contar o que aconteceu
                   </button>
@@ -966,7 +966,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               </div>
 
               {deletedNotice && (
-                <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-xs sm:text-sm text-[#26543b] flex items-center justify-between gap-2">
+                <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-sm sm:text-sm text-[#26543b] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span className="font-medium">{deletedNotice}</span>
@@ -984,27 +984,27 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
               {myRegisteredReports.length > 0 && (
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#7c6f88] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <Search className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   <input
                     type="text"
                     value={myReportsSearch}
                     onChange={(e) => setMyReportsSearch(e.target.value)}
                     placeholder="Buscar por código (ex: ASK-2026-...), título, cidade ou texto..."
-                    className="w-full min-h-[42px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-[#261d2e]"
+                    className="w-full min-h-[42px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl pl-9 pr-3 py-2 text-sm sm:text-sm text-[#261d2e]"
                   />
                 </div>
               )}
 
               {myRegisteredReports.length === 0 ? (
                 <div className="p-8 bg-[#faf8fb] border border-[#e6dfee] rounded-2xl text-center space-y-3">
-                  <FileText className="w-9 h-9 text-[#6d4c82] mx-auto" aria-hidden="true" />
+                  <FileText className="w-9 h-9 text-[#5B3A7E] mx-auto" aria-hidden="true" />
                   <div className="space-y-1">
                     <p className="text-sm font-semibold text-[#261d2e]">
                       {myReportsSearch.trim()
                         ? 'Nenhum relato encontrado com essa busca'
                         : 'Você ainda não salvou nenhum relato por aqui'}
                     </p>
-                    <p className="text-xs text-[#5a4e66] max-w-md mx-auto leading-relaxed">
+                    <p className="text-sm text-[#5a4e66] max-w-md mx-auto leading-relaxed">
                       {myReportsSearch.trim()
                         ? 'Limpe o campo de busca para ver todos os relatos salvos por você.'
                         : 'Os relatos que você salvar (sem se identificar neste aparelho ou na sua conta) aparecem aqui para você consultar, editar ou apagar quando quiser.'}
@@ -1014,7 +1014,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setMyReportsSearch('')}
-                      className="min-h-[40px] px-4 py-1.5 bg-white border border-[#ddd1ea] hover:bg-[#f3eef8] text-[#4f3461] font-semibold rounded-xl text-xs cursor-pointer"
+                      className="min-h-[40px] px-4 py-1.5 bg-white border border-[#ddd1ea] hover:bg-[#f3eef8] text-[#4f3461] font-semibold rounded-xl text-sm cursor-pointer"
                     >
                       Limpar busca
                     </button>
@@ -1025,7 +1025,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                         onClose();
                         onOpenReport();
                       }}
-                      className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm cursor-pointer"
                     >
                       Contar o que aconteceu
                     </button>
@@ -1071,13 +1071,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="text-xs font-mono font-semibold text-[#4f3461] bg-[#f3eef8] px-2.5 py-0.5 rounded-lg border border-[#ddd1ea]">
+                            <span className="text-sm font-mono font-semibold text-[#4f3461] bg-[#f3eef8] px-2.5 py-0.5 rounded-lg border border-[#ddd1ea]">
                               {rep.id}
                             </span>
-                            <span className="text-xs font-medium text-[#493d54] bg-[#faf8fb] px-2.5 py-0.5 rounded-lg border border-[#e6dfee]">
+                            <span className="text-sm font-medium text-[#493d54] bg-[#faf8fb] px-2.5 py-0.5 rounded-lg border border-[#e6dfee]">
                               {categoryPt}
                             </span>
-                            <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-lg border ${
+                            <span className={`text-sm font-semibold px-2.5 py-0.5 rounded-lg border ${
                               isGrave
                                 ? 'bg-[#fbf2f4] text-[#7f3347] border-[#ead4dc]'
                                 : isMedio
@@ -1088,16 +1088,16 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-1.5 text-xs font-medium">
+                          <div className="flex items-center gap-1.5 text-sm font-medium">
                             <span className="inline-flex items-center gap-1 text-[#5a4e66] bg-[#faf8fb] border border-[#e6dfee] px-2.5 py-0.5 rounded-lg">
                               {rep.isAnonymous ? (
                                 <>
-                                  <EyeOff className="w-3 h-3 text-[#6d4c82]" aria-hidden="true" />
+                                  <EyeOff className="w-3 h-3 text-[#5B3A7E]" aria-hidden="true" />
                                   <span>Sem identificação</span>
                                 </>
                               ) : (
                                 <>
-                                  <UserCheck className="w-3 h-3 text-[#6d4c82]" aria-hidden="true" />
+                                  <UserCheck className="w-3 h-3 text-[#5B3A7E]" aria-hidden="true" />
                                   <span>Com perfil</span>
                                 </>
                               )}
@@ -1112,14 +1112,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                           {rep.title}
                         </h5>
 
-                        <p className="text-xs sm:text-sm text-[#5a4e66] line-clamp-2 leading-relaxed">
+                        <p className="text-sm sm:text-sm text-[#5a4e66] line-clamp-2 leading-relaxed">
                           {rep.description}
                         </p>
 
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#efe9f4]">
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6b5e77]">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4B3D57]">
                             <span className="inline-flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                              <MapPin className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                               <span>
                                 {rep.hideLocation
                                   ? rep.address.trim() ? `${rep.address} (sem ponto no mapa)` : 'Sem ponto no mapa'
@@ -1127,7 +1127,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                               </span>
                             </span>
                             <span className="inline-flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                              <Clock className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                               <span>{new Date(rep.dateTime || rep.createdAt).toLocaleString('pt-BR')}</span>
                             </span>
                           </div>
@@ -1146,7 +1146,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                   setReportPinInput('');
                                   setReportPinError(null);
                                 }}
-                                className="min-h-[36px] px-3 py-1.5 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea] font-semibold text-xs rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                                className="min-h-[36px] px-3 py-1.5 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea] font-semibold text-sm rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
                               >
                                 <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                                 <span>Editar</span>
@@ -1165,7 +1165,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                   setReportPinInput('');
                                   setReportPinError(null);
                                 }}
-                                className="min-h-[36px] px-3 py-1.5 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] border border-[#e7cbd3] font-semibold text-xs rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                                className="min-h-[36px] px-3 py-1.5 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] border border-[#e7cbd3] font-semibold text-sm rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
                               >
                                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                                 <span>Apagar</span>
@@ -1175,7 +1175,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onSelectReport(rep.id)}
-                                className="min-h-[36px] px-3 py-1.5 bg-white hover:bg-[#faf8fb] text-[#4f3461] border border-[#e6dfee] font-medium text-xs rounded-xl transition-colors cursor-pointer"
+                                className="min-h-[36px] px-3 py-1.5 bg-white hover:bg-[#faf8fb] text-[#4f3461] border border-[#e6dfee] font-medium text-sm rounded-xl transition-colors cursor-pointer"
                               >
                                 Ver no mapa
                               </button>
@@ -1184,7 +1184,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onTrackReport(rep.id)}
-                                className="min-h-[36px] px-3.5 py-1.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                                className="min-h-[36px] px-3.5 py-1.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer inline-flex items-center gap-1.5"
                               >
                                 <span>Acompanhar relato</span>
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1396,7 +1396,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                             }`}
                           >
                             <div
-                              className={`flex items-start gap-2 text-xs ${
+                              className={`flex items-start gap-2 text-sm ${
                                 reportPinAction.mode === 'delete'
                                   ? 'text-[#7f3347]'
                                   : 'text-[#493d54]'
@@ -1405,7 +1405,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                               {reportPinAction.mode === 'delete' ? (
                                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                               ) : (
-                                <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#6d4c82]" aria-hidden="true" />
+                                <Lock className="w-4 h-4 shrink-0 mt-0.5 text-[#5B3A7E]" aria-hidden="true" />
                               )}
                               <span>
                                 {reportPinAction.mode === 'delete' ? (
@@ -1448,7 +1448,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                     setReportPinInput(e.target.value);
                                     if (reportPinError) setReportPinError(null);
                                   }}
-                                  className="w-full sm:w-44 min-h-[38px] px-3 py-1.5 bg-white border border-[#ddd1ea] rounded-xl text-xs text-[#261d2e] tracking-widest font-mono"
+                                  className="w-full sm:w-44 min-h-[38px] px-3 py-1.5 bg-white border border-[#ddd1ea] rounded-xl text-sm text-[#261d2e] tracking-widest font-mono"
                                 />
                               )}
 
@@ -1460,17 +1460,17 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                     setReportPinInput('');
                                     setReportPinError(null);
                                   }}
-                                  className="min-h-[36px] px-3 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#e6dfee] font-medium text-xs rounded-xl transition-colors cursor-pointer"
+                                  className="min-h-[36px] px-3 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#e6dfee] font-medium text-sm rounded-xl transition-colors cursor-pointer"
                                 >
                                   Cancelar
                                 </button>
                                 <button
                                   type="submit"
                                   disabled={isSubmittingReportPin}
-                                  className={`min-h-[36px] px-3.5 py-1.5 text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50 ${
+                                  className={`min-h-[36px] px-3.5 py-1.5 text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer disabled:opacity-50 ${
                                     reportPinAction.mode === 'delete'
                                       ? 'bg-[#b05c72] hover:bg-[#914358]'
-                                      : 'bg-[#6d4c82] hover:bg-[#593c6b]'
+                                      : 'bg-[#5B3A7E] hover:bg-[#492D66]'
                                   }`}
                                 >
                                   {isSubmittingReportPin
@@ -1483,7 +1483,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                             </div>
 
                             {reportPinError && (
-                              <div className="p-2.5 bg-white border border-[#e7cbd3] rounded-xl text-xs text-[#7f3347] flex items-center gap-2">
+                              <div className="p-2.5 bg-white border border-[#e7cbd3] rounded-xl text-sm text-[#7f3347] flex items-center gap-2">
                                 <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                 <span>{reportPinError}</span>
                               </div>
@@ -1502,13 +1502,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'contact' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Canal institucional
                 </p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Contato com o projeto Assédio Aki
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
+                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
                   Para parcerias com prefeituras, universidades, conselhos municipais ou sugestões de melhoria em Santa Catarina.
                 </p>
               </div>
@@ -1522,7 +1522,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                         <h5 className="text-sm font-semibold text-[#261d2e]">
                           Mensagem enviada com sucesso!
                         </h5>
-                        <p className="text-xs sm:text-sm text-[#493d54]">
+                        <p className="text-sm sm:text-sm text-[#493d54]">
                           Recebemos sua mensagem em <strong>ouvidoria@assedioaki.com.br</strong> e responderemos pelo e-mail <strong>{contactEmail}</strong>.
                         </p>
                       </div>
@@ -1535,7 +1535,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                           setContactServerDelivered(false);
                           setContactMessage('');
                         }}
-                        className="min-h-[42px] px-4 py-2 bg-white border border-[#cde0d4] text-[#26543b] font-semibold rounded-xl text-xs sm:text-sm cursor-pointer"
+                        className="min-h-[42px] px-4 py-2 bg-white border border-[#cde0d4] text-[#26543b] font-semibold rounded-xl text-sm sm:text-sm cursor-pointer"
                       >
                         Enviar nova mensagem
                       </button>
@@ -1544,12 +1544,12 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 ) : (
                   <div className="p-5 bg-[#faf8fb] border border-[#ddd1ea] rounded-2xl space-y-3">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                      <CheckCircle2 className="w-5 h-5 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                       <div className="space-y-1">
                         <h5 className="text-sm font-semibold text-[#261d2e]">
                           Mensagem preparada no seu aparelho
                         </h5>
-                        <p className="text-xs sm:text-sm text-[#5a4e66]">
+                        <p className="text-sm sm:text-sm text-[#5a4e66]">
                           Não conseguimos enviar direto pelo servidor neste ambiente. Você pode concluir abrindo no seu aplicativo de e-mail abaixo:
                         </p>
                       </div>
@@ -1557,7 +1557,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     <div className="flex flex-wrap gap-2">
                       <a
                         href={`mailto:ouvidoria@assedioaki.com.br?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(`Nome/Organização: ${contactName}\nE-mail de retorno: ${contactEmail}\n\n${contactMessage}`)}`}
-                        className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+                        className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm inline-flex items-center gap-2 transition-colors"
                       >
                         <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         <span>Abrir no meu e-mail</span>
@@ -1565,7 +1565,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setContactSent(false)}
-                        className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-xs sm:text-sm cursor-pointer"
+                        className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-sm sm:text-sm cursor-pointer"
                       >
                         Editar mensagem
                       </button>
@@ -1576,7 +1576,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 <form onSubmit={handleContactSubmit} className="space-y-3.5 max-w-xl">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label htmlFor="menu-contact-name" className="text-xs font-semibold text-[#261d2e]">
+                      <label htmlFor="menu-contact-name" className="text-sm font-semibold text-[#261d2e]">
                         Seu nome ou organização
                       </label>
                       <input
@@ -1590,7 +1590,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       />
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor="menu-contact-email" className="text-xs font-semibold text-[#261d2e]">
+                      <label htmlFor="menu-contact-email" className="text-sm font-semibold text-[#261d2e]">
                         E-mail para retorno
                       </label>
                       <input
@@ -1606,7 +1606,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="menu-contact-subject" className="text-xs font-semibold text-[#261d2e]">
+                    <label htmlFor="menu-contact-subject" className="text-sm font-semibold text-[#261d2e]">
                       Assunto
                     </label>
                     <select
@@ -1624,7 +1624,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="menu-contact-message" className="text-xs font-semibold text-[#261d2e]">
+                    <label htmlFor="menu-contact-message" className="text-sm font-semibold text-[#261d2e]">
                       Mensagem
                     </label>
                     <textarea
@@ -1641,7 +1641,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   <button
                     type="submit"
                     disabled={contactSending}
-                    className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] disabled:opacity-60 text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] disabled:opacity-60 text-white font-semibold rounded-xl text-sm sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
                     <span>{contactSending ? 'Enviando mensagem...' : 'Enviar mensagem'}</span>
@@ -1649,14 +1649,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 </form>
               )}
 
-              <div className="pt-4 border-t border-[#efe9f4] grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="pt-4 border-t border-[#efe9f4] grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#e6dfee]">
                   <p className="font-semibold text-[#261d2e]">E-mail de contato</p>
-                  <p className="text-xs text-[#5a4e66] mt-0.5">ouvidoria@assedioaki.com.br</p>
+                  <p className="text-sm text-[#5a4e66] mt-0.5">ouvidoria@assedioaki.com.br</p>
                 </div>
                 <div className="p-3.5 bg-[#fbf2f4] rounded-xl border border-[#eed4dc]">
                   <p className="font-semibold text-[#261d2e]">Emergência imediata em SC</p>
-                  <p className="text-xs text-[#7f3347] mt-0.5">Ligue 190 (PM) ou 180 (Central da Mulher)</p>
+                  <p className="text-sm text-[#7f3347] mt-0.5">Ligue 190 (PM) ou 180 (Central da Mulher)</p>
                 </div>
               </div>
             </div>
@@ -1666,49 +1666,49 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'about' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Sobre o projeto
                 </p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Assédio Aki · Santa Catarina
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
+                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
                   Tecnologia cidadã voltada ao acolhimento, informação e orientação de mulheres em Santa Catarina.
                 </p>
               </div>
 
-              <div className="space-y-4 text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-sm text-[#493d54] leading-relaxed">
                 <p>
                   O <strong>Assédio Aki</strong> reúne em um único lugar orientações claras sobre direitos, contatos oficiais de atendimento em Santa Catarina, mapa de delegacias e hospitais e uma ferramenta opcional para registrar relatos, que você pode consultar, editar e apagar com um PIN.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div className="p-4 bg-[#faf8fb] border border-[#e6dfee] rounded-xl space-y-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#6d4c82] text-white flex items-center justify-center font-semibold text-xs">
+                    <div className="w-8 h-8 rounded-lg bg-[#5B3A7E] text-white flex items-center justify-center font-semibold text-sm">
                       1
                     </div>
                     <p className="font-semibold text-[#261d2e] text-sm">Sem cadastro obrigatório</p>
-                    <p className="text-xs text-[#5a4e66]">
+                    <p className="text-sm text-[#5a4e66]">
                       Você lê todas as orientações e acessa os contatos oficiais sem informar nome, CPF ou e-mail.
                     </p>
                   </div>
 
                   <div className="p-4 bg-[#faf8fb] border border-[#e6dfee] rounded-xl space-y-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#b05c72] text-white flex items-center justify-center font-semibold text-xs">
+                    <div className="w-8 h-8 rounded-lg bg-[#b05c72] text-white flex items-center justify-center font-semibold text-sm">
                       2
                     </div>
                     <p className="font-semibold text-[#261d2e] text-sm">Mapa preventivo em SC</p>
-                    <p className="text-xs text-[#5a4e66]">
+                    <p className="text-sm text-[#5a4e66]">
                       Visualização das 31 DPCAMIs, hospitais SAVIS 24h e áreas de risco em Santa Catarina.
                     </p>
                   </div>
 
                   <div className="p-4 bg-[#faf8fb] border border-[#e6dfee] rounded-xl space-y-1.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#4f3461] text-white flex items-center justify-center font-semibold text-xs">
+                    <div className="w-8 h-8 rounded-lg bg-[#4f3461] text-white flex items-center justify-center font-semibold text-sm">
                       3
                     </div>
                     <p className="font-semibold text-[#261d2e] text-sm">Apoio para o B.O.</p>
-                    <p className="text-xs text-[#5a4e66]">
+                    <p className="text-sm text-[#5a4e66]">
                       Organizador de texto para facilitar o registro oficial na Delegacia Virtual de Santa Catarina.
                     </p>
                   </div>
@@ -1721,13 +1721,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'donate' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Sustentabilidade social
                 </p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Apoie o Assédio Aki Santa Catarina
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
+                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
                   Contribuições voluntárias ajudam a manter ações educativas e materiais informativos para mulheres em SC.
                 </p>
               </div>
@@ -1735,17 +1735,17 @@ export const MenuModal: React.FC<MenuModalProps> = ({
               <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-2xl p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="space-y-1 text-center sm:text-left">
-                    <p className="text-xs font-semibold text-[#4f3461]">Chave Pix de referência</p>
+                    <p className="text-sm font-semibold text-[#4f3461]">Chave Pix de referência</p>
                     <p className="text-sm font-semibold text-[#261d2e] font-mono bg-white px-3 py-2 rounded-xl border border-[#ddd1ea] inline-block">
                       {pixKey}
                     </p>
-                    <p className="text-xs text-[#5a4e66]">Assédio Aki SC Solidário</p>
+                    <p className="text-sm text-[#5a4e66]">Assédio Aki SC Solidário</p>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleCopyPix}
-                    className="min-h-[44px] px-4 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+                    className="min-h-[44px] px-4 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0"
                   >
                     {pixCopied ? <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
                     <span>{pixCopied ? 'Chave Pix copiada' : 'Copiar chave Pix'}</span>
@@ -1759,13 +1759,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'volunteer' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Rede de apoio
                 </p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Quero ser voluntária(o)
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
+                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
                   Profissionais de psicologia, direito, serviço social, tecnologia e comunicação podem contribuir com a iniciativa.
                 </p>
               </div>
@@ -1777,7 +1777,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       <CheckCircle2 className="w-5 h-5 text-[#26543b] shrink-0 mt-0.5" aria-hidden="true" />
                       <div className="space-y-1">
                         <h5 className="text-sm font-semibold text-[#261d2e]">Inscrição enviada com sucesso!</h5>
-                        <p className="text-xs sm:text-sm text-[#493d54]">
+                        <p className="text-sm sm:text-sm text-[#493d54]">
                           Sua manifestação de voluntariado foi enviada para <strong>ouvidoria@assedioaki.com.br</strong>. Entraremos em contato pelo e-mail <strong>{volEmail}</strong>.
                         </p>
                       </div>
@@ -1789,7 +1789,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                           setVolSent(false);
                           setVolServerDelivered(false);
                         }}
-                        className="min-h-[42px] px-4 py-2 bg-white border border-[#cde0d4] text-[#26543b] font-semibold rounded-xl text-xs sm:text-sm cursor-pointer"
+                        className="min-h-[42px] px-4 py-2 bg-white border border-[#cde0d4] text-[#26543b] font-semibold rounded-xl text-sm sm:text-sm cursor-pointer"
                       >
                         Voltar ao formulário
                       </button>
@@ -1801,7 +1801,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       <Heart className="w-5 h-5 text-[#b05c72] shrink-0 mt-0.5" aria-hidden="true" />
                       <div className="space-y-1">
                         <h5 className="text-sm font-semibold text-[#261d2e]">Apresentação preparada</h5>
-                        <p className="text-xs sm:text-sm text-[#5a4e66]">
+                        <p className="text-sm sm:text-sm text-[#5a4e66]">
                           Não conseguimos enviar direto pelo servidor neste ambiente. Você pode enviar abrindo no seu aplicativo de e-mail abaixo:
                         </p>
                       </div>
@@ -1809,7 +1809,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     <div className="flex flex-wrap gap-2">
                       <a
                         href={`mailto:ouvidoria@assedioaki.com.br?subject=${encodeURIComponent(`Voluntariado - ${volRole} (${volCity}/SC)`)}&body=${encodeURIComponent(`Nome: ${volName}\nE-mail: ${volEmail}\nÁrea: ${volRole}\nCidade: ${volCity}/SC`)}`}
-                        className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+                        className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm inline-flex items-center gap-2 transition-colors"
                       >
                         <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         <span>Enviar por e-mail</span>
@@ -1817,7 +1817,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setVolSent(false)}
-                        className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-xs sm:text-sm cursor-pointer"
+                        className="min-h-[44px] px-4 py-2 bg-white border border-[#ddd1ea] text-[#4f3461] font-medium rounded-xl text-sm sm:text-sm cursor-pointer"
                       >
                         Voltar ao formulário
                       </button>
@@ -1828,7 +1828,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 <form onSubmit={handleVolunteerSubmit} className="space-y-3.5 max-w-xl">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label htmlFor="menu-vol-name" className="text-xs font-semibold text-[#261d2e]">
+                      <label htmlFor="menu-vol-name" className="text-sm font-semibold text-[#261d2e]">
                         Seu nome completo
                       </label>
                       <input
@@ -1842,7 +1842,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                       />
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor="menu-vol-email" className="text-xs font-semibold text-[#261d2e]">
+                      <label htmlFor="menu-vol-email" className="text-sm font-semibold text-[#261d2e]">
                         Seu e-mail
                       </label>
                       <input
@@ -1859,7 +1859,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label htmlFor="menu-vol-role" className="text-xs font-semibold text-[#261d2e]">
+                      <label htmlFor="menu-vol-role" className="text-sm font-semibold text-[#261d2e]">
                         Área de atuação
                       </label>
                       <select
@@ -1877,7 +1877,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="menu-vol-city" className="text-xs font-semibold text-[#261d2e]">
+                      <label htmlFor="menu-vol-city" className="text-sm font-semibold text-[#261d2e]">
                         Município em SC
                       </label>
                       <select
@@ -1896,7 +1896,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   <button
                     type="submit"
                     disabled={volSending}
-                    className="min-h-[44px] px-5 py-2.5 bg-[#b05c72] hover:bg-[#95485d] disabled:opacity-60 text-white font-semibold rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 bg-[#b05c72] hover:bg-[#95485d] disabled:opacity-60 text-white font-semibold rounded-xl text-sm sm:text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     <Heart className="w-4 h-4" aria-hidden="true" />
                     <span>{volSending ? 'Enviando inscrição...' : 'Enviar inscrição'}</span>
@@ -1910,13 +1910,13 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {activeSection === 'faqs' && (
             <div className="space-y-5">
               <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Respostas simples
                 </p>
                 <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
                   Dúvidas frequentes sobre o Assédio Aki
                 </h4>
-                <p className="text-xs sm:text-sm text-[#5a4e66] mt-1">
+                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
                   Explicações claras sobre o que aparece no mapa, para que serve o PIN e como buscar ajuda em Santa Catarina.
                 </p>
               </div>
@@ -1955,17 +1955,17 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                      className="w-full min-h-[48px] p-4 text-left font-semibold text-xs sm:text-sm text-[#261d2e] flex items-center justify-between gap-3 hover:bg-[#faf8fb] transition-colors cursor-pointer"
+                      className="w-full min-h-[48px] p-4 text-left font-semibold text-sm sm:text-sm text-[#261d2e] flex items-center justify-between gap-3 hover:bg-[#faf8fb] transition-colors cursor-pointer"
                     >
                       <span>{faq.q}</span>
                       {openFaq === idx ? (
-                        <ChevronUp className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                        <ChevronUp className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                       ) : (
-                        <ChevronDown className="w-4 h-4 text-[#7c6f88] shrink-0" aria-hidden="true" />
+                        <ChevronDown className="w-4 h-4 text-[#4B3D57] shrink-0" aria-hidden="true" />
                       )}
                     </button>
                     {openFaq === idx && (
-                      <div className="px-4 pb-4 text-xs sm:text-sm text-[#5a4e66] leading-relaxed border-t border-[#efe9f4] pt-3">
+                      <div className="px-4 pb-4 text-sm sm:text-sm text-[#5a4e66] leading-relaxed border-t border-[#efe9f4] pt-3">
                         {faq.a}
                       </div>
                     )}
@@ -1980,14 +1980,14 @@ export const MenuModal: React.FC<MenuModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-5 py-3 bg-[#faf8fb] border-t border-[#e6dfee] flex items-center justify-between text-xs shrink-0">
+        <div className="px-5 py-3 bg-[#faf8fb] border-t border-[#e6dfee] flex items-center justify-between text-sm shrink-0">
           <span className="text-[#5a4e66]">
             Assédio Aki · Santa Catarina
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-4 py-2 bg-[#f3eef8] hover:bg-[#e6dfee] text-[#4f3461] font-semibold rounded-xl text-xs sm:text-sm transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 py-2 bg-[#f3eef8] hover:bg-[#e6dfee] text-[#4f3461] font-semibold rounded-xl text-sm sm:text-sm transition-colors cursor-pointer"
           >
             Fechar
           </button>

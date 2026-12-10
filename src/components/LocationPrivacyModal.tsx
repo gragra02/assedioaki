@@ -47,11 +47,11 @@ export const LocationPrivacyModal: React.FC<LocationPrivacyModalProps> = ({
         </button>
 
         <div className="flex items-start gap-3 pr-8">
-          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#6d4c82] border border-[#ddd1ea] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#5B3A7E] border border-[#ddd1ea] flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <span className="text-xs font-semibold text-[#6d4c82] block">
+            <span className="text-sm font-semibold text-[#5B3A7E] block">
               Cuidado com a sua privacidade
             </span>
             <h3
@@ -63,15 +63,15 @@ export const LocationPrivacyModal: React.FC<LocationPrivacyModalProps> = ({
           </div>
         </div>
 
-        <div className="space-y-3 text-xs sm:text-sm text-[#493d54] leading-relaxed">
+        <div className="space-y-3 text-sm sm:text-sm text-[#493d54] leading-relaxed">
           <p>{contextSubtitle}</p>
 
           <div className="p-4 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl space-y-1.5">
             <div className="flex items-center gap-2 font-semibold text-[#261d2e]">
-              <Lock className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <Lock className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>Como funciona o ponto aproximado?</span>
             </div>
-            <p className="text-xs text-[#493d54] leading-relaxed">
+            <p className="text-sm text-[#493d54] leading-relaxed">
               Movemos o ponto em cerca de <strong>200 m a 500 m</strong> para proteger você. Assim mostramos apenas a região aproximada, sem revelar seu endereço exato.
             </p>
           </div>
@@ -81,7 +81,7 @@ export const LocationPrivacyModal: React.FC<LocationPrivacyModalProps> = ({
           <button
             type="button"
             onClick={onConfirmOffset}
-            className="w-full min-h-[46px] py-3 px-4 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full min-h-[46px] py-3 px-4 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Mostrar um ponto aproximado (recomendado)</span>
@@ -90,9 +90,9 @@ export const LocationPrivacyModal: React.FC<LocationPrivacyModalProps> = ({
           <button
             type="button"
             onClick={onConfirmExact}
-            className="w-full min-h-[44px] py-2.5 px-4 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#261d2e] font-medium text-xs sm:text-sm rounded-xl border border-[#e6dfee] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full min-h-[44px] py-2.5 px-4 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#261d2e] font-medium text-sm sm:text-sm rounded-xl border border-[#e6dfee] flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <MapPin className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+            <MapPin className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
             <span>Mostrar o ponto exato</span>
           </button>
 
@@ -100,7 +100,7 @@ export const LocationPrivacyModal: React.FC<LocationPrivacyModalProps> = ({
             <button
               type="button"
               onClick={onConfirmNoLocation}
-              className="w-full min-h-[44px] py-2.5 px-4 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] font-semibold text-xs sm:text-sm rounded-xl border border-[#e7cbd3] flex items-center justify-center gap-2 transition-colors cursor-pointer text-center leading-snug"
+              className="w-full min-h-[44px] py-2.5 px-4 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] font-semibold text-sm sm:text-sm rounded-xl border border-[#e7cbd3] flex items-center justify-center gap-2 transition-colors cursor-pointer text-center leading-snug"
             >
               <MapPinOff className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Não informar localização, quero apenas deixar meu relato</span>
@@ -110,7 +110,7 @@ export const LocationPrivacyModal: React.FC<LocationPrivacyModalProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="w-full min-h-[40px] py-2 text-xs font-medium text-[#5a4e66] hover:text-[#261d2e] transition-colors cursor-pointer"
+            className="w-full min-h-[40px] py-2 text-sm font-medium text-[#5a4e66] hover:text-[#261d2e] transition-colors cursor-pointer"
           >
             Escolher depois
           </button>

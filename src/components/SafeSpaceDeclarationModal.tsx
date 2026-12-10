@@ -49,7 +49,7 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
               className="w-12 h-12 rounded-full object-cover border border-[#e6dfee] shrink-0"
             />
             <div>
-              <span className="text-xs font-semibold text-[#6d4c82]">Um lugar de cuidado</span>
+              <span className="text-sm font-semibold text-[#5B3A7E]">Um lugar de cuidado</span>
               <h2 id="safespace-modal-title" className="text-xl font-semibold text-[#261d2e] font-heading">Que bom ter você aqui</h2>
             </div>
           </div>
@@ -59,7 +59,7 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
               type="button"
               onClick={onQuickExit}
               title="Disfarçar esta tela imediatamente"
-              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#fbf2f4] hover:bg-[#f4e2e7] border border-[#e7cbd3] text-[#7f3347] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#fbf2f4] hover:bg-[#f4e2e7] border border-[#e7cbd3] text-[#7f3347] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
             >
               <EyeOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Sair rápido</span>
@@ -70,7 +70,7 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
         {/* Declaration Box */}
         <div className="bg-[#f3eef8] p-4 sm:p-5 rounded-2xl border border-[#ddd1ea] text-[#261d2e]">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+            <ShieldAlert className="w-5 h-5 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-sm sm:text-base font-medium leading-relaxed text-[#261d2e]">
               Este é um espaço seguro de acolhimento, escuta e orientação para mulheres e pessoas que vivem violência de gênero. Você não está sozinha.
             </p>
@@ -78,25 +78,25 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
         </div>
 
         {/* Inclusivity & Guidelines Note */}
-        <div className="space-y-3 text-xs sm:text-sm text-[#493d54]">
+        <div className="space-y-3 text-sm sm:text-sm text-[#493d54]">
           <div className="flex items-start gap-2.5">
-            <UserCheck className="w-4 h-4 text-[#6d4c82] shrink-0 mt-1" aria-hidden="true" />
+            <UserCheck className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-1" aria-hidden="true" />
             <p>
               <strong className="text-[#261d2e]">Para quem é:</strong> mulheres cis, mulheres trans e pessoas não binárias com expressão feminina. Aqui você é respeitada.
             </p>
           </div>
 
           <div className="flex items-start gap-2.5">
-            <Lock className="w-4 h-4 text-[#6d4c82] shrink-0 mt-1" aria-hidden="true" />
+            <Lock className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-1" aria-hidden="true" />
             <p>
               <strong className="text-[#261d2e]">Privacidade:</strong> você pode usar sem se identificar. O título, o relato, a cidade e o local aparecem para quem visita o site, e o seu PIN serve para consultar, editar e apagar o seu relato.
             </p>
           </div>
 
           <div className="flex items-start gap-2.5">
-            <EyeOff className="w-4 h-4 text-[#8c3d52] shrink-0 mt-1" aria-hidden="true" />
+            <EyeOff className="w-4 h-4 text-[#7A1F38] shrink-0 mt-1" aria-hidden="true" />
             <p>
-              <strong className="text-[#261d2e]">Sair rápido:</strong> aperte <kbd className="px-1.5 py-0.5 bg-[#f3eef8] text-[#4f3461] rounded text-xs border border-[#ddd1ea]">ESC</kbd> ou toque em “Sair rápido” no topo para disfarçar a tela na hora.
+              <strong className="text-[#261d2e]">Sair rápido:</strong> aperte <kbd className="px-1.5 py-0.5 bg-[#f3eef8] text-[#4f3461] rounded text-sm border border-[#ddd1ea]">ESC</kbd> ou toque em “Sair rápido” no topo para disfarçar a tela na hora.
             </p>
           </div>
         </div>
@@ -107,9 +107,9 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
             type="checkbox" 
             checked={agreed}
             onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-0.5 w-4 h-4 accent-[#6d4c82] rounded"
+            className="mt-0.5 w-4 h-4 accent-[#5B3A7E] rounded"
           />
-          <span className="text-xs sm:text-sm text-[#261d2e] select-none leading-relaxed">
+          <span className="text-sm sm:text-sm text-[#261d2e] select-none leading-relaxed">
             Entendi como o espaço funciona, como cuidamos da privacidade e me comprometo a usá-lo com respeito.
           </span>
         </label>
@@ -121,7 +121,7 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
           onClick={onAccept}
           className={`w-full min-h-[48px] py-3 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors ${
             agreed 
-              ? 'bg-[#6d4c82] hover:bg-[#593c6b] text-white cursor-pointer' 
+              ? 'bg-[#5B3A7E] hover:bg-[#492D66] text-white cursor-pointer' 
               : 'bg-[#efe9f4] text-[#8c7e99] cursor-not-allowed'
           }`}
         >

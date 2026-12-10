@@ -107,7 +107,7 @@ export const PostReportNoticeModal: React.FC<PostReportNoticeModalProps> = ({
         </button>
 
         <div className="flex items-start gap-3 pr-8">
-          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#6d4c82] border border-[#ddd1ea] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#5B3A7E] border border-[#ddd1ea] flex items-center justify-center shrink-0">
             <ShieldAlert className="w-5 h-5" aria-hidden="true" />
           </div>
           <div className="pt-1.5">
@@ -129,7 +129,7 @@ export const PostReportNoticeModal: React.FC<PostReportNoticeModalProps> = ({
             ref={confirmButtonRef}
             type="button"
             onClick={onClose}
-            className="w-full min-h-[46px] py-3 px-4 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full min-h-[46px] py-3 px-4 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl flex items-center justify-center transition-colors cursor-pointer"
           >
             Entendi
           </button>

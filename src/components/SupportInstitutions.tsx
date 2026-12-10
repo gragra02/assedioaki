@@ -289,7 +289,7 @@ export const SupportInstitutions: React.FC = () => {
       {/* Selector Grid */}
       <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#fbf2f4] text-[#8c3d52] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#fbf2f4] text-[#7A1F38] flex items-center justify-center shrink-0">
             <Heart className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
@@ -325,7 +325,7 @@ export const SupportInstitutions: React.FC = () => {
                 aria-pressed={isSelected}
                 className={`p-3 rounded-xl border transition-colors cursor-pointer flex flex-col items-center text-center gap-2 min-h-[116px] justify-center ${
                   isSelected
-                    ? 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                    ? 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                     : 'bg-[#faf8fb] hover:bg-[#f3eef8]/60 border-[#e6dfee] text-[#493d54]'
                 }`}
               >
@@ -333,8 +333,8 @@ export const SupportInstitutions: React.FC = () => {
                   <Logo className="w-full h-full" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-xs font-semibold block leading-tight">{inst.shortName}</span>
-                  <span className="text-[11px] text-[#5a4e66] block">{inst.subtitle}</span>
+                  <span className="text-sm font-semibold block leading-tight">{inst.shortName}</span>
+                  <span className="text-sm text-[#5a4e66] block">{inst.subtitle}</span>
                 </div>
               </button>
             );
@@ -358,7 +358,7 @@ export const SupportInstitutions: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#6d4c82]">{activeInst.badge}</p>
+              <p className="text-sm font-semibold text-[#5B3A7E]">{activeInst.badge}</p>
               <h3 className="text-lg sm:text-xl font-semibold text-[#261d2e] font-heading">
                 {activeInst.name}
               </h3>
@@ -375,7 +375,7 @@ export const SupportInstitutions: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={activeInst.primaryActionAriaLabel || activeInst.primaryActionLabel}
-                className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <Globe className="w-4 h-4" aria-hidden="true" />
                 <span>{activeInst.primaryActionLabel}</span>
@@ -388,7 +388,7 @@ export const SupportInstitutions: React.FC = () => {
                 href="https://vc2.tjsc.jus.br/balcao-ceav"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <Laptop className="w-4 h-4" aria-hidden="true" />
                 <span>Balcão Virtual TJSC</span>
@@ -404,10 +404,10 @@ export const SupportInstitutions: React.FC = () => {
                     ? `Ligar para ${activeInst.phoneLabel}: ${activeInst.phone}`
                     : `Ligar para ${activeInst.shortName}: ${activeInst.phone}`
                 }
-                className={`min-h-[44px] px-4 py-2 font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors ${
+                className={`min-h-[44px] px-4 py-2 font-semibold text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors ${
                   activeInst.primaryActionLabel
                     ? 'bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461]'
-                    : 'bg-[#6d4c82] hover:bg-[#593c6b] text-white'
+                    : 'bg-[#5B3A7E] hover:bg-[#492D66] text-white'
                 }`}
               >
                 <PhoneCall className="w-4 h-4" aria-hidden="true" />
@@ -419,7 +419,7 @@ export const SupportInstitutions: React.FC = () => {
               <a
                 href={`tel:${activeInst.secondaryPhoneClean}`}
                 aria-label={activeInst.secondaryPhoneActionLabel || `Ligar para ${activeInst.secondaryPhone}`}
-                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-semibold text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <PhoneCall className="w-4 h-4" aria-hidden="true" />
                 <span>{activeInst.secondaryPhoneActionLabel || activeInst.secondaryPhone}</span>
@@ -429,7 +429,7 @@ export const SupportInstitutions: React.FC = () => {
             {activeInst.email && activeInst.emailActionLabel && (
               <a
                 href={`mailto:${activeInst.email}`}
-                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-medium text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-medium text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>{activeInst.emailActionLabel}</span>
@@ -441,7 +441,7 @@ export const SupportInstitutions: React.FC = () => {
                 href={`https://wa.me/${activeInst.whatsappClean}?text=${encodeURIComponent(`Olá, gostaria de orientação pelo ${activeInst.shortName}.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 py-2 bg-[#f1f6f3] hover:bg-[#e4efe8] border border-[#cde0d4] text-[#26543b] font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-4 py-2 bg-[#f1f6f3] hover:bg-[#e4efe8] border border-[#cde0d4] text-[#26543b] font-semibold text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -453,7 +453,7 @@ export const SupportInstitutions: React.FC = () => {
                 href={activeInst.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-medium text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-4 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] font-medium text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors"
               >
                 <Globe className="w-4 h-4" aria-hidden="true" />
                 <span>{activeInst.websiteActionLabel || 'Site oficial'}</span>
@@ -466,7 +466,7 @@ export const SupportInstitutions: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-5">
             <div className="bg-[#faf8fb] p-5 rounded-xl border border-[#efe9f4] space-y-2">
-              <h4 className="text-xs font-semibold text-[#6d4c82] flex items-center gap-2">
+              <h4 className="text-sm font-semibold text-[#5B3A7E] flex items-center gap-2">
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 <span>Como funciona</span>
               </h4>
@@ -476,13 +476,13 @@ export const SupportInstitutions: React.FC = () => {
             </div>
 
             <div className="bg-[#faf8fb] p-5 rounded-xl border border-[#efe9f4] space-y-3">
-              <h4 className="text-xs font-semibold text-[#6d4c82]">
+              <h4 className="text-sm font-semibold text-[#5B3A7E]">
                 Serviços gratuitos oferecidos
               </h4>
               <ul className="space-y-2.5 text-sm text-[#493d54]">
                 {activeInst.services.map((srv, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#6d4c82] shrink-0 mt-1" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-1" aria-hidden="true" />
                     <span className="leading-snug">{srv}</span>
                   </li>
                 ))}
@@ -497,24 +497,24 @@ export const SupportInstitutions: React.FC = () => {
 
           <div className="space-y-4">
             <div className="bg-[#faf8fb] p-5 rounded-xl border border-[#efe9f4] space-y-4 text-sm">
-              <h4 className="text-xs font-semibold text-[#6d4c82] border-b border-[#efe9f4] pb-2">
+              <h4 className="text-sm font-semibold text-[#5B3A7E] border-b border-[#efe9f4] pb-2">
                 Contatos e horários
               </h4>
 
               <div className="space-y-1">
-                <span className="text-xs text-[#5a4e66] block">
+                <span className="text-sm text-[#5a4e66] block">
                   {activeInst.phoneLabel || 'Telefone'}
                 </span>
-                <a href={`tel:${activeInst.phoneClean}`} className="text-[#261d2e] font-semibold hover:text-[#6d4c82] inline-flex items-center gap-2">
-                  <PhoneCall className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                <a href={`tel:${activeInst.phoneClean}`} className="text-[#261d2e] font-semibold hover:text-[#5B3A7E] inline-flex items-center gap-2">
+                  <PhoneCall className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                   <span>{activeInst.phone}</span>
                 </a>
                 {activeInst.secondaryPhoneClean && activeInst.secondaryPhone && (
                   <a
                     href={`tel:${activeInst.secondaryPhoneClean}`}
-                    className="text-[#261d2e] font-semibold hover:text-[#6d4c82] flex items-center gap-2 pt-1"
+                    className="text-[#261d2e] font-semibold hover:text-[#5B3A7E] flex items-center gap-2 pt-1"
                   >
-                    <PhoneCall className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                    <PhoneCall className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                     <span>{activeInst.secondaryPhone}</span>
                   </a>
                 )}
@@ -522,7 +522,7 @@ export const SupportInstitutions: React.FC = () => {
 
               {activeInst.whatsapp && (
                 <div className="space-y-1">
-                  <span className="text-xs text-[#5a4e66] block">WhatsApp</span>
+                  <span className="text-sm text-[#5a4e66] block">WhatsApp</span>
                   <a
                     href={`https://wa.me/${activeInst.whatsappClean}?text=${encodeURIComponent(`Olá, gostaria de orientação pelo ${activeInst.shortName}.`)}`}
                     target="_blank"
@@ -537,27 +537,27 @@ export const SupportInstitutions: React.FC = () => {
 
               {activeInst.email && (
                 <div className="space-y-1">
-                  <span className="text-xs text-[#5a4e66] block">E-mail</span>
+                  <span className="text-sm text-[#5a4e66] block">E-mail</span>
                   <a href={`mailto:${activeInst.email}`} className="text-[#4f3461] underline inline-flex items-center gap-2 break-all">
-                    <Mail className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                     <span>{activeInst.email}</span>
                   </a>
                 </div>
               )}
 
               <div className="space-y-1">
-                <span className="text-xs text-[#5a4e66] block">Horário</span>
-                <div className="flex items-start gap-2 text-[#493d54] text-xs sm:text-sm">
-                  <Clock className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="text-sm text-[#5a4e66] block">Horário</span>
+                <div className="flex items-start gap-2 text-[#493d54] text-sm sm:text-sm">
+                  <Clock className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{activeInst.hours}</span>
                 </div>
               </div>
 
               {activeInst.address && (
                 <div className="space-y-1">
-                  <span className="text-xs text-[#5a4e66] block">Endereço de referência</span>
-                  <div className="flex items-start gap-2 text-[#493d54] text-xs sm:text-sm">
-                    <MapPin className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-sm text-[#5a4e66] block">Endereço de referência</span>
+                  <div className="flex items-start gap-2 text-[#493d54] text-sm sm:text-sm">
+                    <MapPin className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{activeInst.address}</span>
                   </div>
                 </div>
@@ -569,7 +569,7 @@ export const SupportInstitutions: React.FC = () => {
                     href={activeInst.appDownloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[44px] py-2 bg-[#fbf2f4] hover:bg-[#f6e4e9] border border-[#e7cbd3] text-[#7f3347] font-semibold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors"
+                    className="w-full min-h-[44px] py-2 bg-[#fbf2f4] hover:bg-[#f6e4e9] border border-[#e7cbd3] text-[#7f3347] font-semibold text-sm sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Baixar App PMSC Cidadão</span>
@@ -578,7 +578,7 @@ export const SupportInstitutions: React.FC = () => {
               )}
             </div>
 
-            <div className="p-4 bg-[#faf8fb] border border-[#efe9f4] rounded-xl text-xs text-[#5a4e66] leading-relaxed">
+            <div className="p-4 bg-[#faf8fb] border border-[#efe9f4] rounded-xl text-sm text-[#5a4e66] leading-relaxed">
               <strong className="text-[#261d2e] block font-semibold mb-1">Atendimento gratuito</strong>
               Todas as instituições acima fazem parte da rede pública ou parceira em Santa Catarina e não cobram pelo acolhimento.
             </div>

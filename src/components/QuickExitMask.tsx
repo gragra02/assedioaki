@@ -33,14 +33,14 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
               <span className="font-semibold text-lg text-slate-800 tracking-tight block leading-none">
                 Clima &amp; Dia
               </span>
-              <span className="text-xs text-slate-500">Previsão do tempo e receitas</span>
+              <span className="text-sm text-slate-500">Previsão do tempo e receitas</span>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onRedirectExternal}
-            className="min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors border border-slate-300 cursor-pointer"
+            className="min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-lg text-sm sm:text-sm font-medium flex items-center gap-1.5 transition-colors border border-slate-300 cursor-pointer"
           >
             <span>Ir para Google.com</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -65,7 +65,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
               className="w-full sm:w-80 min-h-[44px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-700"
             />
           </div>
-          <div className="text-xs text-slate-500">Atualizado hoje</div>
+          <div className="text-sm text-slate-500">Atualizado hoje</div>
         </div>
 
         {/* Forecast Card Grid */}
@@ -75,7 +75,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
               <div>
                 <p className="text-sky-100 font-medium text-sm">Previsão atual</p>
                 <h2 className="text-2xl font-bold mt-1">Florianópolis</h2>
-                <p className="text-sky-100 text-xs mt-1">Parcialmente nublado</p>
+                <p className="text-sky-100 text-sm mt-1">Parcialmente nublado</p>
               </div>
               <Cloud className="w-10 h-10 text-white/90" aria-hidden="true" />
             </div>
@@ -83,7 +83,7 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
               <span className="text-4xl font-bold tabular-nums">23°C</span>
               <span className="text-sky-100 text-sm">Sensação 24°C</span>
             </div>
-            <div className="mt-6 pt-4 border-t border-white/20 grid grid-cols-3 text-center text-xs text-sky-100">
+            <div className="mt-6 pt-4 border-t border-white/20 grid grid-cols-3 text-center text-sm text-sky-100">
               <div>
                 <span className="block opacity-80">Umidade</span>
                 <span className="font-semibold text-sm">68%</span>
@@ -107,17 +107,17 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
             <div className="space-y-3 text-sm divide-y divide-slate-100">
               <div className="flex items-center justify-between pt-2">
                 <span className="font-medium text-slate-700">Sábado</span>
-                <span className="text-slate-500 text-xs">Ensolarado</span>
+                <span className="text-slate-500 text-sm">Ensolarado</span>
                 <span className="font-semibold text-slate-800 tabular-nums">26° / 17°</span>
               </div>
               <div className="flex items-center justify-between pt-2">
                 <span className="font-medium text-slate-700">Domingo</span>
-                <span className="text-slate-500 text-xs">Nublado</span>
+                <span className="text-slate-500 text-sm">Nublado</span>
                 <span className="font-semibold text-slate-800 tabular-nums">22° / 15°</span>
               </div>
               <div className="flex items-center justify-between pt-2">
                 <span className="font-medium text-slate-700">Segunda</span>
-                <span className="text-slate-500 text-xs">Tempo aberto</span>
+                <span className="text-slate-500 text-sm">Tempo aberto</span>
                 <span className="font-semibold text-slate-800 tabular-nums">27° / 18°</span>
               </div>
             </div>
@@ -128,11 +128,11 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
             <div className="space-y-3">
               <div className="p-3 bg-slate-50 rounded-lg">
                 <p className="font-medium text-slate-800 text-sm">Sopa de abóbora com gengibre</p>
-                <p className="text-xs text-slate-500 mt-0.5">Preparo: 30 min</p>
+                <p className="text-sm text-slate-500 mt-0.5">Preparo: 30 min</p>
               </div>
               <div className="p-3 bg-slate-50 rounded-lg">
                 <p className="font-medium text-slate-800 text-sm">Bolo de cenoura tradicional</p>
-                <p className="text-xs text-slate-500 mt-0.5">Preparo: 45 min</p>
+                <p className="text-sm text-slate-500 mt-0.5">Preparo: 45 min</p>
               </div>
             </div>
           </div>
@@ -152,14 +152,14 @@ export const QuickExitMask: React.FC<QuickExitMaskProps> = ({
           </div>
 
           {hasReportDraft() && (
-            <div className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-700 bg-slate-100 py-1.5 px-3 rounded-lg border border-slate-200">
+            <div className="inline-flex items-center justify-center gap-1.5 text-sm text-slate-700 bg-slate-100 py-1.5 px-3 rounded-lg border border-slate-200">
               <ShieldCheck className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
               <span>Seu rascunho em andamento foi salvo localmente neste aparelho.</span>
             </div>
           )}
 
-          <p className="text-xs text-slate-500 leading-relaxed">
-            Esta é apenas uma tela de disfarce visual (ativada com <kbd className="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded text-[11px]">ESC</kbd>) e não bloqueia o retorno nem apaga o histórico do navegador. Se alguém estiver por perto ou puder pegar o aparelho, use “Ir para Google.com” ou feche a aba.
+          <p className="text-sm text-slate-500 leading-relaxed">
+            Esta é apenas uma tela de disfarce visual (ativada com <kbd className="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded text-sm">ESC</kbd>) e não bloqueia o retorno nem apaga o histórico do navegador. Se alguém estiver por perto ou puder pegar o aparelho, use “Ir para Google.com” ou feche a aba.
           </p>
         </div>
       </main>

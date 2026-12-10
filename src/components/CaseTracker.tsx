@@ -229,7 +229,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
       {/* Search Header Box */}
       <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#6d4c82] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#5B3A7E] flex items-center justify-center shrink-0">
             <Search className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
@@ -244,7 +244,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
 
         <form onSubmit={handleSearchAndDecrypt} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label htmlFor="tracker-protocol-id" className="block text-xs font-semibold text-[#261d2e] mb-1">
+            <label htmlFor="tracker-protocol-id" className="block text-sm font-semibold text-[#261d2e] mb-1">
               Código do relato
             </label>
             <input
@@ -259,7 +259,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
           </div>
 
           <div>
-            <label htmlFor="tracker-pin" className="block text-xs font-semibold text-[#261d2e] mb-1">
+            <label htmlFor="tracker-pin" className="block text-sm font-semibold text-[#261d2e] mb-1">
               Seu PIN
             </label>
             <input
@@ -277,7 +277,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
             <button
               type="submit"
               disabled={isDecrypting}
-              className="w-full min-h-[44px] py-2 px-4 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full min-h-[44px] py-2 px-4 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
             >
               <Lock className="w-4 h-4" aria-hidden="true" />
               <span>{isDecrypting ? 'Abrindo...' : 'Ver meu relato'}</span>
@@ -286,7 +286,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
         </form>
 
         {errorMsg && (
-          <div className="p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-xs sm:text-sm text-[#7f3347] flex items-center gap-2">
+          <div className="p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-sm sm:text-sm text-[#7f3347] flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{errorMsg}</span>
           </div>
@@ -296,13 +296,13 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
         {reports.length > 0 && !activeReport && (
           <div className="pt-3 border-t border-[#efe9f4] space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs text-[#5a4e66]">
+              <p className="text-sm text-[#5a4e66]">
                 Por privacidade, a lista de protocolos deste aparelho fica oculta até você escolher exibi-la.
               </p>
               <button
                 type="button"
                 onClick={() => setShowSavedList((prev) => !prev)}
-                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#ddd1ea] text-xs font-medium text-[#4f3461] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#ddd1ea] text-sm font-medium text-[#4f3461] inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 {showSavedList ? (
                   <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -328,11 +328,11 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
                       setAccessPin('');
                       setErrorMsg(null);
                     }}
-                    className="min-h-[44px] px-3 py-1.5 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] rounded-xl text-xs text-[#4f3461] font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3 py-1.5 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] rounded-xl text-sm text-[#4f3461] font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Lock className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                    <Lock className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                     <span>{r.id}</span>
-                    <span className="text-[11px] font-sans text-[#6b5e77]">({r.city})</span>
+                    <span className="text-sm font-sans text-[#4B3D57]">({r.city})</span>
                   </button>
                 ))}
               </div>
@@ -347,10 +347,10 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#efe9f4] pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-semibold text-[#4f3461] bg-[#f3eef8] px-2.5 py-1 rounded-lg border border-[#ddd1ea]">
+                <span className="text-sm font-mono font-semibold text-[#4f3461] bg-[#f3eef8] px-2.5 py-1 rounded-lg border border-[#ddd1ea]">
                   {activeReport.id}
                 </span>
-                <span className="text-xs font-medium px-2.5 py-1 rounded-lg bg-[#faf8fb] border border-[#e6dfee] text-[#5a4e66]">
+                <span className="text-sm font-medium px-2.5 py-1 rounded-lg bg-[#faf8fb] border border-[#e6dfee] text-[#5a4e66]">
                   Situação: {activeReport.status.replace('_', ' ')}
                 </span>
               </div>
@@ -364,10 +364,10 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
           <div className="p-4 sm:p-5 bg-[#f3eef8]/60 border border-[#e6dfee] rounded-xl space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-semibold text-[#4f3461] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+                <ShieldCheck className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
                 <span>O que você contou</span>
               </span>
-              <span className="text-xs text-[#5a4e66]">Aberto com seu código e PIN</span>
+              <span className="text-sm text-[#5a4e66]">Aberto com seu código e PIN</span>
             </div>
 
             <div className="text-sm text-[#493d54] space-y-2">
@@ -444,18 +444,18 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
             <div className="relative pl-6 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#e6dfee]">
               {activeReport.timeline.map((event, idx) => (
                 <div key={event.id || idx} className="relative space-y-1">
-                  <div className="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-[#6d4c82] ring-4 ring-white" />
+                  <div className="absolute -left-6 top-1.5 w-3 h-3 rounded-full bg-[#5B3A7E] ring-4 ring-white" />
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-[#261d2e]">{event.title}</span>
-                    <span className="text-xs text-[#6b5e77] tabular-nums">
+                    <span className="text-sm text-[#4B3D57] tabular-nums">
                       {new Date(event.date).toLocaleDateString('pt-BR')}{' '}
                       {new Date(event.date).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#493d54] bg-[#faf8fb] p-3 rounded-xl border border-[#efe9f4]">
+                  <p className="text-sm sm:text-sm text-[#493d54] bg-[#faf8fb] p-3 rounded-xl border border-[#efe9f4]">
                     {event.note}
                   </p>
-                  <span className="text-xs text-[#6d4c82]">Registrado por: {event.actor}</span>
+                  <span className="text-sm text-[#5B3A7E]">Registrado por: {event.actor}</span>
                 </div>
               ))}
             </div>
@@ -478,7 +478,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
               <button
                 type="submit"
                 disabled={!newNote.trim()}
-                className="min-h-[44px] px-5 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                className="min-h-[44px] px-5 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer disabled:opacity-50 shrink-0"
               >
                 Salvar nota
               </button>

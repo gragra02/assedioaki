@@ -799,17 +799,17 @@ export default function App() {
               <span className="font-heading font-semibold text-[#261d2e] text-sm block leading-tight">
                 Assédio Aki
               </span>
-              <span className="text-xs text-[#5a4e66] block leading-tight">
+              <span className="text-sm text-[#5a4e66] block leading-tight">
                 Apoio e orientação em Santa Catarina
               </span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#5a4e66] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-sm text-[#5a4e66] max-w-2xl mx-auto">
             Em perigo imediato, ligue <strong className="text-[#261d2e]">190</strong>. Para apoio gratuito à mulher 24h, ligue <strong className="text-[#261d2e]">180</strong>. Denúncia anônima em SC: <strong className="text-[#261d2e]">181</strong> ou WhatsApp <strong className="text-[#261d2e]">(48) 98844-0083</strong>.
           </p>
 
-          <div className="pt-4 border-t border-[#efe9f4] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
+          <div className="pt-4 border-t border-[#efe9f4] flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
             <button
               type="button"
               onClick={() => openInfoModal('identify')}
@@ -875,7 +875,7 @@ export default function App() {
                   setIsAuthOpen(true);
                 }
               }}
-              className="min-h-[36px] px-2 font-medium text-[#7c6f88] hover:text-[#4f3461] cursor-pointer"
+              className="min-h-[36px] px-2 font-medium text-[#4B3D57] hover:text-[#4f3461] cursor-pointer"
             >
               {user?.role === 'admin' ? 'Painel administrativo' : 'Acesso administrativo'}
             </button>

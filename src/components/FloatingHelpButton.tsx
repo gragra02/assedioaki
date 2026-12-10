@@ -45,7 +45,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Preciso de ajuda agora — abrir acesso rápido de apoio e emergência"
-        className="fixed bottom-5 sm:bottom-6 right-4 sm:right-6 z-40 min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm shadow-md shadow-[#261d2e]/12 border border-white/90 inline-flex items-center gap-2 transition-colors cursor-pointer"
+        className="fixed bottom-5 sm:bottom-6 right-4 sm:right-6 z-40 min-h-[44px] px-4 py-2.5 rounded-2xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm sm:text-sm shadow-md shadow-[#261d2e]/12 border border-white/90 inline-flex items-center gap-2 transition-colors cursor-pointer"
       >
         <LifeBuoy className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>Preciso de ajuda agora</span>
@@ -61,7 +61,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
           <div className="bg-white border border-[#e6dfee] rounded-t-3xl sm:rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-5">
             <div className="flex items-start justify-between gap-3 border-b border-[#efe9f4] pb-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-[#8c3d52]">
+                <p className="text-sm font-semibold text-[#7A1F38]">
                   Acesso rápido de acolhimento
                 </p>
                 <h2
@@ -70,7 +70,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                 >
                   Preciso de ajuda agora
                 </h2>
-                <p className="text-xs sm:text-sm text-[#5a4e66]">
+                <p className="text-sm sm:text-sm text-[#5a4e66]">
                   Se estiver em risco neste momento, priorize sair para um lugar seguro e acione um canal oficial.
                 </p>
               </div>
@@ -87,7 +87,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
 
             {/* Emergency & Official Support Channels */}
             <div className="space-y-2.5">
-              <p className="text-xs font-semibold text-[#4f3461]">
+              <p className="text-sm font-semibold text-[#4f3461]">
                 Canais públicos oficiais (gratuitos)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -113,7 +113,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                         <PhoneCall className="w-4 h-4 opacity-75 shrink-0" aria-hidden="true" />
                       )}
                     </div>
-                    <span className="text-xs font-medium opacity-90">{channel.title}</span>
+                    <span className="text-sm font-medium opacity-90">{channel.title}</span>
                   </a>
                 ))}
               </div>
@@ -121,7 +121,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                 href={OFFICIAL_EMERGENCY_CHANNELS[4].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] p-3 rounded-xl bg-[#f1f6f3] hover:bg-[#e5efe8] border border-[#cde0d4] text-[#26543b] flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold transition-colors"
+                className="min-h-[44px] p-3 rounded-xl bg-[#f1f6f3] hover:bg-[#e5efe8] border border-[#cde0d4] text-[#26543b] flex items-center justify-between gap-2 text-sm sm:text-sm font-semibold transition-colors"
               >
                 <span className="inline-flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -133,11 +133,11 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
 
             {/* Immediate Calm Steps */}
             <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-xl p-4 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#4f3461]">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#4f3461]">
                 <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Passos imediatos de proteção</span>
               </div>
-              <ul className="space-y-1.5 text-xs sm:text-sm text-[#493d54] list-disc pl-4 leading-relaxed">
+              <ul className="space-y-1.5 text-sm sm:text-sm text-[#493d54] list-disc pl-4 leading-relaxed">
                 <li>Procure um local iluminado e com outras pessoas (comércio, recepção, segurança).</li>
                 <li>Se não puder falar ao telefone, envie mensagem silenciosa para o WhatsApp 180.</li>
                 <li>Se sentir segurança depois, guarde prints, horários e nomes de testemunhas.</li>
@@ -152,7 +152,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                   setIsOpen(false);
                   onGoToHelp();
                 }}
-                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#6d4c82] hover:bg-[#593c6b] text-white text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer"
               >
                 <span>Abrir “Preciso de ajuda agora”</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -165,7 +165,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                     setIsOpen(false);
                     onGoToLocator();
                   }}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Delegacia / Hospital próximo</span>
@@ -177,7 +177,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                     setIsOpen(false);
                     onQuickExit();
                   }}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#fbf2f4] hover:bg-[#f5e3e8] border border-[#e7cbd3] text-[#7f3347] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#fbf2f4] hover:bg-[#f5e3e8] border border-[#e7cbd3] text-[#7f3347] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <EyeOff className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Sair rápido (disfarçar tela)</span>

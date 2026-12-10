@@ -310,19 +310,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <h3 id="auth-modal-title" className="text-xl font-semibold text-[#261d2e] font-heading">
             Acesso opcional ao sistema
           </h3>
-          <p className="text-xs sm:text-sm text-[#5a4e66]">
+          <p className="text-sm sm:text-sm text-[#5a4e66]">
             Você não precisa criar conta para ler orientações, buscar apoio ou registrar relatos.
           </p>
         </div>
 
         {requireIdentified && (
-          <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-xs text-[#493d54] leading-relaxed">
+          <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-sm text-[#493d54] leading-relaxed">
             Para salvar o relato <strong className="text-[#261d2e]">ligado ao seu perfil</strong> (seu nome não aparece no mapa), entre na sua conta ou crie um perfil abaixo. Logo em seguida, voltaremos direto para o seu relato.
           </div>
         )}
 
         {/* Tab Buttons */}
-        <div className={`grid ${requireIdentified ? 'grid-cols-2' : 'grid-cols-3'} gap-1 bg-[#f3eef8] p-1 rounded-xl text-xs font-medium border border-[#e6dfee]`}>
+        <div className={`grid ${requireIdentified ? 'grid-cols-2' : 'grid-cols-3'} gap-1 bg-[#f3eef8] p-1 rounded-xl text-sm font-medium border border-[#e6dfee]`}>
           <button
             type="button"
             onClick={() => {
@@ -369,7 +369,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               type="button"
               onClick={handleGoogleSSO}
               disabled={isLoadingGoogle}
-              className="w-full min-h-[44px] py-2.5 px-4 bg-white hover:bg-[#faf8fb] text-[#261d2e] font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-colors border border-[#ddd1ea] shadow-2xs cursor-pointer disabled:opacity-60"
+              className="w-full min-h-[44px] py-2.5 px-4 bg-white hover:bg-[#faf8fb] text-[#261d2e] font-semibold rounded-xl text-sm sm:text-sm flex items-center justify-center gap-2.5 transition-colors border border-[#ddd1ea] shadow-2xs cursor-pointer disabled:opacity-60"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -382,18 +382,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             <div className="relative flex items-center justify-center py-0.5">
               <div className="border-t border-[#efe9f4] w-full" />
-              <span className="bg-white px-3 text-[11px] text-[#7c6f88] whitespace-nowrap">
+              <span className="bg-white px-3 text-sm text-[#4B3D57] whitespace-nowrap">
                 ou com e-mail e senha
               </span>
             </div>
 
             {tab === 'register' && (
               <div>
-                <label htmlFor="auth-name" className="block text-xs font-medium text-[#261d2e] mb-1">
+                <label htmlFor="auth-name" className="block text-sm font-medium text-[#261d2e] mb-1">
                   Nome ou apelido
                 </label>
                 <div className="relative">
-                  <UserIcon className="w-4 h-4 text-[#7c6f88] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <UserIcon className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                   <input
                     id="auth-name"
                     type="text"
@@ -408,11 +408,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             )}
 
             <div>
-              <label htmlFor="auth-email" className="block text-xs font-medium text-[#261d2e] mb-1">
+              <label htmlFor="auth-email" className="block text-sm font-medium text-[#261d2e] mb-1">
                 E-mail
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#7c6f88] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   id="auth-email"
                   type="email"
@@ -426,11 +426,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
 
             <div>
-              <label htmlFor="auth-password" className="block text-xs font-medium text-[#261d2e] mb-1">
+              <label htmlFor="auth-password" className="block text-sm font-medium text-[#261d2e] mb-1">
                 Senha
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#7c6f88] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <Lock className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   id="auth-password"
                   type="password"
@@ -444,14 +444,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
 
             {authError && (
-              <div className="p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-xs text-[#7f3347] flex items-start gap-2 leading-relaxed">
+              <div className="p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-sm text-[#7f3347] flex items-start gap-2 leading-relaxed">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{authError}</span>
               </div>
             )}
 
             {tab === 'register' && (
-              <div className="p-3 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-xs text-[#493d54] space-y-2">
+              <div className="p-3 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-sm text-[#493d54] space-y-2">
                 <p>
                   Este ambiente é voltado ao acolhimento e apoio a mulheres em situação de assédio.
                 </p>
@@ -460,7 +460,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     type="checkbox"
                     checked={declarationChecked}
                     onChange={(e) => setDeclarationChecked(e.target.checked)}
-                    className="w-4 h-4 accent-[#6d4c82] rounded"
+                    className="w-4 h-4 accent-[#5B3A7E] rounded"
                   />
                   <span>Concordo com as diretrizes de uso seguro.</span>
                 </label>
@@ -470,7 +470,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               disabled={(tab === 'register' && !declarationChecked) || isSubmittingAuth}
-              className="w-full min-h-[44px] py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full min-h-[44px] py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer disabled:opacity-50"
             >
               {isSubmittingAuth
                 ? 'Verificando acesso...'
@@ -481,9 +481,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </form>
         ) : (
           <div className="space-y-4 py-1">
-            <div className="p-4 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-xs sm:text-sm text-[#493d54] space-y-2">
+            <div className="p-4 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-sm sm:text-sm text-[#493d54] space-y-2">
               <div className="flex items-center gap-2 font-semibold text-[#261d2e]">
-                <Check className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+                <Check className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
                 <span>Nenhum dado pessoal será solicitado</span>
               </div>
               <p>
@@ -494,7 +494,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="button"
               onClick={handleSubmit}
-              className="w-full min-h-[44px] py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer"
+              className="w-full min-h-[44px] py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer"
             >
               Continuar sem cadastro
             </button>

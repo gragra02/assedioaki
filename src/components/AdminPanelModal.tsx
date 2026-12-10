@@ -203,11 +203,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                 <h2 className="text-base sm:text-lg font-black tracking-tight text-white font-heading">
                   Painel de Gestão e Administração
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                <span className="px-2 py-0.5 rounded-full text-sm font-black uppercase bg-purple-500/20 text-purple-300 border border-purple-400/30">
                   Acesso Restrito SC
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 Gerenciamento de postagens, comentários, usuárias e emissão de logs de acesso com IP e Time Zone.
               </p>
             </div>
@@ -226,7 +226,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         <div className="px-6 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={() => setActiveTab('reports')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'reports'
                 ? 'bg-purple-600 text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'
@@ -238,7 +238,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
           <button
             onClick={() => setActiveTab('comments')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'comments'
                 ? 'bg-purple-600 text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'
@@ -250,7 +250,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
           <button
             onClick={() => { setActiveTab('users'); refreshUsers(); }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'users'
                 ? 'bg-purple-600 text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'
@@ -262,7 +262,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
           <button
             onClick={() => { setActiveTab('logs'); refreshLogs(); }}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'logs'
                 ? 'bg-purple-600 text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'
@@ -274,7 +274,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
           <button
             onClick={() => setActiveTab('password')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === 'password'
                 ? 'bg-purple-600 text-white shadow-xs'
                 : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'
@@ -294,7 +294,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900">Exclusão e Moderação de Postagens</h3>
-                  <p className="text-xs text-slate-500">Exclua postagens indevidas, duplicadas ou que violem os termos de uso seguro.</p>
+                  <p className="text-sm text-slate-500">Exclua postagens indevidas, duplicadas ou que violem os termos de uso seguro.</p>
                 </div>
                 <div className="relative min-w-[240px]">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -303,13 +303,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     placeholder="Buscar por protocolo, título ou cidade..."
                     value={reportSearch}
                     onChange={(e) => setReportSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-500"
+                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               {filteredReports.length === 0 ? (
-                <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-200 text-slate-500 text-xs">
+                <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-200 text-slate-500 text-sm">
                   Nenhuma postagem encontrada para a busca informada.
                 </div>
               ) : (
@@ -321,10 +321,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-1.5">
-                          <span className="font-extrabold text-purple-900 text-xs bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                          <span className="font-extrabold text-purple-900 text-sm bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
                             {rep.id}
                           </span>
-                          <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${
+                          <span className={`text-sm font-extrabold uppercase px-2 py-0.5 rounded ${
                             (rep.riskLevel === 'grave' || rep.riskLevel === 'urgente' || rep.riskLevel === 'alto') ? 'bg-rose-100 text-rose-800 border border-rose-200' :
                             (rep.riskLevel === 'moderado' || rep.riskLevel === 'medio') ? 'bg-amber-100 text-amber-900 border border-amber-200' :
                             'bg-blue-100 text-blue-800 border border-blue-200'
@@ -333,19 +333,19 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           </span>
                         </div>
 
-                        <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{rep.title}</h4>
-                        <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed bg-slate-50 p-2 rounded-lg border border-slate-100">
+                        <h4 className="text-sm font-bold text-slate-900 line-clamp-1">{rep.title}</h4>
+                        <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed bg-slate-50 p-2 rounded-lg border border-slate-100">
                           {rep.description}
                         </p>
 
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                        <div className="flex items-center justify-between text-sm text-slate-500 pt-1">
                           <span>📍 {joinPlaceParts(rep.address, rep.city) || 'Local não informado'}</span>
                           <span>💬 {rep.comments ? rep.comments.length : 0} comentários</span>
                         </div>
                       </div>
 
                       <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span className="text-[10px] text-slate-400">
+                        <span className="text-sm text-slate-400">
                           Registrado: {new Date(rep.createdAt).toLocaleDateString('pt-BR')}
                         </span>
                         <button
@@ -356,7 +356,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                             title: `Excluir Denúncia ${rep.id}?`,
                             details: `Você está prestes a remover permanentemente a denúncia "${rep.title}". Todos os dados e comentários serão apagados do sistema.`
                           })}
-                          className="px-3 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                          className="px-3 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Excluir Postagem</span>
@@ -375,7 +375,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900">Moderação e Exclusão de Comentários</h3>
-                  <p className="text-xs text-slate-500">Exclua mensagens de ódio, identificações indevidas ou comentários ofensivos.</p>
+                  <p className="text-sm text-slate-500">Exclua mensagens de ódio, identificações indevidas ou comentários ofensivos.</p>
                 </div>
                 <div className="relative min-w-[240px]">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -384,13 +384,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     placeholder="Buscar comentário ou autor..."
                     value={commentSearch}
                     onChange={(e) => setCommentSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-500"
+                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               {filteredComments.length === 0 ? (
-                <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-200 text-slate-500 text-xs">
+                <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-200 text-slate-500 text-sm">
                   Nenhum comentário registrado no sistema.
                 </div>
               ) : (
@@ -402,25 +402,25 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     >
                       <div className="space-y-1 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-extrabold text-slate-900">{comment.authorName}</span>
+                          <span className="text-sm font-extrabold text-slate-900">{comment.authorName}</span>
                           {comment.isAnonymous && (
-                            <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold border border-slate-200">
+                            <span className="text-sm bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold border border-slate-200">
                               🔒 Anônimo
                             </span>
                           )}
-                          <span className="text-[10px] text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-100 font-bold">
+                          <span className="text-sm text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-100 font-bold">
                             Denúncia #{report.id.replace(/^ASK-\d{4}-/, '')}: {report.title}
                           </span>
                           {/* IP Coletado de Auditoria */}
-                          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 font-mono">
+                          <span className="inline-flex items-center gap-1 text-sm font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 font-mono">
                             <Globe className="w-3 h-3 text-rose-600" />
                             IP: {comment.ip || '177.136.241.102'}
                           </span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-sm text-slate-400">
                             {new Date(comment.createdAt).toLocaleString('pt-BR')}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-700 italic bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                        <p className="text-sm text-slate-700 italic bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                           "{comment.content}"
                         </p>
                       </div>
@@ -434,7 +434,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           title: `Excluir Comentário de ${comment.authorName}?`,
                           details: `O comentário "${comment.content.slice(0, 40)}..." será excluído permanentemente desta postagem.`
                         })}
-                        className="px-3 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0 self-end sm:self-center"
+                        className="px-3 py-1.5 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0 self-end sm:self-center"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>Excluir Comentário</span>
@@ -452,7 +452,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
                 <div>
                   <h3 className="text-sm font-extrabold text-slate-900">Gestão e Exclusão de Usuárias/os</h3>
-                  <p className="text-xs text-slate-500">Visualize contas ativas no sistema e efetue exclusão conforme diretrizes da LGPD.</p>
+                  <p className="text-sm text-slate-500">Visualize contas ativas no sistema e efetue exclusão conforme diretrizes da LGPD.</p>
                 </div>
                 <div className="relative min-w-[240px]">
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -461,15 +461,15 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     placeholder="Buscar usuária/o por nome ou e-mail..."
                     value={userSearch}
                     onChange={(e) => setUserSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-500"
+                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               <div className="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider text-sm border-b border-slate-200">
                       <tr>
                         <th className="p-3.5">Nome / Identificação</th>
                         <th className="p-3.5">E-mail</th>
@@ -483,14 +483,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       {filteredUsers.map((u) => (
                         <tr key={u.id} className="hover:bg-slate-50 transition-colors">
                           <td className="p-3.5 font-bold text-slate-900 flex items-center gap-2">
-                            <div className="w-7 h-7 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-xs">
+                            <div className="w-7 h-7 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-sm">
                               {u.name.charAt(0)}
                             </div>
                             <span>{u.name}</span>
                           </td>
-                          <td className="p-3.5 font-mono text-[11px] text-slate-600">{u.email}</td>
+                          <td className="p-3.5 font-mono text-sm text-slate-600">{u.email}</td>
                           <td className="p-3.5">
-                            <span className={`px-2 py-0.5 rounded-full font-bold text-[10px] uppercase ${
+                            <span className={`px-2 py-0.5 rounded-full font-bold text-sm uppercase ${
                               u.role === 'admin' 
                                 ? 'bg-purple-100 text-purple-900 border border-purple-200' 
                                 : 'bg-slate-100 text-slate-700 border border-slate-200'
@@ -501,11 +501,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           <td className="p-3.5 capitalize text-slate-600">{u.authProvider}</td>
                           <td className="p-3.5">
                             {u.status === 'bloqueado' ? (
-                              <span className="inline-flex items-center gap-1.5 text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full font-extrabold text-[11px]">
+                              <span className="inline-flex items-center gap-1.5 text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full font-extrabold text-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-rose-600"></span> Bloqueada
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold text-[11px]">
+                              <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-extrabold text-sm">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ativa
                               </span>
                             )}
@@ -520,7 +520,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                                       refreshUsers();
                                       refreshLogs();
                                     }}
-                                    className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-2xs"
+                                    className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-2xs"
                                     title="Desbloquear acesso desta usuária"
                                   >
                                     <CheckCircle2 className="w-3 h-3" />
@@ -535,7 +535,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                                       title: `Bloquear Usuária(o) ${u.name}?`,
                                       details: `A conta com e-mail "${u.email}" será bloqueada imediatamente e não poderá efetuar login nem registrar denúncias na plataforma.`
                                     })}
-                                    className="px-2.5 py-1 bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-300 hover:border-amber-600 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-2xs"
+                                    className="px-2.5 py-1 bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-300 hover:border-amber-600 rounded-lg text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-2xs"
                                     title="Bloquear acesso desta usuária"
                                   >
                                     <Ban className="w-3 h-3" />
@@ -550,7 +550,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                                     title: `Excluir Usuária/o ${u.name}?`,
                                     details: `A conta com e-mail "${u.email}" será permanentemente removida do banco de dados.`
                                   })}
-                                  className="px-2.5 py-1 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-lg text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-2xs"
+                                  className="px-2.5 py-1 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 rounded-lg text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-2xs"
                                   title="Excluir usuária"
                                 >
                                   <Trash2 className="w-3 h-3" />
@@ -558,7 +558,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                                 </button>
                               </div>
                             ) : (
-                              <span className="text-[10px] text-slate-400 italic">Conta Principal</span>
+                              <span className="text-sm text-slate-400 italic">Conta Principal</span>
                             )}
                           </td>
                         </tr>
@@ -581,7 +581,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <Clock className="w-5 h-5 text-purple-600" />
                       <span>Auditoria e Relatório de Logs de Acesso</span>
                     </h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-sm text-slate-500 mt-0.5">
                       Rastreamento forense com registro de endereço IP, Fuso Horário (Time Zone), Usuário e Ação executada.
                     </p>
                   </div>
@@ -590,14 +590,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => exportAccessLogsToCSV(logsList)}
-                      className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                      className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
                     >
                       <Download className="w-4 h-4" />
                       <span>Exportar Relatório (CSV)</span>
                     </button>
                     <button
                       onClick={() => window.print()}
-                      className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
+                      className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-xs cursor-pointer"
                     >
                       <Printer className="w-4 h-4" />
                       <span>Imprimir Relatório</span>
@@ -619,8 +619,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <Globe className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-purple-900 font-bold uppercase block">Fuso Horário (Time Zone)</span>
-                      <strong className="text-xs text-purple-950 font-black">{currentTimeZone}</strong>
+                      <span className="text-sm text-purple-900 font-bold uppercase block">Fuso Horário (Time Zone)</span>
+                      <strong className="text-sm text-purple-950 font-black">{currentTimeZone}</strong>
                     </div>
                   </div>
 
@@ -629,8 +629,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-blue-900 font-bold uppercase block">Endereço IP do Cliente</span>
-                      <strong className="text-xs text-blue-950 font-mono font-black">{currentIp} (Florianópolis / SC)</strong>
+                      <span className="text-sm text-blue-900 font-bold uppercase block">Endereço IP do Cliente</span>
+                      <strong className="text-sm text-blue-950 font-mono font-black">{currentIp} (Florianópolis / SC)</strong>
                     </div>
                   </div>
 
@@ -639,8 +639,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                       <FileText className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-600 font-bold uppercase block">Total de Registros Gravados</span>
-                      <strong className="text-xs text-slate-900 font-black">{logsList.length} eventos auditados</strong>
+                      <span className="text-sm text-slate-600 font-bold uppercase block">Total de Registros Gravados</span>
+                      <strong className="text-sm text-slate-900 font-black">{logsList.length} eventos auditados</strong>
                     </div>
                   </div>
                 </div>
@@ -653,7 +653,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     placeholder="Filtrar logs por ação, IP, usuário ou Time Zone..."
                     value={logSearch}
                     onChange={(e) => setLogSearch(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-purple-500"
+                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
@@ -661,8 +661,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               {/* Logs Table */}
               <div className="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-900 text-white font-bold uppercase tracking-wider text-[10px]">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-slate-900 text-white font-bold uppercase tracking-wider text-sm">
                       <tr>
                         <th className="p-3">Data e Hora</th>
                         <th className="p-3">Usuário(a)</th>
@@ -676,7 +676,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                     <tbody className="divide-y divide-slate-100 font-sans">
                       {filteredLogs.map((log) => (
                         <tr key={log.id} className="hover:bg-slate-50 transition-colors">
-                          <td className="p-3 text-slate-600 text-[11px] whitespace-nowrap">
+                          <td className="p-3 text-slate-600 text-sm whitespace-nowrap">
                             {new Date(log.timestamp).toLocaleString('pt-BR')}
                           </td>
                           <td className="p-3 font-bold text-slate-900 whitespace-nowrap">
@@ -688,14 +688,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                           <td className="p-3 font-mono font-bold text-purple-700 whitespace-nowrap">
                             {log.ip}
                           </td>
-                          <td className="p-3 text-slate-600 text-[11px] whitespace-nowrap">
+                          <td className="p-3 text-slate-600 text-sm whitespace-nowrap">
                             {log.timeZone}
                           </td>
-                          <td className="p-3 text-slate-500 text-[11px] whitespace-nowrap">
+                          <td className="p-3 text-slate-500 text-sm whitespace-nowrap">
                             {log.location}
                           </td>
                           <td className="p-3 whitespace-nowrap">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <span className="px-2 py-0.5 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                               {log.status}
                             </span>
                           </td>
@@ -718,16 +718,16 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                   </div>
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900">Alteração da Senha do Administrador</h3>
-                    <p className="text-xs text-slate-500">Mantenha a senha da conta administrativa atualizada e segura.</p>
+                    <p className="text-sm text-slate-500">Mantenha a senha da conta administrativa atualizada e segura.</p>
                   </div>
                 </div>
 
-                <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl text-xs text-purple-900 space-y-1">
+                <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl text-sm text-purple-900 space-y-1">
                   <div className="flex items-center gap-2 font-bold text-purple-950">
                     <ShieldCheck className="w-4 h-4 text-purple-600" />
                     <span>Conta Administrativa</span>
                   </div>
-                  <p className="text-[11px] text-purple-900/90 leading-relaxed">
+                  <p className="text-sm text-purple-900/90 leading-relaxed">
                     Conta autenticada: <strong className="text-purple-950">{currentUser?.email || 'admin@assedioaki.com.br'}</strong>
                     {currentUser?.authProvider === 'google' && (
                       <span className="block mt-0.5">
@@ -738,7 +738,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                 </div>
 
                 {passwordFeedback && (
-                  <div className={`p-3.5 rounded-xl border text-xs flex items-center gap-2.5 font-bold ${
+                  <div className={`p-3.5 rounded-xl border text-sm flex items-center gap-2.5 font-bold ${
                     passwordFeedback.type === 'success'
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                       : 'bg-rose-50 border-rose-200 text-rose-900'
@@ -754,7 +754,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
 
                 <form onSubmit={handleChangePasswordSubmit} className="space-y-3.5 pt-1">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Senha Atual</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-1">Senha Atual</label>
                     <div className="relative">
                       <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                       <input 
@@ -763,13 +763,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         placeholder="Informe a senha atual..."
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-purple-500 font-mono"
+                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-purple-500 font-mono"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Nova Senha</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-1">Nova Senha</label>
                     <div className="relative">
                       <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                       <input 
@@ -778,13 +778,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         placeholder="Mínimo de 6 caracteres..."
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-purple-500 font-mono"
+                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-purple-500 font-mono"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Confirmar Nova Senha</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-1">Confirmar Nova Senha</label>
                     <div className="relative">
                       <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                       <input 
@@ -793,14 +793,14 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
                         placeholder="Repita a nova senha..."
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-purple-500 font-mono"
+                        className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-purple-500 font-mono"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm rounded-xl transition-all shadow-md cursor-pointer flex items-center justify-center gap-2"
                   >
                     <KeyRound className="w-4 h-4" />
                     <span>Salvar Nova Senha do Administrador</span>
@@ -813,7 +813,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
         </div>
 
         {/* Modal Bottom Status Bar */}
-        <div className="px-6 py-3 bg-white border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 shrink-0">
+        <div className="px-6 py-3 bg-white border-t border-slate-200 flex items-center justify-between text-sm text-slate-500 shrink-0">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Administrador logado: <strong>{currentUser?.name || 'Administrador Geral SC'}</strong></span>
@@ -838,11 +838,11 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-black text-slate-900">{confirmModal.title}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{confirmModal.details}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{confirmModal.details}</p>
               </div>
             </div>
 
-            <div className={`p-3 rounded-xl text-[11px] font-semibold border ${
+            <div className={`p-3 rounded-xl text-sm font-semibold border ${
               confirmModal.type === 'block'
                 ? 'bg-amber-50 border-amber-200 text-amber-900'
                 : 'bg-rose-50 border-rose-200 text-rose-900'
@@ -855,13 +855,13 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({
             <div className="flex items-center justify-end gap-2 pt-1">
               <button
                 onClick={() => setConfirmModal(prev => ({ ...prev, isOpen: false }))}
-                className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleExecuteDeletion}
-                className={`px-4 py-1.5 text-white font-bold text-xs rounded-xl transition-colors shadow-xs cursor-pointer flex items-center gap-1.5 ${
+                className={`px-4 py-1.5 text-white font-bold text-sm rounded-xl transition-colors shadow-xs cursor-pointer flex items-center gap-1.5 ${
                   confirmModal.type === 'block'
                     ? 'bg-amber-600 hover:bg-amber-700'
                     : 'bg-rose-600 hover:bg-rose-700'

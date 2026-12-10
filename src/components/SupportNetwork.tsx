@@ -158,7 +158,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
       {/* Category Selector */}
       <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#6d4c82] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#5B3A7E] flex items-center justify-center shrink-0">
             <Shield className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
@@ -208,12 +208,12 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                 aria-pressed={isActive}
                 className={`min-h-[68px] px-4 py-3 rounded-xl border text-left transition-colors cursor-pointer flex flex-col justify-center ${
                   isActive
-                    ? 'bg-[#6d4c82] border-[#6d4c82] text-white'
+                    ? 'bg-[#5B3A7E] border-[#5B3A7E] text-white'
                     : 'bg-[#faf8fb] hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e]'
                 }`}
               >
                 <span className="font-semibold text-sm block">{tab.title}</span>
-                <span className={`text-xs block mt-0.5 ${isActive ? 'text-[#f3eef8]' : 'text-[#5a4e66]'}`}>
+                <span className={`text-sm block mt-0.5 ${isActive ? 'text-[#f3eef8]' : 'text-[#5a4e66]'}`}>
                   {tab.subtitle}
                 </span>
               </button>
@@ -227,7 +227,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
         <div className="space-y-4">
           <div className="p-4 bg-white border border-[#e6dfee] rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#f3eef8] text-[#6d4c82] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#f3eef8] text-[#5B3A7E] flex items-center justify-center shrink-0">
                 {activeTab === 'deam' && <Shield className="w-5 h-5" aria-hidden="true" />}
                 {activeTab === 'hospitais' && <Heart className="w-5 h-5" aria-hidden="true" />}
                 {activeTab === 'centrais_policia' && <AlertTriangle className="w-5 h-5" aria-hidden="true" />}
@@ -238,7 +238,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                   {activeTab === 'hospitais' && 'Hospitais de Referência SAVIS (24h)'}
                   {activeTab === 'centrais_policia' && 'Centrais de Plantão Policial (CPP 24h)'}
                 </h3>
-                <p className="text-xs text-[#5a4e66]">
+                <p className="text-sm text-[#5a4e66]">
                   {filteredCenters.length} unidade(s) encontrada(s)
                 </p>
               </div>
@@ -249,7 +249,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                 type="button"
                 onClick={handleGetLocation}
                 disabled={isLocating}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#6d4c82] hover:bg-[#593c6b] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white text-sm sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 {isLocating ? (
                   <>
@@ -303,7 +303,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
               <label htmlFor="support-network-search" className="sr-only">
                 Buscar unidade por cidade ou endereço
               </label>
-              <Search className="w-4 h-4 text-[#7c6f88] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#4B3D57] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 id="support-network-search"
                 type="text"
@@ -335,7 +335,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
           </div>
 
           {locateError && (
-            <div className="bg-[#fbf2f4] border border-[#e7cbd3] text-[#7f3347] px-4 py-3 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+            <div className="bg-[#fbf2f4] border border-[#e7cbd3] text-[#7f3347] px-4 py-3 rounded-xl text-sm sm:text-sm flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{locateError}</span>
             </div>
@@ -356,7 +356,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-medium text-[#6d4c82]">
+                        <p className="text-sm font-medium text-[#5B3A7E]">
                           {center.type === 'delegacia' && 'Delegacia da Mulher (DPCAMI)'}
                           {center.type === 'hospital' && 'Hospital de referência SAVIS'}
                           {center.type === 'central_policia' && 'Central de Plantão Policial 24h'}
@@ -367,34 +367,34 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                       </div>
 
                       {distanceKm !== null && (
-                        <div className="bg-[#f3eef8] border border-[#ddd1ea] text-[#4f3461] font-semibold text-xs px-2.5 py-1 rounded-xl shrink-0 text-right tabular-nums">
+                        <div className="bg-[#f3eef8] border border-[#ddd1ea] text-[#4f3461] font-semibold text-sm px-2.5 py-1 rounded-xl shrink-0 text-right tabular-nums">
                           {formatDistance(distanceKm)}
                         </div>
                       )}
                     </div>
 
-                    <div className="space-y-2 text-xs sm:text-sm text-[#493d54]">
+                    <div className="space-y-2 text-sm sm:text-sm text-[#493d54]">
                       <p className="flex items-start gap-2">
-                        <MapPin className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+                        <MapPin className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>
                           {center.address}, {center.city} ({center.state})
                           {center.postalCode && (
-                            <span className="block text-xs text-[#6b5e77]">CEP: {center.postalCode}</span>
+                            <span className="block text-sm text-[#4B3D57]">CEP: {center.postalCode}</span>
                           )}
                         </span>
                       </p>
                       <p className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                        <Clock className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                         <span>{center.hours}</span>
                       </p>
                       {center.ramal && (
-                        <p className="text-xs text-[#4f3461]">
+                        <p className="text-sm text-[#4f3461]">
                           Ramal: <strong>{center.ramal}</strong>
                         </p>
                       )}
                       {center.email && (
-                        <p className="flex items-center gap-1.5 text-xs">
-                          <Mail className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                        <p className="flex items-center gap-1.5 text-sm">
+                          <Mail className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                           <a href={`mailto:${center.email}`} className="text-[#4f3461] underline truncate">
                             {center.email}
                           </a>
@@ -403,14 +403,14 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                     </div>
 
                     {distanceKm !== null && (
-                      <div className="flex items-center gap-3 text-xs text-[#5a4e66] bg-[#faf8fb] p-2.5 rounded-xl border border-[#efe9f4]">
+                      <div className="flex items-center gap-3 text-sm text-[#5a4e66] bg-[#faf8fb] p-2.5 rounded-xl border border-[#efe9f4]">
                         <span className="flex items-center gap-1">
-                          <Footprints className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                          <Footprints className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                           <span>~{Math.max(1, Math.round((distanceKm / 4.5) * 60))} min a pé</span>
                         </span>
                         <span>•</span>
                         <span className="flex items-center gap-1">
-                          <Car className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                          <Car className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                           <span>~{Math.max(1, Math.round((distanceKm / 35) * 60))} min de carro</span>
                         </span>
                       </div>
@@ -425,7 +425,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                           const dddPart = parts.find((p) => /\(\d{2}\)/.test(p)) || parts[0] || '';
                           return dddPart.replace(/[^0-9]/g, '');
                         })()}`}
-                        className="flex-1 min-h-[44px] px-3 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white text-xs sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                        className="flex-1 min-h-[44px] px-3 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white text-sm sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span className="truncate">{center.phone}</span>
@@ -435,7 +435,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                         href={`https://www.google.com/maps/dir/?api=1&destination=${center.lat},${center.lng}${userLocation ? `&origin=${userLocation.lat},${userLocation.lng}` : ''}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[44px] px-3.5 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea] text-xs sm:text-sm font-medium rounded-xl flex items-center justify-center gap-1.5 transition-colors shrink-0"
+                        className="min-h-[44px] px-3.5 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea] text-sm sm:text-sm font-medium rounded-xl flex items-center justify-center gap-1.5 transition-colors shrink-0"
                       >
                         <Navigation className="w-4 h-4" aria-hidden="true" />
                         <span>Rota</span>
@@ -446,7 +446,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                           href={`https://wa.me/${center.whatsapp}?text=${encodeURIComponent('Olá, preciso de orientação sobre acolhimento em Santa Catarina.')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[44px] px-3.5 py-2 bg-[#f1f6f3] hover:bg-[#e4efe8] border border-[#cde0d4] text-[#26543b] text-xs sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors shrink-0"
+                          className="min-h-[44px] px-3.5 py-2 bg-[#f1f6f3] hover:bg-[#e4efe8] border border-[#cde0d4] text-[#26543b] text-sm sm:text-sm font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-colors shrink-0"
                         >
                           <MessageSquare className="w-4 h-4" aria-hidden="true" />
                           <span>WhatsApp</span>
@@ -459,7 +459,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                         href={center.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full min-h-[44px] py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] text-xs font-medium rounded-xl flex items-center justify-center gap-1.5 transition-colors"
+                        className="w-full min-h-[44px] py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#4f3461] text-sm font-medium rounded-xl flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <Globe className="w-4 h-4" aria-hidden="true" />
                         <span>Acessar portal oficial</span>
@@ -480,7 +480,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
           <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-2xl p-6 sm:p-7 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-[#6d4c82]">
+                <p className="text-sm font-semibold text-[#5B3A7E]">
                   Portal oficial • Polícia Civil de Santa Catarina
                 </p>
                 <h3 className="text-xl font-semibold text-[#261d2e] font-heading">
@@ -495,7 +495,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                 href="https://delegaciavirtual.sc.gov.br/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-5 py-3 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl inline-flex items-center justify-center gap-2 transition-colors shrink-0"
+                className="min-h-[44px] px-5 py-3 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center justify-center gap-2 transition-colors shrink-0"
               >
                 <Globe className="w-4 h-4" aria-hidden="true" />
                 <span>Abrir Delegacia Virtual</span>
@@ -508,16 +508,16 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                 href="tel:190"
                 className="min-h-[68px] bg-white hover:bg-[#fbf2f4] border border-[#e6dfee] p-3 rounded-xl flex flex-col items-center justify-center text-center transition-colors"
               >
-                <span className="text-base font-bold text-[#8c3d52] tabular-nums">190</span>
-                <span className="text-xs text-[#261d2e] font-medium mt-0.5">Polícia Militar</span>
+                <span className="text-base font-bold text-[#7A1F38] tabular-nums">190</span>
+                <span className="text-sm text-[#261d2e] font-medium mt-0.5">Polícia Militar</span>
               </a>
 
               <a
                 href="tel:181"
                 className="min-h-[68px] bg-white hover:bg-[#faf8fb] border border-[#e6dfee] p-3 rounded-xl flex flex-col items-center justify-center text-center transition-colors"
               >
-                <span className="text-base font-bold text-[#6d4c82] tabular-nums">181</span>
-                <span className="text-xs text-[#261d2e] font-medium mt-0.5">Disque Denúncia</span>
+                <span className="text-base font-bold text-[#5B3A7E] tabular-nums">181</span>
+                <span className="text-sm text-[#261d2e] font-medium mt-0.5">Disque Denúncia</span>
               </a>
 
               <a
@@ -526,28 +526,28 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
                 rel="noopener noreferrer"
                 className="min-h-[68px] bg-white hover:bg-[#f1f6f3] border border-[#e6dfee] p-3 rounded-xl flex flex-col items-center justify-center text-center transition-colors"
               >
-                <span className="text-xs sm:text-sm font-bold text-[#26543b] tabular-nums">(48) 98844-0083</span>
-                <span className="text-xs text-[#261d2e] font-medium mt-0.5">WhatsApp Polícia Civil</span>
+                <span className="text-sm sm:text-sm font-bold text-[#26543b] tabular-nums">(48) 98844-0083</span>
+                <span className="text-sm text-[#261d2e] font-medium mt-0.5">WhatsApp Polícia Civil</span>
               </a>
 
               <a
                 href="tel:180"
                 className="min-h-[68px] bg-white hover:bg-[#faf8fb] border border-[#e6dfee] p-3 rounded-xl flex flex-col items-center justify-center text-center transition-colors"
               >
-                <span className="text-base font-bold text-[#6d4c82] tabular-nums">180</span>
-                <span className="text-xs text-[#261d2e] font-medium mt-0.5">Central da Mulher</span>
+                <span className="text-base font-bold text-[#5B3A7E] tabular-nums">180</span>
+                <span className="text-sm text-[#261d2e] font-medium mt-0.5">Central da Mulher</span>
               </a>
             </div>
           </div>
 
           <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-4">
             <div className="flex items-center gap-2.5 border-b border-[#efe9f4] pb-3">
-              <FileText className="w-5 h-5 text-[#6d4c82]" aria-hidden="true" />
+              <FileText className="w-5 h-5 text-[#5B3A7E]" aria-hidden="true" />
               <div>
                 <h4 className="text-base font-semibold text-[#261d2e] font-heading">
                   Ocorrências aceitas na Delegacia Virtual de SC
                 </h4>
-                <p className="text-xs text-[#5a4e66]">
+                <p className="text-sm text-[#5a4e66]">
                   Modalidades disponíveis para registro online pela Polícia Civil catarinense
                 </p>
               </div>
@@ -557,7 +557,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
               {DELEGACIA_VIRTUAL_MODALITIES.map((item) => (
                 <div
                   key={item}
-                  className={`p-3 rounded-xl border text-xs sm:text-sm font-medium ${
+                  className={`p-3 rounded-xl border text-sm sm:text-sm font-medium ${
                     item === 'Violência doméstica'
                       ? 'bg-[#f3eef8] border-[#ddd1ea] text-[#4f3461]'
                       : 'bg-[#faf8fb] border-[#efe9f4] text-[#261d2e]'
@@ -571,7 +571,7 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
 
           <div className="bg-white border border-[#e6dfee] rounded-2xl p-5 sm:p-6 space-y-3">
             <div className="flex items-center gap-2 text-[#261d2e] font-semibold text-sm border-b border-[#efe9f4] pb-2">
-              <CheckCircle2 className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
               <span>Como registrar na Delegacia Virtual</span>
             </div>
             <ol className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-[#493d54] list-decimal pl-5 leading-relaxed">
@@ -588,14 +588,14 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
 
       {/* Optional Complementary Guides */}
       <div className="pt-2 border-t border-[#e6dfee] flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs sm:text-sm text-[#5a4e66]">Guias de leitura rápida:</span>
+        <span className="text-sm sm:text-sm text-[#5a4e66]">Guias de leitura rápida:</span>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setShowLegalGuide((prev) => !prev)}
-            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 border ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-sm sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 border ${
               showLegalGuide
-                ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                 : 'bg-white hover:bg-[#f3eef8] text-[#4f3461] border-[#e6dfee]'
             }`}
           >
@@ -606,9 +606,9 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
           <button
             type="button"
             onClick={() => setShowCrisisChecklist((prev) => !prev)}
-            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 border ${
+            className={`min-h-[44px] px-3.5 py-2 rounded-xl text-sm sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 border ${
               showCrisisChecklist
-                ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                 : 'bg-white hover:bg-[#f3eef8] text-[#4f3461] border-[#e6dfee]'
             }`}
           >
@@ -625,23 +625,23 @@ export const SupportNetwork: React.FC<SupportNetworkProps> = ({ supportCenters }
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="p-4 bg-[#faf8fb] border border-[#efe9f4] rounded-xl space-y-2">
-              <span className="text-xs font-semibold text-[#6d4c82] block">Importunação sexual e Estupro (Arts. 215-A e 213)</span>
-              <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <span className="text-sm font-semibold text-[#5B3A7E] block">Importunação sexual e Estupro (Arts. 215-A e 213)</span>
+              <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                 <strong>Importunação sexual:</strong> qualquer toque íntimo, beijo forçado ou ato sexual feito sem a sua permissão.
               </p>
-              <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                 <strong>Estupro:</strong> ato sexual imposto com violência física, grave ameaça ou quando a pessoa não tinha condições de consentir.
               </p>
             </div>
             <div className="p-4 bg-[#faf8fb] border border-[#efe9f4] rounded-xl space-y-2">
-              <span className="text-xs font-semibold text-[#6d4c82] block">Assédio sexual (Art. 216-A)</span>
-              <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <span className="text-sm font-semibold text-[#5B3A7E] block">Assédio sexual (Art. 216-A)</span>
+              <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                 Usar cargo de chefia ou ensino para pressionar ou fazer chantagem sexual também é crime.
               </p>
             </div>
             <div className="p-4 bg-[#faf8fb] border border-[#efe9f4] rounded-xl space-y-2">
-              <span className="text-xs font-semibold text-[#6d4c82] block">Perseguição / Stalking (Art. 147-A)</span>
-              <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <span className="text-sm font-semibold text-[#5B3A7E] block">Perseguição / Stalking (Art. 147-A)</span>
+              <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                 Seguir, vigiar ou procurar alguém sem parar, tirando sua liberdade e sua paz, é crime.
               </p>
             </div>

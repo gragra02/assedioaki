@@ -50,7 +50,7 @@ export const PmscLogo: React.FC<{ className?: string; showText?: boolean }> = ({
       </svg>
       {showText && (
         <div className="text-center mt-1">
-          <span className="block text-[10px] font-black tracking-tight text-slate-900 uppercase leading-none">POLÍCIA MILITAR</span>
+          <span className="block text-sm font-black tracking-tight text-slate-900 uppercase leading-none">POLÍCIA MILITAR</span>
           <span className="block text-[8px] font-bold tracking-wider text-slate-700 uppercase leading-tight">SANTA CATARINA</span>
         </div>
       )}
@@ -115,7 +115,7 @@ export const PcscLogo: React.FC<{ className?: string; showText?: boolean }> = ({
       </svg>
       {showText && (
         <div className="text-center mt-1">
-          <span className="block text-xs font-black text-purple-950 uppercase">PCSC</span>
+          <span className="block text-sm font-black text-purple-950 uppercase">PCSC</span>
           <span className="block text-[8px] font-bold text-slate-700">Polícia Civil SC</span>
         </div>
       )}
@@ -154,7 +154,7 @@ export const DefendelasLogo: React.FC<{ className?: string; showText?: boolean }
       </svg>
       {showText && (
         <div className="text-center mt-1">
-          <span className="block text-[10px] font-black text-emerald-800 uppercase leading-none">DEFENDELAS</span>
+          <span className="block text-sm font-black text-emerald-800 uppercase leading-none">DEFENDELAS</span>
           <span className="block text-[8px] font-bold text-slate-700 uppercase leading-tight">Defensoria Pública</span>
         </div>
       )}
@@ -270,7 +270,7 @@ export const NeavitLogo: React.FC<{ className?: string; showText?: boolean }> = 
       </svg>
       {showText && (
         <div className="text-center mt-1">
-          <span className="block text-[10px] font-black text-purple-950 uppercase leading-none">NEAVIT</span>
+          <span className="block text-sm font-black text-purple-950 uppercase leading-none">NEAVIT</span>
           <span className="block text-[8px] font-bold text-purple-800 uppercase leading-tight">MPSC</span>
         </div>
       )}
@@ -288,7 +288,7 @@ export const OuvidoriaMpscLogo: React.FC<{ className?: string; showText?: boolea
   return (
     <div className={`flex flex-col items-center justify-center ${className}`}>
       <svg viewBox="0 0 200 200" className="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="100" cy="100" r="92" stroke="#6d4c82" strokeWidth="8" fill="#ffffff" />
+        <circle cx="100" cy="100" r="92" stroke="#5B3A7E" strokeWidth="8" fill="#ffffff" />
         <circle cx="100" cy="100" r="74" fill="#4f3461" />
         {/* Balão de escuta acolhedora */}
         <path
@@ -301,7 +301,7 @@ export const OuvidoriaMpscLogo: React.FC<{ className?: string; showText?: boolea
           fontFamily="sans-serif"
           fontWeight="900"
           fontSize="26"
-          fill="#6d4c82"
+          fill="#5B3A7E"
           textAnchor="middle"
         >
           127
@@ -321,7 +321,7 @@ export const OuvidoriaMpscLogo: React.FC<{ className?: string; showText?: boolea
       </svg>
       {showText && (
         <div className="text-center mt-1">
-          <span className="block text-[10px] font-black text-purple-950 uppercase leading-none">OUVIDORIA</span>
+          <span className="block text-sm font-black text-purple-950 uppercase leading-none">OUVIDORIA</span>
           <span className="block text-[8px] font-bold text-purple-800 uppercase leading-tight">MPSC</span>
         </div>
       )}
@@ -421,7 +421,7 @@ export const CeavLogo: React.FC<{ className?: string; showText?: boolean }> = ({
       </svg>
       {showText && (
         <div className="text-center mt-0.5">
-          <span className="block text-[10px] font-black text-teal-900 uppercase leading-none">CEAV</span>
+          <span className="block text-sm font-black text-teal-900 uppercase leading-none">CEAV</span>
           <span className="block text-[8px] font-bold text-purple-800 uppercase leading-tight">Poder Judiciário</span>
         </div>
       )}
@@ -446,7 +446,7 @@ export const MptLogo: React.FC<{ className?: string; showText?: boolean }> = ({
           </linearGradient>
           <linearGradient id="mptBurgundy" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#9f1239" />
-            <stop offset="100%" stopColor="#6d4c82" />
+            <stop offset="100%" stopColor="#5B3A7E" />
           </linearGradient>
         </defs>
 
@@ -494,7 +494,7 @@ export const MptLogo: React.FC<{ className?: string; showText?: boolean }> = ({
       </svg>
       {showText && (
         <div className="text-center mt-0.5">
-          <span className="block text-[10px] font-black text-slate-900 uppercase leading-none">MPT</span>
+          <span className="block text-sm font-black text-slate-900 uppercase leading-none">MPT</span>
           <span className="block text-[8px] font-bold text-slate-700 uppercase leading-tight">Trabalho</span>
         </div>
       )}

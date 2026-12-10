@@ -719,7 +719,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     );
 
     clusters.forEach((cluster) => {
-      let color = '#6d4c82'; // ameixa suave (baixo)
+      let color = '#5B3A7E'; // ameixa suave (baixo)
       let radius = 380;
       let opacity = 0.24;
 
@@ -776,7 +776,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           align-items: center;
           justify-content: center;
           font-weight: 700;
-          font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+          font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
           font-size: ${fontSize}px;
           line-height: 1;
           cursor: pointer;
@@ -803,18 +803,18 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       const popupContainer = document.createElement('div');
       popupContainer.style.cssText =
-        "font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12.5px; line-height: 1.5; color: #261d2e; padding: 4px 2px; min-width: 240px;";
+        "font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: #261d2e; padding: 4px 2px; min-width: 240px;";
       popupContainer.innerHTML = `
         <div style="margin-bottom: 6px; border-bottom: 1px solid #efe9f4; padding-bottom: 5px;">
-          <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">O que aconteceu</span><br/>
+          <span style="color: #5a4e66; font-weight: 600; font-size: 14px;">O que aconteceu</span><br/>
           <strong style="color: #4f3461; font-size: 13px; font-weight: 700;">${tipoViolencia}</strong>
         </div>
         <div style="margin-bottom: 6px;">
-          <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Onde foi (aproximado)</span><br/>
+          <span style="color: #5a4e66; font-weight: 600; font-size: 14px;">Onde foi (aproximado)</span><br/>
           <strong style="color: #261d2e; font-weight: 600;">${joinPlaceParts(tipoLocal, reportCity)}</strong>
         </div>
         <div style="margin-bottom: 8px;">
-          <span style="color: #5a4e66; font-weight: 600; font-size: 11px;">Quando foi</span><br/>
+          <span style="color: #5a4e66; font-weight: 600; font-size: 14px;">Quando foi</span><br/>
           <strong style="color: #261d2e; font-weight: 600;">${dataHora}</strong>
         </div>
       `;
@@ -826,7 +826,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       detailsButton.type = 'button';
       detailsButton.textContent = 'Ver detalhes →';
       detailsButton.style.cssText =
-        'width: 100%; background: #6d4c82; color: #ffffff; font-weight: 600; font-size: 12px; padding: 7px 12px; border-radius: 10px; border: none; cursor: pointer; text-align: center; display: block;';
+        'width: 100%; background: #5B3A7E; color: #ffffff; font-weight: 600; font-size: 12px; padding: 7px 12px; border-radius: 10px; border: none; cursor: pointer; text-align: center; display: block;';
       detailsButton.addEventListener('click', () => {
         openReportDetailsAndScroll(report.id);
       });
@@ -862,10 +862,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
         marker.bindTooltip(
           `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${safeTitle}</div>
-           <div style="font-size: 11px; color: #5a4e66; margin-top: 2px;">
+           <div style="font-size: 14px; color: #5a4e66; margin-top: 2px;">
              <span style="font-weight: 700; color: ${color};">● 1 relato</span> · ${categoryLabel} · ${formatRiskLabel(report.riskLevel)}
            </div>
-           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${joinPlaceParts(safeAddress, safeCity)}</div>`,
+           <div style="font-size: 14px; color: #4B3D57; margin-top: 2px;">${joinPlaceParts(safeAddress, safeCity)}</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
       } else {
@@ -874,11 +874,11 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
         marker.bindTooltip(
           `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${cluster.count} relatos nesta área aproximada</div>
-           <div style="font-size: 11px; color: ${color}; font-weight: 600; margin-top: 2px;">
+           <div style="font-size: 14px; color: ${color}; font-weight: 600; margin-top: 2px;">
              Nível mais alto: ${formatRiskLabel(cluster.highestRisk)}
            </div>
-           <div style="font-size: 10.5px; color: #6b5e77; margin-top: 2px;">${joinPlaceParts(safeClusterAddress, safeClusterCity)}</div>
-           <div style="font-size: 10.5px; color: #6d4c82; font-weight: 600; margin-top: 4px;">Toque para ver os ${cluster.count} relatos</div>`,
+           <div style="font-size: 14px; color: #4B3D57; margin-top: 2px;">${joinPlaceParts(safeClusterAddress, safeClusterCity)}</div>
+           <div style="font-size: 14px; color: #5B3A7E; font-weight: 600; margin-top: 4px;">Toque para ver os ${cluster.count} relatos</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
       }
@@ -951,7 +951,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
         supportMarker.bindTooltip(`
           <div style="font-weight: 600; font-size: 11.5px; color: #261d2e;">${safeCenterName}</div>
-          <div style="font-size: 10.5px; color: #5a4e66;">${safeCenterCity} (${safeCenterState})</div>
+          <div style="font-size: 14px; color: #5a4e66;">${safeCenterCity} (${safeCenterState})</div>
         `, { direction: 'top', offset: [0, -12] });
 
         layerGroup.addLayer(supportMarker);
@@ -980,7 +980,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         ">
           <div style="
             position: relative;
-            background: #6d4c82;
+            background: #5B3A7E;
             color: #ffffff;
             width: 30px;
             height: 30px;
@@ -1008,7 +1008,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       });
 
       userMarker.bindTooltip(`
-        <div style="font-weight: 600; font-size: 11px; color: #4f3461;">Ponto de referência</div>
+        <div style="font-weight: 600; font-size: 14px; color: #4f3461;">Ponto de referência</div>
         <div style="font-size: 10px; color: #5a4e66;">${userLocation.source === 'gps' ? 'Sua localização atual' : 'Ponto marcado no mapa'}</div>
       `, { direction: 'top', offset: [0, -14] });
 
@@ -1026,7 +1026,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           [userLocation.lat, userLocation.lng],
           [deam.lat, deam.lng]
         ], {
-          color: '#6d4c82',
+          color: '#5B3A7E',
           weight: 3,
           dashArray: '6, 8',
           opacity: 0.85
@@ -1088,10 +1088,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
     // Subtle search radius ring
     const radiusCircle = L.circle([nearbyCoords.lat, nearbyCoords.lng], {
       radius: nearbyRadiusM,
-      color: '#6d4c82',
+      color: '#5B3A7E',
       weight: 1.5,
       dashArray: '5, 6',
-      fillColor: '#6d4c82',
+      fillColor: '#5B3A7E',
       fillOpacity: 0.05,
       interactive: false
     });
@@ -1106,7 +1106,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       const isHighRisk =
         item.risk_level === 'grave' || item.risk_level === 'urgente' || item.risk_level === 'alto';
-      const ringColor = isHighRisk ? '#b05c72' : '#6d4c82';
+      const ringColor = isHighRisk ? '#b05c72' : '#5B3A7E';
 
       const highlightRing = L.circleMarker([approxLat, approxLng], {
         radius: 22,
@@ -1129,7 +1129,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 11px;
+          font-size: 14px;
           font-weight: 700;
           cursor: pointer;
         " title="Ocorrência próxima (ponto aproximado)">●</div>
@@ -1163,7 +1163,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       marker.bindTooltip(
         `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${categoryLabel}</div>
-         <div style="font-size: 11px; color: #4f3461; font-weight: 600; margin-top: 2px;">
+         <div style="font-size: 14px; color: #4f3461; font-weight: 600; margin-top: 2px;">
            ${distText ? `Aprox. ${distText} · ` : ''}${safeNearbyCity} (${safeDateLabel})
          </div>
          <div style="font-size: 10px; color: #5a4e66; margin-top: 2px;">Ponto aproximado para proteger quem relatou</div>`,
@@ -1190,7 +1190,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         <div className="space-y-4 animate-in fade-in duration-200">
           <div className="flex items-start justify-between gap-2 border-b border-[#efe9f4] pb-3">
             <div>
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-lg border inline-block ${
+              <span className={`text-sm font-semibold px-2.5 py-0.5 rounded-lg border inline-block ${
                 selectedCenter.type === 'delegacia'
                   ? 'text-[#4f3461] bg-[#f3eef8] border-[#ddd1ea]'
                   : selectedCenter.type === 'central_policia'
@@ -1213,56 +1213,56 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 setSelectedCenter(null);
                 setSelectedDeamId('all');
               }}
-              className="min-h-[44px] min-w-[44px] text-[#5a4e66] hover:text-[#261d2e] text-xs bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] px-3 py-2 rounded-xl cursor-pointer font-semibold"
+              className="min-h-[44px] min-w-[44px] text-[#5a4e66] hover:text-[#261d2e] text-sm bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] px-3 py-2 rounded-xl cursor-pointer font-semibold"
             >
               Fechar
             </button>
           </div>
 
           {userLocation && (
-            <div className="p-3 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl space-y-1.5 text-xs">
+            <div className="p-3 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl space-y-1.5 text-sm">
               <div className="flex items-center justify-between font-semibold text-[#261d2e]">
                 <span className="flex items-center gap-1.5">
-                  <Navigation className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                  <Navigation className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                   <span>Distância aproximada:</span>
                 </span>
                 <span className="bg-white px-2.5 py-0.5 rounded-lg border border-[#ddd1ea] text-[#4f3461] font-semibold tabular-nums">
                   {formatDistance(calculateDistanceKm(userLocation.lat, userLocation.lng, selectedCenter.lat, selectedCenter.lng))}
                 </span>
               </div>
-              <div className="flex items-center gap-3 text-xs text-[#5a4e66]">
+              <div className="flex items-center gap-3 text-sm text-[#5a4e66]">
                 <span className="flex items-center gap-1">
-                  <Footprints className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                  <Footprints className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                   <span>~{Math.max(1, Math.round((calculateDistanceKm(userLocation.lat, userLocation.lng, selectedCenter.lat, selectedCenter.lng) / 4.5) * 60))} min a pé</span>
                 </span>
                 <span>·</span>
                 <span className="flex items-center gap-1">
-                  <Car className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                  <Car className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                   <span>~{Math.max(1, Math.round((calculateDistanceKm(userLocation.lat, userLocation.lng, selectedCenter.lat, selectedCenter.lng) / 35) * 60))} min de carro</span>
                 </span>
               </div>
             </div>
           )}
 
-          <div className="space-y-2 text-xs sm:text-sm text-[#493d54]">
+          <div className="space-y-2 text-sm sm:text-sm text-[#493d54]">
             <div className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+              <MapPin className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 {selectedCenter.address}, {selectedCenter.city} ({selectedCenter.state})
-                {selectedCenter.postalCode && <span className="text-[#6b5e77] block text-xs">CEP: {selectedCenter.postalCode}</span>}
+                {selectedCenter.postalCode && <span className="text-[#4B3D57] block text-sm">CEP: {selectedCenter.postalCode}</span>}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <Clock className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>Horário: <strong className="text-[#261d2e]">{selectedCenter.hours}</strong></span>
             </div>
           </div>
 
-          <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#efe9f4] space-y-2 text-xs sm:text-sm">
+          <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#efe9f4] space-y-2 text-sm sm:text-sm">
             <p className="text-[#493d54]">
               <strong className="text-[#261d2e]">Telefone:</strong> {selectedCenter.phone}
               {selectedCenter.ramal && (
-                <span className="ml-2 text-[#4f3461] font-medium bg-[#f3eef8] px-2 py-0.5 rounded-lg border border-[#ddd1ea] text-xs">
+                <span className="ml-2 text-[#4f3461] font-medium bg-[#f3eef8] px-2 py-0.5 rounded-lg border border-[#ddd1ea] text-sm">
                   Ramal: {selectedCenter.ramal}
                 </span>
               )}
@@ -1275,7 +1275,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   href={`mailto:${selectedCenter.email}`}
                   className="text-[#4f3461] hover:text-[#261d2e] font-medium flex items-center gap-1 underline break-all"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                   <span>{selectedCenter.email}</span>
                 </a>
               </p>
@@ -1305,7 +1305,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   const dddPart = parts.find((p) => /\(\d{2}\)/.test(p)) || parts[0] || '';
                   return dddPart.replace(/[^0-9]/g, '');
                 })()}`}
-                className="flex-1 min-h-[44px] py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 min-h-[44px] py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ligar</span>
@@ -1315,7 +1315,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 href={`https://www.google.com/maps/dir/?api=1&destination=${selectedCenter.lat},${selectedCenter.lng}${userLocation ? `&origin=${userLocation.lat},${userLocation.lng}` : ''}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-h-[44px] py-2 bg-[#f3eef8] hover:bg-[#eae1f3] border border-[#ddd1ea] text-[#4f3461] font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 min-h-[44px] py-2 bg-[#f3eef8] hover:bg-[#eae1f3] border border-[#ddd1ea] text-[#4f3461] font-semibold rounded-xl text-sm sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Como chegar</span>
@@ -1328,11 +1328,11 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 href={selectedCenter.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[44px] py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#493d54] font-medium rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full min-h-[44px] py-2 bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] text-[#493d54] font-medium rounded-xl text-sm sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                <Globe className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                 <span>Abrir site do local</span>
-                <ExternalLink className="w-3 h-3 text-[#6b5e77]" aria-hidden="true" />
+                <ExternalLink className="w-3 h-3 text-[#4B3D57]" aria-hidden="true" />
               </a>
             )}
           </div>
@@ -1345,12 +1345,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         <div className="space-y-4 animate-in fade-in duration-200">
           <div className="flex items-start justify-between gap-2 border-b border-[#efe9f4] pb-3">
             <div>
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-lg border inline-block ${
+              <span className={`text-sm font-semibold px-2.5 py-0.5 rounded-lg border inline-block ${
                 (selectedReport.riskLevel === 'grave' || selectedReport.riskLevel === 'urgente' || selectedReport.riskLevel === 'alto')
-                  ? 'bg-[#fbf2f4] text-[#7f3347] border-[#ead4dc]' :
+                  ? 'bg-[#FDEEF2] text-[#7A1F38] border-[#9B2C4A]' :
                 (selectedReport.riskLevel === 'moderado' || selectedReport.riskLevel === 'medio')
-                  ? 'bg-[#faf5ee] text-[#6b4f2d] border-[#e8dcc8]' :
-                  'bg-[#f3eef8] text-[#4f3461] border-[#ddd1ea]'
+                  ? 'bg-[#FFF4DC] text-[#6B4600] border-[#8A5A00]' :
+                  'bg-[#ECEAFB] text-[#352C7A] border-[#4A3F9A]'
               }`}>
                 Nível {
                   (selectedReport.riskLevel === 'grave' || selectedReport.riskLevel === 'urgente' || selectedReport.riskLevel === 'alto') ? 'grave' :
@@ -1367,7 +1367,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 setSelectedReport(null);
                 setSelectedCluster(null);
               }}
-              className="min-h-[44px] min-w-[44px] text-[#5a4e66] hover:text-[#261d2e] text-xs bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] px-3 py-2 rounded-xl font-semibold cursor-pointer"
+              className="min-h-[44px] min-w-[44px] text-[#5a4e66] hover:text-[#261d2e] text-sm bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] px-3 py-2 rounded-xl font-semibold cursor-pointer"
             >
               Fechar
             </button>
@@ -1375,14 +1375,14 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
           {selectedCluster && selectedCluster.reports.length > 1 && (
             <div className="bg-[#f3eef8] p-3 rounded-xl border border-[#ddd1ea] space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-[#261d2e] flex items-center gap-1.5">
-                  <span className="w-5 h-5 rounded-full bg-[#6d4c82] text-white font-semibold text-[11px] flex items-center justify-center tabular-nums">
+                  <span className="w-5 h-5 rounded-full bg-[#5B3A7E] text-white font-semibold text-sm flex items-center justify-center tabular-nums">
                     {selectedCluster.reports.length}
                   </span>
                   <span>Relatos nesta mesma área</span>
                 </span>
-                <span className="text-[11px] bg-white text-[#4f3461] border border-[#ddd1ea] font-medium px-2 py-0.5 rounded-lg">
+                <span className="text-sm bg-white text-[#4f3461] border border-[#ddd1ea] font-medium px-2 py-0.5 rounded-lg">
                   Área aproximada
                 </span>
               </div>
@@ -1392,9 +1392,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     key={r.id}
                     type="button"
                     onClick={() => setSelectedReport(r)}
-                    className={`min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`min-h-[36px] px-2.5 py-1 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                       selectedReport.id === r.id
-                        ? 'bg-[#6d4c82] text-white'
+                        ? 'bg-[#5B3A7E] text-white'
                         : 'bg-white text-[#493d54] hover:bg-[#faf8fb] border border-[#ddd1ea]'
                     }`}
                   >
@@ -1408,7 +1408,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             </div>
           )}
 
-          <div className="bg-[#faf8fb] border border-[#efe9f4] rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm text-[#493d54] leading-relaxed">
+          <div className="bg-[#faf8fb] border border-[#efe9f4] rounded-xl p-3.5 space-y-1.5 text-sm sm:text-sm text-[#493d54] leading-relaxed">
             <div>
               <span className="text-[#5a4e66] font-medium">O que aconteceu: </span>
               <strong className="text-[#261d2e] font-semibold">{getTipoViolenciaPt(selectedReport.category)}</strong>
@@ -1448,18 +1448,18 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             )}
           </div>
 
-          <div className="space-y-1.5 text-xs text-[#5a4e66]">
+          <div className="space-y-1.5 text-sm text-[#5a4e66]">
             <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>{joinPlaceParts(selectedReport.address, formatCityState(selectedReport.city, selectedReport.state)) || 'Local não informado'}</span>
             </div>
             {selectedReport.hideLocation ? (
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#7f3347] bg-[#fbf2f4] border border-[#e7cbd3] px-2.5 py-1 rounded-lg">
+              <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7f3347] bg-[#fbf2f4] border border-[#e7cbd3] px-2.5 py-1 rounded-lg">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Sem ponto no mapa por escolha de privacidade</span>
               </div>
             ) : selectedReport.hasLocationOffset ? (
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#26543b] bg-[#f1f6f3] border border-[#cde0d4] px-2.5 py-1 rounded-lg">
+              <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#26543b] bg-[#f1f6f3] border border-[#cde0d4] px-2.5 py-1 rounded-lg">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   Ponto aproximado para proteger quem contou{selectedReport.locationOffsetMeters ? ` (~${selectedReport.locationOffsetMeters} m)` : ''}
@@ -1468,7 +1468,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             ) : null}
           </div>
 
-          <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#efe9f4] text-xs sm:text-sm text-[#493d54] leading-relaxed max-h-36 overflow-y-auto">
+          <div className="p-3.5 bg-[#faf8fb] rounded-xl border border-[#efe9f4] text-sm sm:text-sm text-[#493d54] leading-relaxed max-h-36 overflow-y-auto">
             <p className="font-semibold text-[#261d2e] mb-1">O que foi contado:</p>
             {selectedReport.description}
           </div>
@@ -1478,7 +1478,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectReportForTrack(selectedReport.id)}
-                className="w-full min-h-[44px] py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full min-h-[44px] py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold rounded-xl text-sm sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>Acompanhar relato {selectedReport.id}</span>
               </button>
@@ -1507,7 +1507,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                riskFilter === 'baixo' || riskFilter === 'leve' ? 'Relatos no mapa · Nível baixo' :
                'Relatos no mapa'}
             </h3>
-            <span className="text-xs bg-[#f3eef8] text-[#4f3461] px-2.5 py-0.5 rounded-lg border border-[#ddd1ea] font-semibold tabular-nums">
+            <span className="text-sm bg-[#f3eef8] text-[#4f3461] px-2.5 py-0.5 rounded-lg border border-[#ddd1ea] font-semibold tabular-nums">
               {filteredReports.length} {filteredReports.length === 1 ? 'relato' : 'relatos'}
             </span>
           </div>
@@ -1520,7 +1520,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     ? 'Ainda não há relatos registrados no mapa.'
                     : 'Não encontramos relatos com os filtros escolhidos.'}
                 </p>
-                <p className="text-xs text-[#5a4e66] leading-relaxed">
+                <p className="text-sm text-[#5a4e66] leading-relaxed">
                   {reports.length === 0
                     ? 'Este espaço é seguro e acolhedor. Se quiser, você pode registrar o primeiro relato usando um ponto aproximado e sem precisar se identificar.'
                     : 'Se quiser, você pode contar o que aconteceu usando um ponto aproximado e sem se identificar.'}
@@ -1530,7 +1530,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     <button
                       type="button"
                       onClick={onOpenNewReport}
-                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#b05c72] hover:bg-[#914358] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#b05c72] hover:bg-[#914358] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <PlusCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Contar o que aconteceu</span>
@@ -1540,7 +1540,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     <button
                       type="button"
                       onClick={handleClearReportFilters}
-                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#e6dfee] text-xs font-medium text-[#4f3461] cursor-pointer"
+                      className="min-h-[44px] px-3.5 py-2 rounded-xl bg-white border border-[#e6dfee] text-sm font-medium text-[#4f3461] cursor-pointer"
                     >
                       Limpar filtros
                     </button>
@@ -1554,28 +1554,28 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   className="p-3.5 bg-[#faf8fb] hover:bg-[#f3eef8]/50 border border-[#e6dfee] rounded-xl space-y-2 transition-colors"
                 >
                   <div className="flex items-center justify-between border-b border-[#efe9f4] pb-1.5">
-                    <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-lg ${
-                      (rep.riskLevel === 'grave' || rep.riskLevel === 'urgente' || rep.riskLevel === 'alto') ? 'bg-[#fbf2f4] text-[#7f3347] border border-[#ead4dc]' :
-                      (rep.riskLevel === 'moderado' || rep.riskLevel === 'medio') ? 'bg-[#faf5ee] text-[#6b4f2d] border border-[#e8dcc8]' :
-                      'bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea]'
+                    <span className={`text-sm font-semibold px-2 py-0.5 rounded-lg ${
+                      (rep.riskLevel === 'grave' || rep.riskLevel === 'urgente' || rep.riskLevel === 'alto') ? 'bg-[#FDEEF2] text-[#7A1F38] border border-[#9B2C4A]' :
+                      (rep.riskLevel === 'moderado' || rep.riskLevel === 'medio') ? 'bg-[#FFF4DC] text-[#6B4600] border border-[#8A5A00]' :
+                      'bg-[#ECEAFB] text-[#352C7A] border border-[#4A3F9A]'
                     }`}>
                       Nível {(rep.riskLevel === 'grave' || rep.riskLevel === 'urgente' || rep.riskLevel === 'alto') ? 'grave' :
                        (rep.riskLevel === 'moderado' || rep.riskLevel === 'medio') ? 'médio' : 'baixo'}
                     </span>
                     <div className="flex items-center gap-1.5">
                       {rep.comments && rep.comments.length > 0 && (
-                        <span className="text-[11px] text-[#4f3461] bg-[#f3eef8] font-semibold px-2 py-0.5 rounded-lg flex items-center gap-1" title={`${rep.comments.length} mensagens de apoio`}>
+                        <span className="text-sm text-[#4f3461] bg-[#f3eef8] font-semibold px-2 py-0.5 rounded-lg flex items-center gap-1" title={`${rep.comments.length} mensagens de apoio`}>
                           <MessageSquare className="w-3 h-3" aria-hidden="true" />
                           <span>{rep.comments.length}</span>
                         </span>
                       )}
-                      <span className="text-[11px] text-[#5a4e66] font-medium bg-white px-2 py-0.5 rounded-lg border border-[#e6dfee]">
+                      <span className="text-sm text-[#5a4e66] font-medium bg-white px-2 py-0.5 rounded-lg border border-[#e6dfee]">
                         #{rep.id.replace(/^ASK-\d{4}-/, '')}
                       </span>
                     </div>
                   </div>
 
-                  <div className="space-y-1 text-xs text-[#493d54] leading-snug">
+                  <div className="space-y-1 text-sm text-[#493d54] leading-snug">
                     <div>
                       <span className="text-[#5a4e66]">O que aconteceu: </span>
                       <strong className="text-[#261d2e] font-semibold">{getTipoViolenciaPt(rep.category)}</strong>
@@ -1591,7 +1591,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   </div>
 
                   <div className="pt-2 border-t border-[#efe9f4] flex items-center justify-between gap-2">
-                    <span className="text-xs text-[#5a4e66] truncate max-w-[165px]" title={rep.address}>
+                    <span className="text-sm text-[#5a4e66] truncate max-w-[165px]" title={rep.address}>
                       {rep.address}
                     </span>
                     <button
@@ -1603,7 +1603,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                           mapInstanceRef.current.setView([rep.lat, rep.lng], 15);
                         }
                       }}
-                      className="min-h-[44px] px-3.5 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                      className="min-h-[44px] px-3.5 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white rounded-xl text-sm font-semibold transition-colors flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <span>Ver detalhes</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1615,12 +1615,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           </div>
         </div>
 
-        <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-xs text-[#493d54] space-y-1">
+        <div className="p-3.5 bg-[#f3eef8] border border-[#ddd1ea] rounded-xl text-sm text-[#493d54] space-y-1">
           <div className="flex items-center gap-2 font-semibold text-[#4f3461]">
-            <ShieldAlert className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+            <ShieldAlert className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
             <span>Se precisar de ajuda agora</span>
           </div>
-          <p className="text-xs text-[#493d54] leading-relaxed">
+          <p className="text-sm text-[#493d54] leading-relaxed">
             Em perigo imediato, ligue <strong className="text-[#261d2e]">190</strong>. Para apoio à mulher 24h, ligue <strong className="text-[#261d2e]">180</strong>. Em SC, também há o <strong className="text-[#261d2e]">181</strong> e o WhatsApp <strong className="text-[#26543b]">(48) 98844-0083</strong>.
           </p>
         </div>
@@ -1653,29 +1653,29 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       {mode === 'heatmap' && (
         <div className="bg-gradient-to-br from-[#f4eef9] via-[#faf6fc] to-[#fdf1f5] border border-[#e5dcef] rounded-2xl p-6 sm:p-8 text-center space-y-4">
           <div className="space-y-2">
-            <p className="text-xs sm:text-sm font-semibold text-[#6d4c82]">
+            <p className="text-sm sm:text-sm font-semibold text-[#5B3A7E]">
               Mapa de segurança em Santa Catarina
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-heading tracking-tight bg-gradient-to-r from-[#5b3873] via-[#7c4585] to-[#b05c72] bg-clip-text text-transparent pb-0.5">
+            <h1 className="text-[34px] sm:text-5xl xl:text-[60px] leading-[1.12] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
               Você não está sozinha
-            </h2>
-            <p className="text-xs sm:text-sm text-[#493d54] max-w-2xl mx-auto leading-relaxed">
+            </h1>
+            <p className="text-base sm:text-lg text-[#3E314A] max-w-2xl mx-auto leading-relaxed">
               Estamos aqui para ajudar você a encontrar orientação e apoio sem precisar se identificar. Os pontos no mapa são aproximados para proteger quem conta o que viveu, e aqui você também encontra delegacias e hospitais de SC.
             </p>
           </div>
 
           {/* Trust Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-0.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-xs font-semibold text-[#493857]">
-              <Lock className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
+              <Lock className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>Anônimo</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-xs font-semibold text-[#493857]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>Seguro</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-xs font-semibold text-[#493857]">
-              <HeartHandshake className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-[#e2d6ee] text-sm font-semibold text-[#493857]">
+              <HeartHandshake className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>Gratuito</span>
             </span>
           </div>
@@ -1686,7 +1686,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenNewReport}
-                className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
+                className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
               >
                 <MessageCircleHeart className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Contar o que aconteceu</span>
@@ -1697,9 +1697,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               type="button"
               onClick={() => handleLocateGPS(nearestTarget)}
               disabled={isLocating}
-              className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border border-[#6d4c82] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border border-[#5B3A7E] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              <Locate className={`w-4 h-4 text-[#6d4c82] shrink-0 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <Locate className={`w-4 h-4 text-[#5B3A7E] shrink-0 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>{isLocating ? 'Buscando sua região...' : 'Encontrar ajuda perto de mim'}</span>
             </button>
           </div>
@@ -1711,13 +1711,13 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         {mode === 'locator' && (
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#6d4c82]">
+              <p className="text-sm font-semibold text-[#5B3A7E]">
                 Ajuda perto de você em Santa Catarina
               </p>
               <h2 className="text-lg sm:text-2xl font-semibold text-[#261d2e] font-heading">
                 Preciso de ajuda agora
               </h2>
-              <p className="text-xs sm:text-sm text-[#5a4e66] max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-sm text-[#5a4e66] max-w-2xl leading-relaxed">
                 Respire com calma e veja abaixo a delegacia da mulher ou o hospital 24h mais perto de você. Se houver perigo imediato, ligue 190 (Polícia Militar) ou 180 (Central da Mulher, gratuita e 24h).
               </p>
             </div>
@@ -1727,7 +1727,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 type="button"
                 onClick={() => handleLocateGPS(nearestTarget)}
                 disabled={isLocating}
-                className="min-h-[44px] bg-[#6d4c82] hover:bg-[#593c6b] disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer w-full sm:w-auto"
+                className="min-h-[44px] bg-[#5B3A7E] hover:bg-[#492D66] disabled:opacity-60 text-white font-semibold px-4 py-2 rounded-xl text-sm sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer w-full sm:w-auto"
               >
                 <Locate className={`w-4 h-4 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
                 <span>{isLocating ? 'Buscando sua região...' : 'Usar minha localização'}</span>
@@ -1741,14 +1741,14 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           <div id="nearest-finder-card" className="bg-[#f3eef8] border border-[#ddd1ea] rounded-2xl p-4 sm:p-5 space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-[#6d4c82] text-white rounded-xl shrink-0">
+                <div className="p-2 bg-[#5B3A7E] text-white rounded-xl shrink-0">
                   <Locate className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-[#261d2e]">
                     Como encontrar ajuda perto de você
                   </h3>
-                  <p className="text-xs text-[#5a4e66]">
+                  <p className="text-sm text-[#5a4e66]">
                     Use sua localização, escolha uma cidade de SC ou toque em qualquer ponto do mapa.
                   </p>
                 </div>
@@ -1758,16 +1758,16 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 <button
                   type="button"
                   onClick={handleClearLocation}
-                  className="min-h-[40px] text-xs font-semibold text-[#5a4e66] hover:text-[#7f3347] bg-white hover:bg-[#fbf2f4] border border-[#ddd1ea] px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer"
+                  className="min-h-[40px] text-sm font-semibold text-[#5a4e66] hover:text-[#7f3347] bg-white hover:bg-[#fbf2f4] border border-[#ddd1ea] px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5 text-[#8c3d52]" aria-hidden="true" />
+                  <X className="w-3.5 h-3.5 text-[#7A1F38]" aria-hidden="true" />
                   <span>{userLocation.source === 'city' ? 'Limpar cidade' : 'Limpar ponto'}</span>
                 </button>
               )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 pt-1">
-              <div className="md:col-span-5 flex items-center gap-1 bg-white p-1 rounded-xl border border-[#ddd1ea] text-xs">
+              <div className="md:col-span-5 flex items-center gap-1 bg-white p-1 rounded-xl border border-[#ddd1ea] text-sm">
                 <button
                   type="button"
                   onClick={() => {
@@ -1778,7 +1778,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   }}
                   className={`flex-1 min-h-[38px] py-1.5 px-2 rounded-lg font-semibold transition-colors text-center cursor-pointer ${
                     nearestTarget === 'both'
-                      ? 'bg-[#6d4c82] text-white'
+                      ? 'bg-[#5B3A7E] text-white'
                       : 'text-[#493d54] hover:bg-[#f3eef8]'
                   }`}
                 >
@@ -1795,7 +1795,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   }}
                   className={`flex-1 min-h-[38px] py-1.5 px-2 rounded-lg font-semibold transition-colors text-center cursor-pointer ${
                     nearestTarget === 'delegacia'
-                      ? 'bg-[#6d4c82] text-white'
+                      ? 'bg-[#5B3A7E] text-white'
                       : 'text-[#493d54] hover:bg-[#f3eef8]'
                   }`}
                 >
@@ -1812,7 +1812,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   }}
                   className={`flex-1 min-h-[38px] py-1.5 px-2 rounded-lg font-semibold transition-colors text-center cursor-pointer ${
                     nearestTarget === 'hospital'
-                      ? 'bg-[#6d4c82] text-white'
+                      ? 'bg-[#5B3A7E] text-white'
                       : 'text-[#493d54] hover:bg-[#f3eef8]'
                   }`}
                 >
@@ -1822,7 +1822,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
               <div className="md:col-span-7 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <div className="flex-1 flex items-center gap-2 bg-white px-3 min-h-[44px] rounded-xl border border-[#ddd1ea]">
-                  <span className="text-xs text-[#5a4e66] font-medium shrink-0 hidden sm:inline">
+                  <span className="text-sm text-[#5a4e66] font-medium shrink-0 hidden sm:inline">
                     Cidade:
                   </span>
                   <select
@@ -1832,7 +1832,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                         handleLocateFromCity(e.target.value, nearestTarget);
                       }
                     }}
-                    className="w-full bg-transparent text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none cursor-pointer"
+                    className="w-full bg-transparent text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none cursor-pointer"
                   >
                     <option value="">Escolha uma cidade de SC...</option>
                     {SC_CITIES_NAMES.map(city => (
@@ -1847,9 +1847,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     onClick={() => handleLocateGPS(nearestTarget)}
                     disabled={isLocating}
                     title="Atualizar sua localização"
-                    className="min-h-[44px] bg-white hover:bg-[#faf8fb] text-[#4f3461] border border-[#ddd1ea] py-1.5 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
+                    className="min-h-[44px] bg-white hover:bg-[#faf8fb] text-[#4f3461] border border-[#ddd1ea] py-1.5 px-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0 flex items-center gap-1.5"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin text-[#6d4c82]' : 'text-[#6d4c82]'}`} aria-hidden="true" />
+                    <RefreshCw className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin text-[#5B3A7E]' : 'text-[#5B3A7E]'}`} aria-hidden="true" />
                     <span className="hidden sm:inline">Atualizar</span>
                   </button>
                 )}
@@ -1857,13 +1857,13 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             </div>
 
             {locateError ? (
-              <div className="bg-white border border-[#ddd1ea] text-[#493d54] p-3.5 rounded-xl text-xs space-y-2">
+              <div className="bg-white border border-[#ddd1ea] text-[#493d54] p-3.5 rounded-xl text-sm space-y-2">
                 <p className="font-medium text-[#261d2e]">{locateError}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => handleLocateFromCity('Florianópolis', nearestTarget)}
-                    className="text-xs font-semibold text-[#6d4c82] underline hover:text-[#261d2e] cursor-pointer"
+                    className="text-sm font-semibold text-[#5B3A7E] underline hover:text-[#261d2e] cursor-pointer"
                   >
                     Ver em Florianópolis
                   </button>
@@ -1871,7 +1871,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleLocateFromCity('Joinville', nearestTarget)}
-                    className="text-xs font-semibold text-[#6d4c82] underline hover:text-[#261d2e] cursor-pointer"
+                    className="text-sm font-semibold text-[#5B3A7E] underline hover:text-[#261d2e] cursor-pointer"
                   >
                     Ver em Joinville
                   </button>
@@ -1879,15 +1879,15 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleLocateFromCity('Blumenau', nearestTarget)}
-                    className="text-xs font-semibold text-[#6d4c82] underline hover:text-[#261d2e] cursor-pointer"
+                    className="text-sm font-semibold text-[#5B3A7E] underline hover:text-[#261d2e] cursor-pointer"
                   >
                     Ver em Blumenau
                   </button>
                 </div>
               </div>
             ) : !userLocation ? (
-              <div className="text-xs text-[#5a4e66] flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+              <div className="text-sm text-[#5a4e66] flex items-center gap-1.5">
+                <Compass className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                 <span>Você também pode tocar em qualquer ponto do mapa para ver o que fica mais perto dali.</span>
               </div>
             ) : null}
@@ -1896,12 +1896,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               <div className="bg-white rounded-xl border border-[#ddd1ea] p-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#efe9f4] pb-2.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#6d4c82]" />
-                    <span className="text-xs font-semibold text-[#261d2e]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#5B3A7E]" />
+                    <span className="text-sm font-semibold text-[#261d2e]">
                       {userLocation.cityName ? `Cidade escolhida: ${userLocation.cityName} (SC)` : userLocation.source === 'gps' ? 'Sua região atual' : 'Ponto marcado no mapa'}
                     </span>
                     {userLocation.hasOffset && (
-                      <span className="text-[11px] font-medium bg-[#f1f6f3] text-[#26543b] border border-[#cde0d4] px-2 py-0.5 rounded-lg inline-flex items-center gap-1">
+                      <span className="text-sm font-medium bg-[#f1f6f3] text-[#26543b] border border-[#cde0d4] px-2 py-0.5 rounded-lg inline-flex items-center gap-1">
                         <ShieldCheck className="w-3 h-3 shrink-0" aria-hidden="true" />
                         <span>Ponto aproximado (~{userLocation.offsetMeters || 300} m)</span>
                       </span>
@@ -1909,7 +1909,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   </div>
 
                   {nearestTarget === 'both' ? (
-                    <div className="flex items-center gap-1 bg-[#faf8fb] border border-[#efe9f4] p-1 rounded-lg text-xs">
+                    <div className="flex items-center gap-1 bg-[#faf8fb] border border-[#efe9f4] p-1 rounded-lg text-sm">
                       {nearestResult.delegacia && (
                         <button
                           type="button"
@@ -1922,12 +1922,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                           }}
                           className={`min-h-[34px] px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
                             activeNearestTab === 'delegacia'
-                              ? 'bg-[#6d4c82] text-white'
+                              ? 'bg-[#5B3A7E] text-white'
                               : 'text-[#493d54] hover:text-[#261d2e]'
                           }`}
                         >
                           <span>Delegacia</span>
-                          <span className="text-[11px] opacity-90">
+                          <span className="text-sm opacity-90">
                             {userLocation.source === 'city' && nearestResult.delegacia.center.city === userLocation.cityName
                               ? '(na cidade)'
                               : `(${formatDistance(nearestResult.delegacia.distanceKm)})`}
@@ -1947,12 +1947,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                           }}
                           className={`min-h-[34px] px-2.5 py-1 rounded-md font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
                             activeNearestTab === 'hospital'
-                              ? 'bg-[#6d4c82] text-white'
+                              ? 'bg-[#5B3A7E] text-white'
                               : 'text-[#493d54] hover:text-[#261d2e]'
                           }`}
                         >
                           <span>Hospital</span>
-                          <span className="text-[11px] opacity-90">
+                          <span className="text-sm opacity-90">
                             {userLocation.source === 'city' && nearestResult.hospital.center.city === userLocation.cityName
                               ? '(na cidade)'
                               : `(${formatDistance(nearestResult.hospital.distanceKm)})`}
@@ -1961,7 +1961,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                       )}
                     </div>
                   ) : (
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea]">
+                    <span className="text-sm font-semibold px-2.5 py-1 rounded-lg bg-[#f3eef8] text-[#4f3461] border border-[#ddd1ea]">
                       {nearestTarget === 'hospital' ? 'Mostrando hospitais' : 'Mostrando delegacias da mulher'}
                     </span>
                   )}
@@ -1982,7 +1982,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#faf8fb] p-3.5 rounded-xl border border-[#efe9f4]">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-lg border ${
+                          <span className={`text-sm font-semibold px-2 py-0.5 rounded-lg border ${
                             isDeam 
                               ? 'bg-[#f3eef8] text-[#4f3461] border-[#ddd1ea]' 
                               : 'bg-[#fbf2f4] text-[#7f3347] border-[#ead4dc]'
@@ -1990,13 +1990,13 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                             {isDeam ? 'DPCAMI / DEAM · Delegacia que atende mulheres' : 'Hospital 24h (SC)'}
                           </span>
                           {userLocation.source === 'city' ? (
-                            <span className="text-xs font-medium text-[#4f3461] bg-white border border-[#e6dfee] px-2 py-0.5 rounded-lg">
+                            <span className="text-sm font-medium text-[#4f3461] bg-white border border-[#e6dfee] px-2 py-0.5 rounded-lg">
                               {center.city.toLowerCase() === userLocation.cityName?.toLowerCase()
                                 ? `Em ${center.city}`
                                 : `Mais próxima: ${center.city} (${formatDistance(item.distanceKm)})`}
                             </span>
                           ) : (
-                            <span className="text-xs font-semibold text-[#26543b] bg-[#f1f6f3] border border-[#cde0d4] px-2 py-0.5 rounded-lg tabular-nums">
+                            <span className="text-sm font-semibold text-[#26543b] bg-[#f1f6f3] border border-[#cde0d4] px-2 py-0.5 rounded-lg tabular-nums">
                               A {formatDistance(item.distanceKm)}
                             </span>
                           )}
@@ -2004,31 +2004,31 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                         <h4 className="text-sm font-semibold text-[#261d2e] font-heading">
                           {center.name}
                         </h4>
-                        <p className="text-xs text-[#5a4e66] flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                        <p className="text-sm text-[#5a4e66] flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                           <span>{center.address}, {center.city} (SC)</span>
                         </p>
                         {userLocation.source !== 'city' ? (
-                          <div className="flex items-center gap-3 text-xs text-[#5a4e66] pt-0.5">
+                          <div className="flex items-center gap-3 text-sm text-[#5a4e66] pt-0.5">
                             <span className="flex items-center gap-1">
-                              <Footprints className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                              <Footprints className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                               <span>A pé: <strong className="text-[#261d2e]">~{item.walkingTimeMin} min</strong></span>
                             </span>
                             <span>·</span>
                             <span className="flex items-center gap-1">
-                              <Car className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                              <Car className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                               <span>De carro: <strong className="text-[#261d2e]">~{item.drivingTimeMin} min</strong></span>
                             </span>
                             <span>·</span>
                             <span className="flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                              <Clock className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                               <span>{center.hours}</span>
                             </span>
                           </div>
                         ) : (
-                          <div className="flex items-center gap-3 text-xs text-[#5a4e66] pt-0.5">
+                          <div className="flex items-center gap-3 text-sm text-[#5a4e66] pt-0.5">
                             <span className="flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-[#6d4c82]" aria-hidden="true" />
+                              <Clock className="w-3.5 h-3.5 text-[#5B3A7E]" aria-hidden="true" />
                               <span>Horário: <strong className="text-[#261d2e]">{center.hours}</strong></span>
                             </span>
                           </div>
@@ -2042,7 +2042,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                             const dddPart = parts.find((p) => /\(\d{2}\)/.test(p)) || parts[0] || '';
                             return dddPart.replace(/[^0-9]/g, '');
                           })()}`}
-                          className="min-h-[44px] bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="min-h-[44px] bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold px-3.5 py-2 rounded-xl text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Ligar ({center.phone})</span>
@@ -2054,7 +2054,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                             : `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${center.lat},${center.lng}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[44px] bg-[#f3eef8] hover:bg-[#eae1f3] border border-[#ddd1ea] text-[#4f3461] font-semibold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="min-h-[44px] bg-[#f3eef8] hover:bg-[#eae1f3] border border-[#ddd1ea] text-[#4f3461] font-semibold px-3 py-2 rounded-xl text-sm flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Como chegar</span>
@@ -2070,7 +2070,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                               mapInstanceRef.current.setView([center.lat, center.lng], 16);
                             }
                           }}
-                          className="min-h-[44px] bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#e6dfee] font-semibold px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer"
+                          className="min-h-[44px] bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#e6dfee] font-semibold px-3 py-2 rounded-xl text-sm transition-colors cursor-pointer"
                         >
                           Ver detalhes
                         </button>
@@ -2089,14 +2089,14 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             {/* Filter Section Title + Clear Filters Button */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-[#261d2e] font-heading flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                <SlidersHorizontal className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                 <span>Filtros de Ocorrências</span>
               </h3>
               {hasActiveReportFilters && (
                 <button
                   type="button"
                   onClick={handleClearReportFilters}
-                  className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#ddd1ea] text-xs font-semibold text-[#4f3461] transition-colors cursor-pointer"
+                  className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#ddd1ea] text-sm font-semibold text-[#4f3461] transition-colors cursor-pointer"
                 >
                   Limpar filtros
                 </button>
@@ -2104,8 +2104,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             </div>
 
             {/* Clear Victim Guidance Box (above gravity buttons and filter fields) */}
-            <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-xl p-3.5 flex items-start gap-2.5 text-xs sm:text-sm text-[#493d54] leading-relaxed">
-              <Compass className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-xl p-3.5 flex items-start gap-2.5 text-sm sm:text-sm text-[#493d54] leading-relaxed">
+              <Compass className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
               <p>
                 Você pode filtrar os relatos do mapa por cidade, por o que aconteceu, por horário e por data. Deixe em{' '}
                 <strong className="font-semibold text-[#261d2e]">“Todas/Todos/Qualquer”</strong> para ver tudo.
@@ -2114,7 +2114,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
             {/* Row 1: Calm Risk Selection Chips */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 bg-[#faf8fb] p-3 rounded-xl border border-[#efe9f4]">
-              <span className="text-xs sm:text-sm font-semibold text-[#261d2e] shrink-0">
+              <span className="text-sm sm:text-sm font-semibold text-[#261d2e] shrink-0">
                 O que você quer ver no mapa?
               </span>
 
@@ -2122,9 +2122,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setRiskFilter('all')}
-                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer border ${
                     riskFilter === 'all'
-                      ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                       : 'bg-white text-[#493d54] hover:bg-[#f3eef8] border-[#e6dfee]'
                   }`}
                 >
@@ -2136,7 +2136,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRiskFilter('grave')}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
+                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
                       riskFilter === 'grave'
                         ? 'bg-[#b05c72] text-white border-[#b05c72]'
                         : 'bg-[#fbf2f4] text-[#7f3347] hover:bg-[#f5e4e9] border-[#ead4dc]'
@@ -2149,7 +2149,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   </button>
 
                   <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus-within:flex flex-col items-center z-50 pointer-events-none w-60 text-center">
-                    <div className="bg-white text-[#261d2e] text-xs rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
+                    <div className="bg-white text-[#261d2e] text-sm rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
                       <strong className="text-[#7f3347] block mb-0.5 font-semibold">Nível grave</strong>
                       Situações com contato físico, ameaça direta ou perseguição insistente.
                     </div>
@@ -2161,7 +2161,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRiskFilter('medio')}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
+                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
                       riskFilter === 'medio' || riskFilter === 'moderado'
                         ? 'bg-[#9a6b4c] text-white border-[#9a6b4c]'
                         : 'bg-[#faf5ee] text-[#6b4f2d] hover:bg-[#f3eadc] border-[#e8dcc8]'
@@ -2174,7 +2174,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   </button>
 
                   <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus-within:flex flex-col items-center z-50 pointer-events-none w-60 text-center">
-                    <div className="bg-white text-[#261d2e] text-xs rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
+                    <div className="bg-white text-[#261d2e] text-sm rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
                       <strong className="text-[#6b4f2d] block mb-0.5 font-semibold">Nível médio</strong>
                       Constrangimento ou assédio com palavras que se repete no trabalho, estudo ou trajeto.
                     </div>
@@ -2186,20 +2186,20 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRiskFilter('baixo')}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
+                    className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
                       riskFilter === 'baixo' || riskFilter === 'leve'
-                        ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                        ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                         : 'bg-[#f3eef8] text-[#4f3461] hover:bg-[#eae1f3] border-[#ddd1ea]'
                     }`}
                     title="Comentário ou abordagem pontual que causou desconforto"
                   >
-                    <span className={`w-2 h-2 rounded-full ${riskFilter === 'baixo' || riskFilter === 'leve' ? 'bg-white' : 'bg-[#6d4c82]'}`} />
+                    <span className={`w-2 h-2 rounded-full ${riskFilter === 'baixo' || riskFilter === 'leve' ? 'bg-white' : 'bg-[#5B3A7E]'}`} />
                     <span>Baixo</span>
                     <HelpCircle className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
                   </button>
 
                   <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:flex group-focus-within:flex flex-col items-center z-50 pointer-events-none w-60 text-center">
-                    <div className="bg-white text-[#261d2e] text-xs rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
+                    <div className="bg-white text-[#261d2e] text-sm rounded-xl p-3 shadow-md border border-[#ddd1ea] leading-relaxed">
                       <strong className="text-[#4f3461] block mb-0.5 font-semibold">Nível baixo</strong>
                       Abordagem ou comentário isolado que causou desconforto.
                     </div>
@@ -2210,9 +2210,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
             {/* Row 2: Support Places Focus & Visibility */}
             <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5">
-              <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2 bg-[#f3eef8]/70 border border-[#e6dfee] rounded-xl px-3.5 py-2 text-xs">
+              <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2 bg-[#f3eef8]/70 border border-[#e6dfee] rounded-xl px-3.5 py-2 text-sm">
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+                  <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                   <label htmlFor="heatmap-support-select" className="font-semibold text-[#261d2e]">
                     Ver um lugar de ajuda:
                   </label>
@@ -2221,7 +2221,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   id="heatmap-support-select"
                   value={selectedDeamId}
                   onChange={(e) => handleSelectDeam(e.target.value)}
-                  className="w-full min-h-[38px] bg-white border border-[#ddd1ea] rounded-lg px-2.5 py-1 text-xs text-[#261d2e] font-medium focus:outline-none cursor-pointer"
+                  className="w-full min-h-[38px] bg-white border border-[#ddd1ea] rounded-lg px-2.5 py-1 text-sm text-[#261d2e] font-medium focus:outline-none cursor-pointer"
                 >
                   <option value="all">Escolha uma delegacia da mulher ou um hospital</option>
                   {userLocation && closestUnitResult && (
@@ -2258,7 +2258,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 </select>
               </div>
 
-              <div className="flex items-center gap-1 bg-[#faf8fb] border border-[#e6dfee] rounded-xl p-1 text-xs shrink-0 flex-wrap sm:flex-nowrap">
+              <div className="flex items-center gap-1 bg-[#faf8fb] border border-[#e6dfee] rounded-xl p-1 text-sm shrink-0 flex-wrap sm:flex-nowrap">
                 <button
                   type="button"
                   onClick={() => {
@@ -2268,7 +2268,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   }}
                   className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
                     centerTypeFilter === 'all'
-                      ? 'bg-[#6d4c82] text-white'
+                      ? 'bg-[#5B3A7E] text-white'
                       : 'text-[#493d54] hover:bg-[#f3eef8]'
                   }`}
                 >
@@ -2288,7 +2288,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   title="DPCAMI / DEAM — Delegacias que atendem mulheres"
                   className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
                     centerTypeFilter === 'delegacia'
-                      ? 'bg-[#6d4c82] text-white'
+                      ? 'bg-[#5B3A7E] text-white'
                       : 'text-[#493d54] hover:bg-[#f3eef8]'
                   }`}
                 >
@@ -2307,7 +2307,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   }}
                   className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
                     centerTypeFilter === 'hospital'
-                      ? 'bg-[#6d4c82] text-white'
+                      ? 'bg-[#5B3A7E] text-white'
                       : 'text-[#493d54] hover:bg-[#f3eef8]'
                   }`}
                 >
@@ -2330,12 +2330,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               </div>
             </div>
 
-            <p className="text-xs text-[#5a4e66] px-0.5">
+            <p className="text-sm text-[#5a4e66] px-0.5">
               <strong className="font-semibold text-[#4f3461]">DPCAMI / DEAM:</strong> delegacias da Polícia Civil especializadas que atendem mulheres em SC.
             </p>
 
             {/* Row 3: Secondary Filters Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs pt-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm pt-0.5">
               <div>
                 <label htmlFor="heatmap-city-filter" className="block text-[#261d2e] font-semibold mb-1">
                   Em qual cidade?
@@ -2344,7 +2344,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   id="heatmap-city-filter"
                   value={selectedCity}
                   onChange={(e) => setSelectedCity(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
                 >
                   <option value="all">Todas as cidades de SC</option>
                   {SC_CITIES_NAMES.map(city => (
@@ -2361,7 +2361,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   id="heatmap-category-filter"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
                 >
                   <option value="all">Todos os tipos</option>
                   <option value="importunacao_sexual">Importunação sexual</option>
@@ -2382,7 +2382,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   id="heatmap-period-filter"
                   value={periodFilter}
                   onChange={(e) => setPeriodFilter(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
                 >
                   <option value="all">Qualquer horário</option>
                   <option value="manha">Manhã (6h às 12h)</option>
@@ -2402,7 +2402,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   value={dateFrom}
                   max={dateTo || undefined}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
                 />
               </div>
 
@@ -2416,7 +2416,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   value={dateTo}
                   min={dateFrom || undefined}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-xs sm:text-sm text-[#261d2e] font-medium focus:outline-none"
+                  className="w-full min-h-[44px] bg-[#faf8fb] border border-[#e6dfee] rounded-xl px-3 py-2 text-sm sm:text-sm text-[#261d2e] font-medium focus:outline-none"
                 />
               </div>
             </div>
@@ -2428,8 +2428,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       {nearbyCoords && (
         <div className="bg-[#f3eef8] border border-[#ddd1ea] rounded-2xl p-4 sm:p-4.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#261d2e]">
-              <Locate className="w-4 h-4 text-[#6d4c82] shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-sm sm:text-sm font-semibold text-[#261d2e]">
+              <Locate className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               {isLoadingNearby ? (
                 <span>Buscando ocorrências próximas na sua região...</span>
               ) : nearbyError ? (
@@ -2449,14 +2449,14 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#5a4e66] flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#6d4c82] shrink-0" aria-hidden="true" />
+            <p className="text-sm text-[#5a4e66] flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
               <span>Os pontos são aproximados para proteger quem relatou.</span>
             </p>
           </div>
 
           <div className="flex items-center gap-1.5 self-start md:self-center shrink-0">
-            <span className="text-xs font-medium text-[#493d54] mr-1">Raio:</span>
+            <span className="text-sm font-medium text-[#493d54] mr-1">Raio:</span>
             {(
               [
                 { value: 500, label: '500 m' },
@@ -2472,9 +2472,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                   disabled={isLoadingNearby}
                   onClick={() => handleSelectNearbyRadius(opt.value)}
                   aria-pressed={isSelected}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
+                  className={`min-h-[36px] px-3 py-1.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                      ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                       : 'bg-white hover:bg-[#faf8fb] text-[#4f3461] border-[#ddd1ea]'
                   } disabled:opacity-60`}
                 >
@@ -2497,29 +2497,29 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           <div ref={mapContainerRef} className="absolute inset-0 z-10 h-full w-full" />
 
           {isMapFullscreen && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-white/95 backdrop-blur-md text-[#261d2e] px-4 py-1.5 rounded-full border border-[#ddd1ea] shadow-sm flex items-center gap-2 text-xs font-semibold pointer-events-none">
-              <span className="w-2 h-2 rounded-full bg-[#6d4c82]" />
+            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-white/95 backdrop-blur-md text-[#261d2e] px-4 py-1.5 rounded-full border border-[#ddd1ea] shadow-sm flex items-center gap-2 text-sm font-semibold pointer-events-none">
+              <span className="w-2 h-2 rounded-full bg-[#5B3A7E]" />
               <span>Mapa em tela cheia</span>
-              <span className="text-[11px] text-[#5a4e66] hidden sm:inline">· Clique em "Restaurar" para voltar</span>
+              <span className="text-sm text-[#5a4e66] hidden sm:inline">· Clique em "Restaurar" para voltar</span>
             </div>
           )}
 
           {/* Map Legend Floating Overlay */}
-          <div className="absolute top-3 left-3 z-20 bg-white/95 backdrop-blur-md p-3 rounded-xl border border-[#e6dfee] text-[11px] text-[#493d54] space-y-1.5 shadow-xs max-w-[235px]">
+          <div className="absolute top-3 left-3 z-20 bg-white/95 backdrop-blur-md p-3 rounded-xl border border-[#e6dfee] text-sm text-[#493d54] space-y-1.5 shadow-xs max-w-[235px]">
             <span className="font-semibold text-[#261d2e] block mb-0.5">Legenda do mapa</span>
             <div className="flex items-start gap-2">
-              <span className="text-xs leading-none mt-0.5">🚓</span>
+              <span className="text-sm leading-none mt-0.5">🚓</span>
               <div>
                 <span className="font-semibold text-[#261d2e] block leading-tight">DPCAMI / DEAM</span>
-                <span className="text-[10px] text-[#5a4e66] block leading-tight">Delegacias que atendem mulheres</span>
+                <span className="text-sm text-[#5a4e66] block leading-tight">Delegacias que atendem mulheres</span>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[#b05c72] font-bold text-xs leading-none">✚</span>
+              <span className="text-[#b05c72] font-bold text-sm leading-none">✚</span>
               <span className="font-medium text-[#261d2e]">Hospital 24h (SC)</span>
             </div>
             <div className="pt-1 border-t border-[#efe9f4] flex items-center gap-2">
-              <span className="w-4 h-4 rounded-full bg-[#b05c72] text-white font-semibold text-[10px] flex items-center justify-center border border-white">
+              <span className="w-4 h-4 rounded-full bg-[#b05c72] text-white font-semibold text-sm flex items-center justify-center border border-white">
                 #
               </span>
               <span className="font-medium text-[#493d54]">Relatos na área aproximada</span>
@@ -2534,8 +2534,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
           {/* Welcoming non-blocking notice on map when there are no report pins to display */}
           {mode === 'heatmap' && filteredReports.filter((r) => !r.hideLocation).length === 0 && (
-            <div className="absolute bottom-3 left-3 right-14 sm:right-auto z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-[#e6dfee] text-xs text-[#493d54] shadow-xs max-w-sm pointer-events-none flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="absolute bottom-3 left-3 right-14 sm:right-auto z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-[#e6dfee] text-sm text-[#493d54] shadow-xs max-w-sm pointer-events-none flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
               <span className="leading-snug">
                 {reports.length === 0
                   ? 'Ainda não há relatos marcados no mapa. As delegacias da mulher e hospitais 24h de SC seguem visíveis.'
@@ -2552,9 +2552,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               title={isMapFullscreen ? "Voltar ao tamanho normal do mapa" : "Ampliar mapa para tela cheia"}
               className={`${
                 isMapFullscreen
-                  ? 'bg-[#6d4c82] hover:bg-[#593c6b] text-white shadow-md'
+                  ? 'bg-[#5B3A7E] hover:bg-[#492D66] text-white shadow-md'
                   : 'bg-white/95 hover:bg-white text-[#261d2e] hover:text-[#4f3461] border border-[#e6dfee] shadow-xs'
-              } min-h-[40px] px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer`}
+              } min-h-[40px] px-3 py-2 rounded-xl flex items-center gap-1.5 text-sm font-semibold transition-colors cursor-pointer`}
             >
               {isMapFullscreen ? (
                 <>
@@ -2563,7 +2563,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 </>
               ) : (
                 <>
-                  <Maximize2 className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+                  <Maximize2 className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
                   <span className="hidden sm:inline">Tela Cheia</span>
                 </>
               )}
@@ -2574,9 +2574,9 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               onClick={() => handleLocateGPS(nearestTarget)}
               disabled={isLocating}
               title="Encontrar lugares de ajuda perto de você"
-              className="min-h-[40px] bg-white/95 hover:bg-white text-[#261d2e] hover:text-[#4f3461] px-3 py-2 rounded-xl border border-[#e6dfee] shadow-xs flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer"
+              className="min-h-[40px] bg-white/95 hover:bg-white text-[#261d2e] hover:text-[#4f3461] px-3 py-2 rounded-xl border border-[#e6dfee] shadow-xs flex items-center gap-1.5 text-sm font-semibold transition-colors cursor-pointer"
             >
-              <Locate className={`w-4 h-4 text-[#6d4c82] ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
+              <Locate className={`w-4 h-4 text-[#5B3A7E] ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span className="hidden sm:inline">Perto de mim</span>
             </button>
             {userLocation && (
@@ -2584,7 +2584,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
                 type="button"
                 onClick={handleClearLocation}
                 title="Limpar ponto marcado"
-                className="min-h-[40px] bg-white/95 hover:bg-[#fbf2f4] text-[#7f3347] p-2 rounded-xl border border-[#ead4dc] shadow-xs flex items-center justify-center text-xs font-semibold transition-colors cursor-pointer"
+                className="min-h-[40px] bg-white/95 hover:bg-[#fbf2f4] text-[#7f3347] p-2 rounded-xl border border-[#ead4dc] shadow-xs flex items-center justify-center text-sm font-semibold transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>

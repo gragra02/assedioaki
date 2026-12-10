@@ -958,14 +958,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const renderDigitalPlatformFields = () => (
     <div className="p-4 bg-[#faf8fb] border border-[#ddd1ea] rounded-xl space-y-3.5">
       <div className="flex items-start gap-2.5">
-        <div className="p-2 rounded-xl bg-[#f3eef8] text-[#6d4c82] border border-[#ddd1ea] shrink-0">
+        <div className="p-2 rounded-xl bg-[#f3eef8] text-[#5B3A7E] border border-[#ddd1ea] shrink-0">
           <Globe className="w-4 h-4" aria-hidden="true" />
         </div>
         <div>
-          <h4 className="text-xs sm:text-sm font-semibold text-[#261d2e]">
+          <h4 className="text-sm sm:text-sm font-semibold text-[#261d2e]">
             Onde isso aconteceu na internet? (opcional)
           </h4>
-          <p className="text-xs text-[#5a4e66] mt-0.5 leading-relaxed">
+          <p className="text-sm text-[#5a4e66] mt-0.5 leading-relaxed">
             Se quiser, marque a rede social ou aplicativo e o perfil usado pela pessoa. Seu nome não aparece no mapa.
           </p>
         </div>
@@ -973,10 +973,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
       <div className="space-y-1.5">
         <div className="flex flex-wrap items-center justify-between gap-1">
-          <span className="block text-xs font-semibold text-[#261d2e]">
+          <span className="block text-sm font-semibold text-[#261d2e]">
             Qual rede social ou aplicativo?
           </span>
-          <span className="text-xs text-[#6d4c82]">Pode marcar mais de um</span>
+          <span className="text-sm text-[#5B3A7E]">Pode marcar mais de um</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {SOCIAL_PLATFORM_OPTIONS.map((opt) => {
@@ -987,9 +987,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 type="button"
                 onClick={() => toggleSocialPlatform(opt.id)}
                 aria-pressed={isSelected}
-                className={`min-h-[40px] px-3 py-2 rounded-xl border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 ${
+                className={`min-h-[40px] px-3 py-2 rounded-xl border text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center gap-1.5 ${
                   isSelected
-                    ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                    ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                     : 'bg-white border-[#e6dfee] text-[#493d54] hover:bg-[#f3eef8]'
                 }`}
               >
@@ -1003,7 +1003,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
       {socialPlatforms.includes('outros') && (
         <div className="space-y-1">
-          <label htmlFor="report-social-other" className="block text-xs font-semibold text-[#261d2e]">
+          <label htmlFor="report-social-other" className="block text-sm font-semibold text-[#261d2e]">
             Qual outro aplicativo, site ou jogo?
           </label>
           <input
@@ -1012,7 +1012,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             value={socialPlatformOther}
             onChange={(e) => setSocialPlatformOther(e.target.value)}
             placeholder="Ex: TikTok, X (Twitter), Tinder, e-mail, SMS..."
-            className="w-full min-h-[42px] px-3.5 py-2 bg-white border border-[#e6dfee] rounded-xl text-xs sm:text-sm text-[#261d2e]"
+            className="w-full min-h-[42px] px-3.5 py-2 bg-white border border-[#e6dfee] rounded-xl text-sm sm:text-sm text-[#261d2e]"
           />
         </div>
       )}
@@ -1020,7 +1020,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       <div className="space-y-1">
         <label
           htmlFor="report-aggressor-profile"
-          className="block text-xs font-semibold text-[#261d2e] flex items-center gap-1.5"
+          className="block text-sm font-semibold text-[#261d2e] flex items-center gap-1.5"
         >
           <AtSign className="w-3.5 h-3.5 text-[#b05c72] shrink-0" aria-hidden="true" />
           <span>Perfil, @usuário ou número usado (opcional)</span>
@@ -1031,9 +1031,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           value={aggressorProfile}
           onChange={(e) => setAggressorProfile(e.target.value)}
           placeholder="Ex: @perfil_suspeito, link do perfil ou telefone..."
-          className="w-full min-h-[42px] px-3.5 py-2 bg-white border border-[#e6dfee] rounded-xl text-xs sm:text-sm text-[#261d2e]"
+          className="w-full min-h-[42px] px-3.5 py-2 bg-white border border-[#e6dfee] rounded-xl text-sm sm:text-sm text-[#261d2e]"
         />
-        <p className="text-[11px] text-[#5a4e66] leading-snug">
+        <p className="text-sm text-[#5a4e66] leading-snug">
           Se informado, esse perfil aparece parcialmente protegido em <strong>Mais → Perfis denunciados</strong> para ajudar outras mulheres, sem nunca mostrar quem enviou.
         </p>
       </div>
@@ -1055,19 +1055,19 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       {/* Header with Pause & Quick Disguise */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#efe9f4] pb-4">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#6d4c82] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#f3eef8] text-[#5B3A7E] flex items-center justify-center shrink-0">
             <Shield className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-[#261d2e] font-heading flex items-center gap-2 flex-wrap">
               <span>{isEditMode ? 'Editar meu relato' : 'Contar o que aconteceu'}</span>
               {editingReport && (
-                <span className="text-xs font-mono text-[#4f3461] bg-[#f3eef8] border border-[#ddd1ea] px-2.5 py-0.5 rounded-lg">
+                <span className="text-sm font-mono text-[#4f3461] bg-[#f3eef8] border border-[#ddd1ea] px-2.5 py-0.5 rounded-lg">
                   {editingReport.id}
                 </span>
               )}
             </h1>
-            <p className="text-xs sm:text-sm text-[#5a4e66]">
+            <p className="text-sm sm:text-sm text-[#5a4e66]">
               {isEditMode
                 ? 'Ajuste o que precisar, no seu tempo, e salve novamente.'
                 : 'Você pode usar sem se identificar · Seu rascunho é salvo sozinho neste aparelho'}
@@ -1081,7 +1081,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               <button
                 type="button"
                 onClick={handleEmergencyPause}
-                className="min-h-[44px] px-3.5 py-2 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] font-semibold text-xs rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e7cbd3]"
+                className="min-h-[44px] px-3.5 py-2 bg-[#fbf2f4] hover:bg-[#f4dfe5] text-[#7f3347] font-semibold text-sm rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e7cbd3]"
                 title="Salvar rascunho e disfarçar tela imediatamente"
               >
                 <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -1092,7 +1092,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <button
                   type="button"
                   onClick={handleNormalSaveDraft}
-                  className="min-h-[44px] px-3.5 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] text-xs font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e6dfee]"
+                  className="min-h-[44px] px-3.5 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] text-sm font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e6dfee]"
                 >
                   <PauseCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Salvar rascunho</span>
@@ -1104,7 +1104,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[44px] px-3.5 py-2 text-xs font-medium text-[#5a4e66] hover:text-[#261d2e] bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] rounded-xl transition-colors cursor-pointer"
+            className="min-h-[44px] px-3.5 py-2 text-sm font-medium text-[#5a4e66] hover:text-[#261d2e] bg-[#faf8fb] hover:bg-[#f3eef8] border border-[#e6dfee] rounded-xl transition-colors cursor-pointer"
           >
             {isEditMode && !submittedReport ? 'Cancelar edição' : 'Voltar'}
           </button>
@@ -1112,7 +1112,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       </div>
 
       {draftSavedNotice && (
-        <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-xs sm:text-sm text-[#26543b] flex items-center justify-between gap-2">
+        <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-sm sm:text-sm text-[#26543b] flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{draftSavedNotice}</span>
@@ -1135,7 +1135,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               <h2 className="text-sm font-semibold text-[#261d2e]">
                 Você tem um rascunho salvo ({`Etapa ${savedDraftPrompt.step} de 4`})
               </h2>
-              <p className="text-xs text-[#5a4e66]">
+              <p className="text-sm text-[#5a4e66]">
                 Salvo em {new Date(savedDraftPrompt.savedAt).toLocaleString('pt-BR')} ·{' '}
                 {savedDraftPrompt.title || 'Relato em andamento'}
               </p>
@@ -1154,7 +1154,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <button
               type="button"
               onClick={handleApplyDraft}
-              className="min-h-[44px] px-4 py-2 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm sm:text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               <span>Continuar rascunho</span>
@@ -1163,7 +1163,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <button
               type="button"
               onClick={handleDiscardDraft}
-              className="min-h-[44px] px-3.5 py-2 bg-white hover:bg-[#fbf2f4] text-[#5a4e66] hover:text-[#7f3347] text-xs sm:text-sm font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e6dfee]"
+              className="min-h-[44px] px-3.5 py-2 bg-white hover:bg-[#fbf2f4] text-[#5a4e66] hover:text-[#7f3347] text-sm sm:text-sm font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e6dfee]"
             >
               <Trash2 className="w-4 h-4" aria-hidden="true" />
               <span>Descartar</span>
@@ -1173,7 +1173,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
       )}
 
       {submitError && (
-        <div className="p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-xs sm:text-sm text-[#7f3347] flex items-center gap-2">
+        <div className="p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-sm sm:text-sm text-[#7f3347] flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{submitError}</span>
         </div>
@@ -1183,7 +1183,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         <form onSubmit={handleFormSubmit} className="space-y-6">
           {/* Progress Bar */}
           <div className="space-y-2">
-            <div className="grid grid-cols-4 gap-2 text-xs font-medium text-[#6b5e77]">
+            <div className="grid grid-cols-4 gap-2 text-sm font-medium text-[#4B3D57]">
               {[
                 { num: 1, label: '1. Tipo' },
                 { num: 2, label: '2. Onde aconteceu' },
@@ -1196,13 +1196,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     type="button"
                     onClick={() => setStep(st.num)}
                     className={`text-left cursor-pointer transition-colors hover:text-[#4f3461] ${
-                      step >= st.num ? 'text-[#6d4c82] font-semibold' : ''
+                      step >= st.num ? 'text-[#5B3A7E] font-semibold' : ''
                     }`}
                   >
                     {st.label}
                   </button>
                 ) : (
-                  <span key={st.num} className={step >= st.num ? 'text-[#6d4c82] font-semibold' : ''}>
+                  <span key={st.num} className={step >= st.num ? 'text-[#5B3A7E] font-semibold' : ''}>
                     {st.label}
                   </span>
                 )
@@ -1210,7 +1210,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             </div>
             <div className="w-full bg-[#efe9f4] h-2 rounded-full overflow-hidden">
               <div
-                className="bg-[#6d4c82] h-full transition-all duration-300"
+                className="bg-[#5B3A7E] h-full transition-all duration-300"
                 style={{ width: `${(step / 4) * 100}%` }}
               />
             </div>
@@ -1220,7 +1220,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <span className="block text-xs font-semibold text-[#261d2e] mb-2">
+                <span className="block text-sm font-semibold text-[#261d2e] mb-2">
                   Como você prefere contar?
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1230,15 +1230,15 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     aria-pressed={isAnonymous}
                     className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                       isAnonymous
-                        ? 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                        ? 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                         : 'bg-[#faf8fb] border-[#e6dfee] text-[#5a4e66]'
                     }`}
                   >
                     <div className="flex items-center gap-2 font-semibold text-sm text-[#261d2e]">
-                      <EyeOff className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+                      <EyeOff className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
                       <span>Sem me identificar</span>
                     </div>
-                    <p className="text-xs text-[#5a4e66] mt-1">
+                    <p className="text-sm text-[#5a4e66] mt-1">
                       Nenhum nome ou e-mail pessoal fica ligado ao seu relato. Ninguém vai saber que foi você.
                     </p>
                   </button>
@@ -1261,22 +1261,22 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     aria-pressed={!isAnonymous}
                     className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                       !isAnonymous
-                        ? 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                        ? 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                         : 'bg-[#faf8fb] border-[#e6dfee] text-[#5a4e66]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 font-semibold text-sm text-[#261d2e]">
                       <span className="flex items-center gap-2">
-                        <UserCheck className="w-4 h-4 text-[#6d4c82]" aria-hidden="true" />
+                        <UserCheck className="w-4 h-4 text-[#5B3A7E]" aria-hidden="true" />
                         <span>Com meu perfil</span>
                       </span>
                       {(!user || user.isAnonymous) && (
-                        <span className="text-[11px] font-medium bg-white text-[#4f3461] px-2 py-0.5 rounded-lg border border-[#ddd1ea]">
+                        <span className="text-sm font-medium bg-white text-[#4f3461] px-2 py-0.5 rounded-lg border border-[#ddd1ea]">
                           Pede login
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#5a4e66] mt-1">
+                    <p className="text-sm text-[#5a4e66] mt-1">
                       {user && !user.isAnonymous
                         ? `Conectada como ${user.name}. Seu nome não aparece no mapa.`
                         : 'Se preferir vincular à sua conta, abriremos o login e voltaremos direto para cá.'}
@@ -1286,7 +1286,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-[#261d2e] mb-2">
+                <span className="block text-sm font-semibold text-[#261d2e] mb-2">
                   O que você viveu? (escolha a opção mais parecida)
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -1300,14 +1300,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     aria-pressed={category === 'importunacao_sexual' || category === 'estupro'}
                     className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                       category === 'importunacao_sexual' || category === 'estupro'
-                        ? 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                        ? 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                         : 'bg-[#faf8fb] hover:bg-[#f3eef8]/50 border-[#e6dfee] text-[#493d54]'
                     }`}
                   >
-                    <span className="text-xs sm:text-sm font-semibold block text-[#261d2e]">
+                    <span className="text-sm sm:text-sm font-semibold block text-[#261d2e]">
                       Importunação sexual ou estupro
                     </span>
-                    <span className="text-xs text-[#5a4e66] block mt-1 leading-snug">
+                    <span className="text-sm text-[#5a4e66] block mt-1 leading-snug">
                       Toques sem permissão, beijos forçados ou ato sexual mediante força ou ameaça.
                     </span>
                   </button>
@@ -1355,14 +1355,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                         aria-pressed={isSelected}
                         className={`p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                            ? 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                             : 'bg-[#faf8fb] hover:bg-[#f3eef8]/50 border-[#e6dfee] text-[#493d54]'
                         }`}
                       >
-                        <span className="text-xs sm:text-sm font-semibold block text-[#261d2e]">
+                        <span className="text-sm sm:text-sm font-semibold block text-[#261d2e]">
                           {item.title}
                         </span>
-                        <span className="text-xs text-[#5a4e66] block mt-1 leading-snug">
+                        <span className="text-sm text-[#5a4e66] block mt-1 leading-snug">
                           {item.desc}
                         </span>
                       </button>
@@ -1374,7 +1374,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               {/* Sub-choice for Importunação sexual vs Estupro */}
               {(category === 'importunacao_sexual' || category === 'estupro') && (
                 <div className="p-4 bg-[#faf8fb] border border-[#e6dfee] rounded-xl space-y-2.5">
-                  <span className="block text-xs font-semibold text-[#261d2e]">
+                  <span className="block text-sm font-semibold text-[#261d2e]">
                     Qual destas duas opções se aproxima mais do que aconteceu?
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1382,14 +1382,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       type="button"
                       onClick={() => setCategory('importunacao_sexual')}
                       aria-pressed={category === 'importunacao_sexual'}
-                      className={`p-3.5 rounded-xl border text-xs transition-colors cursor-pointer text-left ${
+                      className={`p-3.5 rounded-xl border text-sm transition-colors cursor-pointer text-left ${
                         category === 'importunacao_sexual'
-                          ? 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                          ? 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                           : 'bg-white border-[#e6dfee] text-[#493d54] hover:bg-[#f3eef8]/40'
                       }`}
                     >
                       <span className="font-semibold text-[#261d2e] block">Importunação sexual</span>
-                      <span className="block text-xs text-[#5a4e66] mt-1 leading-snug">
+                      <span className="block text-sm text-[#5a4e66] mt-1 leading-snug">
                         Toques sem permissão, beijo forçado ou gestos obscenos, sem uso de violência física grave.
                       </span>
                     </button>
@@ -1398,14 +1398,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       type="button"
                       onClick={() => setCategory('estupro')}
                       aria-pressed={category === 'estupro'}
-                      className={`p-3.5 rounded-xl border text-xs transition-colors cursor-pointer text-left ${
+                      className={`p-3.5 rounded-xl border text-sm transition-colors cursor-pointer text-left ${
                         category === 'estupro'
                           ? 'bg-[#fbf2f4] border-[#b05c72] text-[#261d2e] ring-1 ring-[#b05c72]'
                           : 'bg-white border-[#e6dfee] text-[#493d54] hover:bg-[#fbf2f4]/40'
                       }`}
                     >
                       <span className="font-semibold text-[#261d2e] block">Estupro</span>
-                      <span className="block text-xs text-[#5a4e66] mt-1 leading-snug">
+                      <span className="block text-sm text-[#5a4e66] mt-1 leading-snug">
                         Ato sexual forçado com violência física, grave ameaça ou quando você não tinha condições de consentir.
                       </span>
                     </button>
@@ -1416,7 +1416,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               {/* Sub-choice for Perseguição (Presencial vs Online) */}
               {category === 'perseguicao' && (
                 <div className="p-4 bg-[#faf8fb] border border-[#e6dfee] rounded-xl space-y-2.5">
-                  <span className="block text-xs font-semibold text-[#261d2e]">
+                  <span className="block text-sm font-semibold text-[#261d2e]">
                     Essa perseguição aconteceu pessoalmente ou pela internet?
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1424,9 +1424,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       type="button"
                       onClick={() => setIsOnlineStalking(false)}
                       aria-pressed={!isOnlineStalking}
-                      className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                         !isOnlineStalking
-                          ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                          ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                           : 'bg-white border-[#e6dfee] text-[#493d54] hover:bg-[#f3eef8]'
                       }`}
                     >
@@ -1440,9 +1440,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                         setLocationType('internet');
                       }}
                       aria-pressed={isOnlineStalking}
-                      className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`min-h-[44px] px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                         isOnlineStalking
-                          ? 'bg-[#6d4c82] text-white border-[#6d4c82]'
+                          ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
                           : 'bg-white border-[#e6dfee] text-[#493d54] hover:bg-[#f3eef8]'
                       }`}
                     >
@@ -1458,10 +1458,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 renderDigitalPlatformFields()}
 
               <div>
-                <label htmlFor="report-title-input" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-title-input" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Resumo curto da situação
                 </label>
-                <p id="report-title-visibility" className="mb-1.5 text-xs text-[#5a4e66] leading-relaxed">
+                <p id="report-title-visibility" className="mb-1.5 text-sm text-[#5a4e66] leading-relaxed">
                   Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
                 </p>
                 <input
@@ -1486,7 +1486,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   type="button"
                   disabled={!title.trim()}
                   onClick={() => setStep(2)}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-5 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <span>Próximo passo</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1498,7 +1498,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {/* STEP 2 — Location & Date */}
           {step === 2 && (
             <div className="space-y-5">
-              <div className="p-4 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-xs sm:text-sm text-[#493d54] leading-relaxed">
+              <div className="p-4 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-sm sm:text-sm text-[#493d54] leading-relaxed">
                 <strong className="text-[#261d2e] block mb-1">
                   Onde aconteceu
                 </strong>
@@ -1506,7 +1506,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="report-location-type" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-location-type" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Que tipo de lugar era?
                 </label>
                 <select
@@ -1535,7 +1535,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               {isDigitalReportContext && renderDigitalPlatformFields()}
 
               <div>
-                <label htmlFor="report-city-select" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-city-select" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Cidade onde aconteceu{isDigitalReportContext ? ' (opcional)' : ''}
                 </label>
                 <select
@@ -1561,21 +1561,21 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <span className="block text-xs font-semibold text-[#261d2e]">
+                  <span className="block text-sm font-semibold text-[#261d2e]">
                     Toque no mapa onde aconteceu (opcional)
                   </span>
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={handleToggleManualCoords}
-                      className="text-xs text-[#5a4e66] hover:text-[#4f3461] underline cursor-pointer font-medium"
+                      className="text-sm text-[#5a4e66] hover:text-[#4f3461] underline cursor-pointer font-medium"
                     >
                       {showManualCoords ? 'Ocultar coordenadas' : 'Digitar coordenadas'}
                     </button>
                     <button
                       type="button"
                       onClick={handleFetchCurrentLocation}
-                      className="text-xs text-[#6d4c82] hover:text-[#4f3461] inline-flex items-center gap-1 cursor-pointer font-semibold"
+                      className="text-sm text-[#5B3A7E] hover:text-[#4f3461] inline-flex items-center gap-1 cursor-pointer font-semibold"
                     >
                       <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Estou no local agora</span>
@@ -1584,11 +1584,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 </div>
 
                 {locationPrivacyMode === 'none' ? (
-                  <p className="p-3 rounded-xl bg-[#faf8fb] border border-[#e6dfee] text-xs text-[#5a4e66] leading-relaxed">
+                  <p className="p-3 rounded-xl bg-[#faf8fb] border border-[#e6dfee] text-sm text-[#5a4e66] leading-relaxed">
                     Você escolheu deixar o relato sem ponto no mapa. Se mudar de ideia, toque em “Trocar opção” logo abaixo.
                   </p>
                 ) : !city ? (
-                  <p className="p-3 rounded-xl bg-[#faf8fb] border border-[#e6dfee] text-xs text-[#5a4e66] leading-relaxed">
+                  <p className="p-3 rounded-xl bg-[#faf8fb] border border-[#e6dfee] text-sm text-[#5a4e66] leading-relaxed">
                     Escolha a cidade acima para ver o mapa e marcar onde aconteceu.
                   </p>
                 ) : (
@@ -1598,7 +1598,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       point={pointMarked ? { lat: rawLat, lng: rawLng } : null}
                       onPick={handleMapPick}
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5a4e66]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#5a4e66]">
                       <span>
                         {pointMarked
                           ? 'Ponto marcado. Toque em outro lugar para mudar.'
@@ -1608,7 +1608,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                         <button
                           type="button"
                           onClick={() => resetPointToCityCenter(city)}
-                          className="text-xs font-semibold text-[#4f3461] hover:text-[#261d2e] underline cursor-pointer"
+                          className="text-sm font-semibold text-[#4f3461] hover:text-[#261d2e] underline cursor-pointer"
                         >
                           Tirar o ponto
                         </button>
@@ -1619,11 +1619,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="report-address-input" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-address-input" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Bairro ou ponto de referência
                 </label>
 
-                <p id="report-address-visibility" className="mb-1.5 text-xs text-[#5a4e66] leading-relaxed">
+                <p id="report-address-visibility" className="mb-1.5 text-sm text-[#5a4e66] leading-relaxed">
                   Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
                 </p>
                 <input
@@ -1642,7 +1642,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 />
 
                 {geoFeedback && (
-                  <div className="mt-2 p-3 bg-white border border-[#ddd1ea] rounded-xl text-xs text-[#4f3461] flex items-center gap-2">
+                  <div className="mt-2 p-3 bg-white border border-[#ddd1ea] rounded-xl text-sm text-[#4f3461] flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{geoFeedback}</span>
                   </div>
@@ -1650,7 +1650,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
                 {/* Privacy mode status card */}
                 <div
-                  className={`mt-2.5 p-3 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
+                  className={`mt-2.5 p-3 rounded-xl border text-sm flex flex-wrap items-center justify-between gap-2 ${
                     locationPrivacyMode === 'offset'
                       ? 'bg-[#f1f6f3] border-[#cde0d4] text-[#26543b]'
                       : locationPrivacyMode === 'none'
@@ -1673,7 +1673,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setPendingPrivacyAction('change_mode')}
-                    className="text-xs font-semibold text-[#4f3461] hover:text-[#261d2e] underline cursor-pointer shrink-0"
+                    className="text-sm font-semibold text-[#4f3461] hover:text-[#261d2e] underline cursor-pointer shrink-0"
                   >
                     {locationPrivacyMode ? 'Trocar opção' : 'Escolher agora'}
                   </button>
@@ -1681,7 +1681,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
                 {showManualCoords && (
                   <div className="mt-2.5 p-3.5 bg-[#faf8fb] border border-[#e6dfee] rounded-xl space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-sm">
                       <span className="font-semibold text-[#261d2e]">Coordenadas informadas</span>
                       <span className="text-[#5a4e66]">
                         {locationPrivacyMode === 'offset'
@@ -1695,19 +1695,19 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                         value={manualLatInput}
                         onChange={(e) => setManualLatInput(e.target.value)}
                         placeholder="Latitude (ex: -27.5954)"
-                        className="min-h-[40px] px-3 py-1.5 bg-white border border-[#e6dfee] rounded-xl text-xs text-[#261d2e]"
+                        className="min-h-[40px] px-3 py-1.5 bg-white border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                       />
                       <input
                         type="text"
                         value={manualLngInput}
                         onChange={(e) => setManualLngInput(e.target.value)}
                         placeholder="Longitude (ex: -48.5480)"
-                        className="min-h-[40px] px-3 py-1.5 bg-white border border-[#e6dfee] rounded-xl text-xs text-[#261d2e]"
+                        className="min-h-[40px] px-3 py-1.5 bg-white border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                       />
                       <button
                         type="button"
                         onClick={handleApplyManualCoords}
-                        className="min-h-[40px] px-3 py-1.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+                        className="min-h-[40px] px-3 py-1.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors cursor-pointer"
                       >
                         Aplicar
                       </button>
@@ -1717,7 +1717,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="report-period-select" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-period-select" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Horário aproximado
                 </label>
                 <select
@@ -1734,7 +1734,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="report-datetime" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-datetime" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Data e hora aproximada
                 </label>
                 <input
@@ -1787,7 +1787,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       setStep(3);
                     }
                   }}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-5 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <span>Próximo passo</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1799,15 +1799,15 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           {/* STEP 3 */}
           {step === 3 && (
             <div className="space-y-5">
-              <div className="p-3.5 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-xs text-[#493d54] leading-relaxed flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 text-[#6d4c82] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="p-3.5 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-sm text-[#493d54] leading-relaxed flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                 <span id="report-description-visibility">
                   Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
                 </span>
               </div>
 
               <div>
-                <label htmlFor="report-description" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-description" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Conte o que aconteceu, no seu tempo
                 </label>
                 <textarea
@@ -1824,7 +1824,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="report-aggressor" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-aggressor" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Sobre quem fez isso (opcional)
                 </label>
                 <input
@@ -1839,7 +1839,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="report-witnesses" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-witnesses" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Alguém viu ou havia câmeras por perto? (opcional)
                 </label>
                 <input
@@ -1854,7 +1854,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-[#261d2e] mb-2">
+                <span className="block text-sm font-semibold text-[#261d2e] mb-2">
                   Como você se sentiu em relação à sua segurança?
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1894,12 +1894,12 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                           isSelected
                             ? lvl.id === 'grave'
                               ? 'bg-[#fbf2f4] border-[#b05c72] text-[#261d2e] ring-1 ring-[#b05c72]'
-                              : 'bg-[#f3eef8] border-[#6d4c82] text-[#261d2e] ring-1 ring-[#6d4c82]'
+                              : 'bg-[#f3eef8] border-[#5B3A7E] text-[#261d2e] ring-1 ring-[#5B3A7E]'
                             : 'bg-[#faf8fb] border-[#e6dfee] text-[#493d54]'
                         }`}
                       >
                         <span className="text-sm font-semibold block">{lvl.label}</span>
-                        <span className="text-xs text-[#5a4e66] block mt-0.5">{lvl.desc}</span>
+                        <span className="text-sm text-[#5a4e66] block mt-0.5">{lvl.desc}</span>
                       </button>
                     );
                   })}
@@ -1919,7 +1919,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   type="button"
                   disabled={!description.trim()}
                   onClick={() => setStep(4)}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-5 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <span>Próximo passo</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1936,7 +1936,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Como seus dados são usados</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                   Localização escolhida:{' '}
                   <strong>
                     {locationPrivacyMode === 'none' || !city
@@ -1949,13 +1949,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   </strong>
                   .
                 </p>
-                <p className="text-xs sm:text-sm text-[#493d54] leading-relaxed">
+                <p className="text-sm sm:text-sm text-[#493d54] leading-relaxed">
                   O título, o relato, a cidade e o local aparecem para quem visita o site, para que outras mulheres possam se apoiar. Seu nome e e-mail, as informações sobre quem fez isso e as testemunhas não aparecem no mapa. O seu PIN serve para consultar, editar e apagar este relato quando quiser em <strong>Menu → Meus relatos</strong>.
                 </p>
               </div>
 
               <div>
-                <label htmlFor="report-pin-input" className="block text-xs font-semibold text-[#261d2e] mb-1">
+                <label htmlFor="report-pin-input" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   {editingReport
                     ? 'Digite o PIN deste relato para salvar as alterações'
                     : 'Escolha um PIN de 6 números para abrir este relato depois'}
@@ -1993,7 +1993,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   <p
                     id="report-pin-error"
                     role="alert"
-                    className="mt-2 p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-xs text-[#7f3347] flex items-center gap-2 leading-relaxed"
+                    className="mt-2 p-3 bg-[#fbf2f4] border border-[#e7cbd3] rounded-xl text-sm text-[#7f3347] flex items-center gap-2 leading-relaxed"
                   >
                     <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{pinError}</span>
@@ -2001,7 +2001,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 )}
               </div>
 
-              <div className="p-3.5 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-xs text-[#5a4e66] leading-relaxed">
+              <div className="p-3.5 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#5a4e66] leading-relaxed">
                 <strong className="text-[#261d2e] block mb-0.5">Bom saber</strong>
                 Este relato ajuda você a guardar informações e fortalece o mapa de segurança, mas não vai automaticamente para a polícia. Se quiser denunciar oficialmente, você pode ligar 180, 181, 190 ou usar a Delegacia Virtual.
               </div>
@@ -2014,7 +2014,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 >
                   <div className="flex items-start gap-2.5">
                     <AlertTriangle className="w-4 h-4 text-[#8a6116] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div className="space-y-1 text-xs text-[#4f3a12] leading-relaxed">
+                    <div className="space-y-1 text-sm text-[#4f3a12] leading-relaxed">
                       <p id="duplicate-report-alert-title" className="font-semibold">
                         Você já tem um relato igual neste local ({duplicateConfirmReport.id}).
                       </p>
@@ -2027,7 +2027,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setDuplicateConfirmReport(null)}
-                      className="min-h-[38px] px-3.5 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#ddd1ea] rounded-lg text-xs font-medium cursor-pointer"
+                      className="min-h-[38px] px-3.5 py-1.5 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#ddd1ea] rounded-lg text-sm font-medium cursor-pointer"
                     >
                       Cancelar
                     </button>
@@ -2037,7 +2037,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                       onClick={() => {
                         void submitReport(true);
                       }}
-                      className="min-h-[38px] px-3.5 py-1.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-50"
+                      className="min-h-[38px] px-3.5 py-1.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white rounded-lg text-sm font-semibold cursor-pointer disabled:opacity-50"
                     >
                       Enviar mesmo assim
                     </button>
@@ -2058,7 +2058,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <button
                   type="submit"
                   disabled={isEncrypting}
-                  className="min-h-[44px] px-6 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-6 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>
@@ -2080,7 +2080,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-[#26543b]">
+            <p className="text-sm font-semibold text-[#26543b]">
               {isEditMode ? 'Alterações salvas' : 'Relato salvo'}
             </p>
             <h2 className="text-2xl font-semibold text-[#261d2e] font-heading">
@@ -2089,11 +2089,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           </div>
 
           <div className="p-5 bg-[#faf8fb] border border-[#e6dfee] rounded-2xl max-w-md mx-auto space-y-2.5">
-            <p className="text-xs text-[#5a4e66]">Código do relato:</p>
+            <p className="text-sm text-[#5a4e66]">Código do relato:</p>
             <div className="text-2xl font-mono font-bold text-[#4f3461] tracking-wider bg-white py-2.5 px-4 rounded-xl border border-[#ddd1ea]">
               {submittedReport.id}
             </div>
-            <div className="flex items-center justify-center gap-1.5 text-xs text-[#5a4e66]">
+            <div className="flex items-center justify-center gap-1.5 text-sm text-[#5a4e66]">
               <span>PIN escolhido:</span>
               <strong className="text-[#261d2e] font-mono tracking-widest">
                 {showSubmittedPin
@@ -2114,10 +2114,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 )}
               </button>
             </div>
-            <p className="text-xs font-medium text-[#4f3461]">
+            <p className="text-sm font-medium text-[#4f3461]">
               Guarde o código e o PIN em um lugar seguro. Por segurança, não mostramos o PIN de novo.
             </p>
-            <p className="text-xs text-[#6b5e77]">
+            <p className="text-sm text-[#4B3D57]">
               Você também pode consultar, editar ou apagar este relato quando quiser em <strong>Mais → Meus relatos</strong>.
             </p>
           </div>
@@ -2138,7 +2138,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               <button
                 type="button"
                 onClick={() => onGoToTrack(submittedReport.id)}
-                className="min-h-[44px] px-5 py-2.5 bg-[#6d4c82] hover:bg-[#593c6b] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <FileSearch className="w-4 h-4" aria-hidden="true" />
                 <span>Acompanhar meu relato</span>

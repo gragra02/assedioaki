@@ -8,25 +8,26 @@
     --bg-rose-soft: #fbf2f4;
     --border-subtle: #e6dfee;
     --text-primary: #261d2e;
-    --text-secondary: #5a4e66;
-    --accent-plum: #6d4c82;
-    --accent-plum-hover: #593c6b;
-    --accent-rose: #b05c72;
+    --text-secondary: #4B3D57;
+    --accent-plum: #5B3A7E;
+    --accent-plum-hover: #492D66;
+    --accent-rose: #7A1F38;
   }
 
   html {
+    font-size: calc(100% * var(--fs-scale, 1.125));
     scroll-behavior: smooth;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
     background-color: #faf8fb;
     color: #261d2e;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
     text-wrap: balance;
   }
 
@@ -35,7 +36,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 3px solid #6d4c82;
+    outline: 3px solid #5B3A7E;
     outline-offset: 2px;
   }
 }

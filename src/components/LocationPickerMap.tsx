@@ -51,7 +51,7 @@ export const LocationPickerMap: React.FC<LocationPickerMapProps> = ({ center, po
         radius: 9,
         color: '#ffffff',
         weight: 3,
-        fillColor: '#6d4c82',
+        fillColor: '#5B3A7E',
         fillOpacity: 1
       }).addTo(map);
     }
