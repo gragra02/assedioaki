@@ -866,19 +866,15 @@ export default function App() {
             >
               Contato
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (user?.role === 'admin') {
-                  setIsAdminPanelOpen(true);
-                } else {
-                  setIsAuthOpen(true);
-                }
-              }}
-              className="min-h-[36px] px-2 font-medium text-[#4B3D57] hover:text-[#4f3461] cursor-pointer"
-            >
-              {user?.role === 'admin' ? 'Painel administrativo' : 'Acesso administrativo'}
-            </button>
+            {user?.role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => setIsAdminPanelOpen(true)}
+                className="min-h-[36px] px-2 font-medium text-[#4B3D57] hover:text-[#4f3461] cursor-pointer"
+              >
+                Painel administrativo
+              </button>
+            )}
           </div>
         </div>
       </footer>
