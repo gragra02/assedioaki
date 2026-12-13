@@ -484,7 +484,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         aria-label="Barra de navegação inferior"
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#e6dfee] pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-4 h-[72px] max-w-lg mx-auto px-1">
+        <div className="grid grid-cols-4 h-16 max-w-lg mx-auto px-1">
           <button
             type="button"
             onClick={() => {
@@ -498,8 +498,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'text-[#4B3D57] hover:text-[#261d2e]'
             }`}
           >
-            <MapIcon className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
-            <span className="text-base font-bold leading-none">Mapa</span>
+            <MapIcon className="w-6 h-6 shrink-0" aria-hidden="true" />
+            <span className="text-sm font-bold leading-none">Mapa</span>
           </button>
 
           <button
@@ -516,8 +516,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#4B3D57] hover:text-[#261d2e] transition-colors cursor-pointer"
           >
-            <FileText className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
-            <span className="text-base font-bold leading-none">Relatos</span>
+            <FileText className="w-6 h-6 shrink-0" aria-hidden="true" />
+            <span className="text-sm font-bold leading-none">Relatos</span>
           </button>
 
           <button
@@ -533,8 +533,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'text-[#4B3D57] hover:text-[#261d2e]'
             }`}
           >
-            <MapPin className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
-            <span className="text-base font-bold leading-none">Locais</span>
+            <MapPin className="w-6 h-6 shrink-0" aria-hidden="true" />
+            <span className="text-sm font-bold leading-none">Locais</span>
           </button>
 
           <button
@@ -549,8 +549,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             className="flex flex-col items-center justify-center gap-0.5 rounded-xl text-[#4B3D57] hover:text-[#261d2e] transition-colors cursor-pointer"
           >
-            <Menu className="w-[26px] h-[26px] shrink-0" aria-hidden="true" />
-            <span className="text-base font-bold leading-none">Mais</span>
+            <Menu className="w-6 h-6 shrink-0" aria-hidden="true" />
+            <span className="text-sm font-bold leading-none">Mais</span>
           </button>
         </div>
       </nav>

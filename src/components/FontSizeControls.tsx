@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 
 const FONT_SCALE_STORAGE_KEY = 'assedioaki_font_scale';
 const FONT_SCALE_EVENT = 'assedioaki-font-scale-change';
-const FONT_SCALES = [1, 1.125, 1.25, 1.5] as const;
+const FONT_SCALES = [0.9, 1, 1.125, 1.25] as const;
 type FontScale = (typeof FONT_SCALES)[number];
 
-const DEFAULT_SCALE: FontScale = 1.125;
+const DEFAULT_SCALE: FontScale = 1;
 
 function readStoredScale(): FontScale {
   try {
@@ -85,7 +85,7 @@ export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = fa
         aria-label="Diminuir tamanho do texto"
         aria-pressed={scale < DEFAULT_SCALE}
         title="Diminuir texto"
-        className={`w-[52px] h-[52px] rounded-xl border-2 text-base font-bold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+        className={`w-11 h-11 rounded-xl border-2 text-sm font-bold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
           scale < DEFAULT_SCALE
             ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
             : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#e6dfee]'
@@ -99,7 +99,7 @@ export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = fa
         aria-label="Tamanho padrão do texto"
         aria-pressed={scale === DEFAULT_SCALE}
         title="Tamanho padrão"
-        className={`w-[52px] h-[52px] rounded-xl border-2 text-base font-bold inline-flex items-center justify-center transition-colors cursor-pointer ${
+        className={`w-11 h-11 rounded-xl border-2 text-sm font-bold inline-flex items-center justify-center transition-colors cursor-pointer ${
           scale === DEFAULT_SCALE
             ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
             : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#e6dfee]'
@@ -114,7 +114,7 @@ export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = fa
         aria-label="Aumentar tamanho do texto"
         aria-pressed={scale > DEFAULT_SCALE}
         title="Aumentar texto"
-        className={`w-[52px] h-[52px] rounded-xl border-2 text-base font-bold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+        className={`w-11 h-11 rounded-xl border-2 text-sm font-bold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
           scale > DEFAULT_SCALE
             ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
             : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#e6dfee]'

@@ -1669,10 +1669,10 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               <p className="text-sm font-semibold text-[#5B3A7E]">
                 Mapa de segurança em Santa Catarina
               </p>
-              <h1 className="text-[34px] sm:text-5xl xl:text-[60px] leading-[1.12] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
+              <h1 className="text-3xl sm:text-4xl xl:text-[44px] leading-[1.15] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
                 Você não está sozinha
               </h1>
-              <p className="text-base sm:text-lg text-[#3E314A] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              <p className="text-base text-[#3E314A] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
                 Estamos aqui para ajudar você a encontrar orientação e apoio sem precisar se identificar. Os pontos no mapa são aproximados para proteger quem conta o que viveu, e aqui você também encontra delegacias e hospitais de SC.
               </p>
             </div>
@@ -1695,12 +1695,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           </div>
 
           {/* Primary & Secondary Actions */}
-          <div className="flex flex-col gap-3 w-full lg:w-[320px] shrink-0">
+          <div className="flex flex-col gap-2.5 w-full lg:w-[300px] shrink-0">
             {onOpenNewReport && (
               <button
                 type="button"
                 onClick={onOpenNewReport}
-                className="w-full min-h-[64px] px-6 py-3 rounded-xl border-2 border-[#5B3A7E] bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-lg inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-xs"
+                className="w-full min-h-[52px] px-5 py-2.5 rounded-xl border-2 border-[#5B3A7E] bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
               >
                 <MessageCircleHeart className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Contar o que aconteceu</span>
@@ -1711,7 +1711,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               type="button"
               onClick={() => handleLocateGPS(nearestTarget)}
               disabled={isLocating}
-              className="w-full min-h-[64px] px-6 py-3 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border-2 border-[#5B3A7E] font-semibold text-lg inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
+              className="w-full min-h-[52px] px-5 py-2.5 rounded-xl bg-white hover:bg-[#f3eef8] disabled:opacity-60 text-[#4f3461] border-2 border-[#5B3A7E] font-semibold text-base inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Locate className={`w-5 h-5 text-[#5B3A7E] shrink-0 ${isLocating ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>{isLocating ? 'Buscando sua região...' : 'Encontrar ajuda perto de mim'}</span>

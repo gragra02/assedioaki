@@ -45,9 +45,9 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Preciso de ajuda agora — abrir acesso rápido de apoio e emergência"
-        className="fixed bottom-[88px] lg:bottom-6 right-4 lg:right-6 z-40 min-h-[60px] px-5 py-3 rounded-2xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-lg shadow-md shadow-[#261d2e]/12 border-2 border-white/90 inline-flex items-center gap-2.5 transition-colors cursor-pointer"
+        className="fixed bottom-[80px] lg:bottom-6 right-4 lg:right-6 z-40 min-h-[52px] px-4 py-2.5 rounded-2xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base shadow-md shadow-[#261d2e]/12 border-2 border-white/90 inline-flex items-center gap-2 transition-colors cursor-pointer"
       >
-        <LifeBuoy className="w-6 h-6 shrink-0" aria-hidden="true" />
+        <LifeBuoy className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>Preciso de ajuda agora</span>
       </button>
 
@@ -97,14 +97,14 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                     href={channel.href}
                     target={channel.external ? '_blank' : undefined}
                     rel={channel.external ? 'noopener noreferrer' : undefined}
-                    className={`min-h-[84px] p-4 rounded-xl border-2 flex flex-col justify-between gap-1.5 transition-colors ${
+                    className={`min-h-[72px] p-3.5 rounded-xl border-2 flex flex-col justify-between gap-1 transition-colors ${
                       channel.id === 'pm-190'
                         ? 'bg-[#FDEEF2] hover:bg-[#f9dce4] border-[#9B2C4A] text-[#7A1F38]'
                         : 'bg-[#faf8fb] hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-3xl font-bold tabular-nums">
+                      <span className="text-2xl font-bold tabular-nums">
                         {channel.numberOrLabel}
                       </span>
                       {channel.external ? (
@@ -113,7 +113,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                         <PhoneCall className="w-5 h-5 opacity-80 shrink-0" aria-hidden="true" />
                       )}
                     </div>
-                    <span className="text-base font-medium">{channel.title}</span>
+                    <span className="text-sm font-medium">{channel.title}</span>
                   </a>
                 ))}
               </div>
