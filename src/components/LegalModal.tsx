@@ -342,8 +342,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <section className="space-y-2">
                 <h2 className="text-lg font-bold text-[#261d2e] font-heading">Idade</h2>
                 <p>
-                  O site é destinado a pessoas com 18 anos ou mais. Se você tem menos, fale com uma
-                  pessoa adulta de confiança, ligue 100 ou procure o Conselho Tutelar.
+                  Qualquer pessoa pode consultar as informações. Publicar relatos, comentar e criar
+                  conta é para maiores de 18 anos. Se você tem menos, fale com uma pessoa adulta de
+                  confiança, ligue 100 ou procure o Conselho Tutelar.
                 </p>
               </section>
             </>
@@ -356,8 +357,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 psicológico e não envia relatos a autoridades.
               </li>
               <li>
-                <strong className="text-[#261d2e]">Quem pode usar.</strong> Pessoas com 18 anos ou
-                mais.
+                <strong className="text-[#261d2e]">Quem pode usar.</strong> Qualquer pessoa pode
+                consultar as informações. Publicar relatos, comentar e criar conta é para maiores
+                de 18 anos.
               </li>
               <li>
                 <strong className="text-[#261d2e]">Seu relato.</strong> Conte o que você viveu ou

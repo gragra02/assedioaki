@@ -391,21 +391,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
 
             {tab === 'register' && (
-              <div>
-                <label htmlFor="auth-name" className="block text-sm font-medium text-[#261d2e] mb-1">
-                  Nome ou apelido
-                </label>
-                <div className="relative">
-                  <UserIcon className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-                  <input
-                    id="auth-name"
-                    type="text"
-                    required
-                    placeholder="Ex: Maria R."
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
-                  />
+              <div className="space-y-3">
+                <p className="text-sm font-medium text-[#4f3461] bg-[#f3eef8] border border-[#ddd1ea] rounded-xl px-3 py-2">
+                  O cadastro de conta é apenas para maiores de 18 anos.
+                </p>
+                <div>
+                  <label htmlFor="auth-name" className="block text-sm font-medium text-[#261d2e] mb-1">
+                    Nome ou apelido
+                  </label>
+                  <div className="relative">
+                    <UserIcon className="w-4 h-4 text-[#4B3D57] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                    <input
+                      id="auth-name"
+                      type="text"
+                      required
+                      placeholder="Ex: Maria R."
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="w-full min-h-[44px] pl-9 pr-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
+                    />
+                  </div>
                 </div>
               </div>
             )}

@@ -44,7 +44,9 @@ import {
   Globe,
   AtSign,
   Check,
-  FileText
+  FileText,
+  PhoneCall,
+  HeartHandshake
 } from 'lucide-react';
 
 const SOCIAL_PLATFORM_OPTIONS: Array<{ id: SocialPlatformType; label: string }> = [
@@ -93,6 +95,7 @@ interface ReportFormModalProps {
   onRequireAuth?: () => void;
   onOpenMyReports?: () => void;
   onOpenLegalDoc?: (doc: LegalDocumentType) => void;
+  onGoToLocator?: () => void;
 }
 
 export const ReportFormModal: React.FC<ReportFormModalProps> = ({
@@ -110,7 +113,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   onGoToTrack,
   onRequireAuth,
   onOpenMyReports,
-  onOpenLegalDoc
+  onOpenLegalDoc,
+  onGoToLocator
 }) => {
   const isEditMode = Boolean(editingReport);
   const [step, setStep] = useState<number>(1);
@@ -222,10 +226,14 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [duplicateConfirmReport, setDuplicateConfirmReport] = useState<Report | null>(null);
   const [consentAccepted, setConsentAccepted] = useState<boolean>(false);
+  const [ageGateStatus, setAgeGateStatus] = useState<'pending' | 'adult' | 'minor'>(() =>
+    editingReport ? 'adult' : 'pending'
+  );
 
   // Sync form state when editingReport changes or check draft for new reports
   useEffect(() => {
     if (editingReport) {
+      setAgeGateStatus('adult');
       setStep(1);
       setSubmittedReport(null);
       setShowSubmittedPin(false);
@@ -1137,6 +1145,101 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         </div>
       )}
 
+      {!isEditMode && !submittedReport && ageGateStatus === 'pending' && (
+        <div className="p-5 sm:p-6 bg-[#faf8fb] border-2 border-[#ddd1ea] rounded-2xl space-y-5">
+          <div className="flex items-start gap-3">
+            <div className="p-2.5 bg-[#f3eef8] text-[#5B3A7E] rounded-xl border border-[#ddd1ea] shrink-0">
+              <HeartHandshake className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div className="space-y-1.5">
+              <h2 className="text-xl font-bold text-[#261d2e] font-heading">
+                Você tem 18 anos ou mais?
+              </h2>
+              <p className="text-sm sm:text-base text-[#4B3D57] leading-relaxed">
+                Qualquer pessoa pode consultar o mapa, as orientações e os telefones de apoio. Para publicar um relato no site, é preciso ter 18 anos ou mais.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setAgeGateStatus('adult')}
+              className="min-h-14 px-5 py-3 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base cursor-pointer transition-colors"
+            >
+              Sim, tenho 18 anos ou mais
+            </button>
+            <button
+              type="button"
+              onClick={() => setAgeGateStatus('minor')}
+              className="min-h-14 px-5 py-3 rounded-xl bg-white hover:bg-[#f3eef8] text-[#261d2e] border-2 border-[#ddd1ea] font-semibold text-base cursor-pointer transition-colors"
+            >
+              Não, tenho menos de 18 anos
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!isEditMode && !submittedReport && ageGateStatus === 'minor' && (
+        <div className="p-5 sm:p-6 bg-[#f3eef8] border-2 border-[#ddd1ea] rounded-2xl space-y-5">
+          <div className="flex items-start gap-3">
+            <div className="p-2.5 bg-white text-[#5B3A7E] rounded-xl border border-[#ddd1ea] shrink-0">
+              <HeartHandshake className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div className="space-y-2">
+              <h2 className="text-xl font-bold text-[#261d2e] font-heading">
+                Você não está sozinha
+              </h2>
+              <p className="text-base text-[#261d2e] leading-relaxed">
+                Você não tem culpa e não precisa resolver isso sozinha. Fale com uma pessoa adulta de confiança. Ligue ou mande mensagem para o Disque 100, procure o Conselho Tutelar ou, em perigo, ligue 190.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              href="tel:100"
+              className="min-h-14 px-4 py-3 rounded-xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <PhoneCall className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span>Ligar Disque 100</span>
+            </a>
+
+            <a
+              href="tel:190"
+              className="min-h-14 px-4 py-3 rounded-xl bg-[#FDEEF2] hover:bg-[#f9dce4] border-2 border-[#9B2C4A] text-[#7A1F38] font-semibold text-base inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <PhoneCall className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span>Em perigo: ligar 190</span>
+            </a>
+
+            {onGoToLocator && (
+              <button
+                type="button"
+                onClick={onGoToLocator}
+                className="min-h-14 px-4 py-3 rounded-xl bg-white hover:bg-[#faf8fb] border-2 border-[#ddd1ea] text-[#261d2e] font-semibold text-base inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              >
+                <MapPin className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                <span>Lugares de ajuda</span>
+              </button>
+            )}
+
+            {onEmergencyExit && (
+              <button
+                type="button"
+                onClick={onEmergencyExit}
+                className="min-h-14 px-4 py-3 rounded-xl bg-white hover:bg-[#FDEEF2] border-2 border-[#9B2C4A] text-[#7A1F38] font-semibold text-base inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              >
+                <EyeOff className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>Sair rápido</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {(isEditMode || submittedReport || ageGateStatus === 'adult') && (
+        <>
       {savedDraftPrompt && !submittedReport && !isEditMode && (
         <div className="p-4 sm:p-5 bg-[#f3eef8] border border-[#ddd1ea] rounded-2xl space-y-3">
           <div className="flex items-start justify-between gap-3">
@@ -2217,6 +2320,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             fallbackReturnFocusRef={confirmationReturnFocusRef}
           />
         </div>
+      )}
+        </>
       )}
     </div>
   );

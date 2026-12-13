@@ -797,6 +797,11 @@ export default function App() {
               openInfoModal('my_reports');
             }}
             onOpenLegalDoc={setLegalDoc}
+            onGoToLocator={() => {
+              setEditingReport(null);
+              setEditingPin('');
+              navigateTo('locator');
+            }}
           />
         )}
       </main>

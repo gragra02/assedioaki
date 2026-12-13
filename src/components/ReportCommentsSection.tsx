@@ -200,10 +200,10 @@ export const ReportCommentsSection: React.FC<ReportCommentsSectionProps> = ({
         )}
 
         {/* Honest visibility guidance */}
-        <div className="flex items-start gap-2 text-sm text-[#5a4e66] pt-2 border-t border-[#efe9f4]">
-          <Globe className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-start gap-2 text-sm text-[#4B3D57] pt-2 border-t border-[#efe9f4]">
+          <Globe className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            As mensagens ficam visíveis para quem abre este ponto no mapa. Para sua proteção, não coloque nome completo, endereço ou telefone.
+            Comentários são apenas para maiores de 18 anos. As mensagens ficam visíveis para quem abre este ponto no mapa. Para sua proteção, não coloque nome completo, endereço ou telefone.
           </span>
         </div>
       </form>
