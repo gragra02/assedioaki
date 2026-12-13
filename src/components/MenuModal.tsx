@@ -13,6 +13,7 @@ import { supabase } from '../lib/supabase';
 import { decryptData } from '../lib/crypto';
 import { isOfficialAdminEmail } from '../lib/adminAuth';
 import { FontSizeControls } from './FontSizeControls';
+import { LegalDocumentType } from './LegalModal';
 import { Report, SocialPlatformType, User } from '../types';
 
 export type MenuModalSection =
@@ -38,6 +39,7 @@ interface MenuModalProps {
   onTrackReport?: (reportId: string) => void;
   onEditReport?: (report: Report, pin?: string) => void;
   onDeleteReport?: (reportId: string, pin?: string) => Promise<boolean> | boolean | void;
+  onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
 const PLATFORM_LABELS: Record<SocialPlatformType, string> = {
@@ -132,7 +134,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
   onSelectReport,
   onTrackReport,
   onEditReport,
-  onDeleteReport
+  onDeleteReport,
+  onOpenLegalDoc
 }) => {
   const [activeSection, setActiveSection] = useState<MenuModalSection>(initialSection ?? 'identify');
   const [mobileView, setMobileView] = useState<'list' | 'content'>(
@@ -535,6 +538,32 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 </button>
               );
             })}
+            {onOpenLegalDoc && (
+              <div className="pt-2 mt-1 border-t border-[#e6dfee] space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenLegalDoc('privacy')}
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] text-left text-sm md:text-[13px] font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Política de Privacidade</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0 md:hidden text-[#4B3D57]" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenLegalDoc('terms')}
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] text-left text-sm md:text-[13px] font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <FileText className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Termos de Uso</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0 md:hidden text-[#4B3D57]" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Selected Section Content Panel (own scroll) */}

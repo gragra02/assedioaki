@@ -11,6 +11,7 @@ import { SupportNetwork } from './components/SupportNetwork';
 import { SupportInstitutions } from './components/SupportInstitutions';
 import { FloatingHelpButton } from './components/FloatingHelpButton';
 import { SafeSpaceDeclarationModal } from './components/SafeSpaceDeclarationModal';
+import { LegalModal, LegalDocumentType } from './components/LegalModal';
 import { SUPPORT_CENTERS } from './lib/initialData';
 import { filterOutExampleReports, isRemovedExampleReportId } from './lib/geo';
 import {
@@ -78,6 +79,7 @@ export default function App() {
   const [isAuthOpen, setIsAuthOpen] = useState<boolean>(false);
   const [authReturnToReport, setAuthReturnToReport] = useState<boolean>(false);
   const [isAdminPanelOpen, setIsAdminPanelOpen] = useState<boolean>(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDocumentType | null>(null);
   const [isMenuModalOpen, setIsMenuModalOpen] = useState<boolean>(false);
   const [isSafeSpaceOpen, setIsSafeSpaceOpen] = useState<boolean>(() => {
     try {
@@ -599,6 +601,14 @@ export default function App() {
         onRedirectExternal={handleRedirectExternal}
       />
 
+      {/* Legal Screens (Privacy Policy & Terms of Use) — accessible without login and without losing form state */}
+      <LegalModal
+        docType={legalDoc}
+        onClose={() => setLegalDoc(null)}
+        onSwitchDoc={(doc) => setLegalDoc(doc)}
+        onQuickExit={() => setIsMasked(true)}
+      />
+
       {/* Mandatory Safe Space Declaration Modal on first session visit */}
       <SafeSpaceDeclarationModal
         isOpen={isSafeSpaceOpen}
@@ -611,6 +621,7 @@ export default function App() {
           setIsSafeSpaceOpen(false);
         }}
         onQuickExit={() => setIsMasked(true)}
+        onOpenLegalDoc={setLegalDoc}
       />
 
       {/* Optional Auth Modal */}
@@ -631,6 +642,7 @@ export default function App() {
             navigateTo('report');
           }
         }}
+        onOpenLegalDoc={setLegalDoc}
       />
 
       {/* Information & Privacy Modal */}
@@ -663,6 +675,7 @@ export default function App() {
           navigateTo('report');
         }}
         onDeleteReport={handleDeleteReport}
+        onOpenLegalDoc={setLegalDoc}
       />
 
       {/* Main Navigation */}
@@ -688,6 +701,7 @@ export default function App() {
           }
         }}
         onOpenMenuSection={(sec) => openInfoModal(sec)}
+        onOpenLegalDoc={setLegalDoc}
       />
 
       {/* Main Container Content */}
@@ -782,6 +796,7 @@ export default function App() {
               setEditingPin('');
               openInfoModal('my_reports');
             }}
+            onOpenLegalDoc={setLegalDoc}
           />
         )}
       </main>
@@ -865,6 +880,20 @@ export default function App() {
               className="min-h-[36px] px-2 font-medium text-[#4f3461] hover:text-[#261d2e] cursor-pointer"
             >
               Contato
+            </button>
+            <button
+              type="button"
+              onClick={() => setLegalDoc('privacy')}
+              className="min-h-[36px] px-2 font-medium text-[#4f3461] hover:text-[#261d2e] cursor-pointer"
+            >
+              Política de Privacidade
+            </button>
+            <button
+              type="button"
+              onClick={() => setLegalDoc('terms')}
+              className="min-h-[36px] px-2 font-medium text-[#4f3461] hover:text-[#261d2e] cursor-pointer"
+            >
+              Termos de Uso
             </button>
             {user?.role === 'admin' && (
               <button

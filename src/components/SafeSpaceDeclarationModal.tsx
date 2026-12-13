@@ -1,17 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShieldAlert, CheckCircle2, Lock, EyeOff, UserCheck } from 'lucide-react';
 import appLogo from '../assets/logo.jpg';
+import { LegalDocumentType } from './LegalModal';
 
 interface SafeSpaceDeclarationModalProps {
   isOpen: boolean;
   onAccept: () => void;
   onQuickExit?: () => void;
+  onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
 export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps> = ({
   isOpen,
   onAccept,
-  onQuickExit
+  onQuickExit,
+  onOpenLegalDoc
 }) => {
   const [agreed, setAgreed] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -100,6 +103,25 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
             </p>
           </div>
         </div>
+
+        {onOpenLegalDoc && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            <button
+              type="button"
+              onClick={() => onOpenLegalDoc('privacy')}
+              className="min-h-[36px] font-semibold text-[#5B3A7E] underline hover:text-[#492D66] cursor-pointer"
+            >
+              Política de Privacidade
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegalDoc('terms')}
+              className="min-h-[36px] font-semibold text-[#5B3A7E] underline hover:text-[#492D66] cursor-pointer"
+            >
+              Termos de Uso
+            </button>
+          </div>
+        )}
 
         {/* Checkbox agreement */}
         <label className="flex items-start gap-3 p-3.5 bg-[#faf8fb] hover:bg-[#f3eef8]/60 border border-[#e6dfee] rounded-xl cursor-pointer transition-colors">

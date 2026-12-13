@@ -21,6 +21,7 @@ import {
   PostReportNoticeModal,
   shouldOpenPostReportNotice
 } from './PostReportNoticeModal';
+import { LegalDocumentType } from './LegalModal';
 import {
   Shield,
   ShieldCheck,
@@ -91,6 +92,7 @@ interface ReportFormModalProps {
   onGoToTrack?: (reportId: string) => void;
   onRequireAuth?: () => void;
   onOpenMyReports?: () => void;
+  onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
 export const ReportFormModal: React.FC<ReportFormModalProps> = ({
@@ -107,7 +109,8 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   onEmergencyExit,
   onGoToTrack,
   onRequireAuth,
-  onOpenMyReports
+  onOpenMyReports,
+  onOpenLegalDoc
 }) => {
   const isEditMode = Boolean(editingReport);
   const [step, setStep] = useState<number>(1);
@@ -218,6 +221,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const [geoFeedback, setGeoFeedback] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [duplicateConfirmReport, setDuplicateConfirmReport] = useState<Report | null>(null);
+  const [consentAccepted, setConsentAccepted] = useState<boolean>(false);
 
   // Sync form state when editingReport changes or check draft for new reports
   useEffect(() => {
@@ -716,6 +720,11 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const submitReport = async (bypassDuplicateCheck = false) => {
     setSubmitError(null);
     setPinError(null);
+
+    if (!consentAccepted) {
+      setSubmitError('Marque a caixa de consentimento antes de enviar o relato.');
+      return;
+    }
 
     if (!editingReport) {
       const newPinValidationError = validateNewReportPin(secretPin);
@@ -2045,6 +2054,53 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 </div>
               )}
 
+              <label className="flex items-start gap-3 p-3.5 bg-[#faf8fb] hover:bg-[#f3eef8]/60 border-2 border-[#ddd1ea] rounded-xl cursor-pointer transition-colors">
+                <input
+                  type="checkbox"
+                  checked={consentAccepted}
+                  onChange={(e) => setConsentAccepted(e.target.checked)}
+                  required
+                  className="mt-1 w-4 h-4 accent-[#5B3A7E] rounded shrink-0"
+                />
+                <span className="text-sm text-[#261d2e] leading-relaxed select-none">
+                  Tenho 18 anos ou mais e autorizo o AssédioAki a tratar as informações deste
+                  relato, inclusive dados sensíveis. Sei que o título, a descrição, a cidade e o
+                  local ficam visíveis para quem visita o site. Li a{' '}
+                  {onOpenLegalDoc ? (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onOpenLegalDoc('privacy');
+                      }}
+                      className="font-semibold text-[#5B3A7E] underline hover:text-[#492D66] cursor-pointer"
+                    >
+                      Política de Privacidade
+                    </button>
+                  ) : (
+                    <strong>Política de Privacidade</strong>
+                  )}{' '}
+                  e os{' '}
+                  {onOpenLegalDoc ? (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onOpenLegalDoc('terms');
+                      }}
+                      className="font-semibold text-[#5B3A7E] underline hover:text-[#492D66] cursor-pointer"
+                    >
+                      Termos de Uso
+                    </button>
+                  ) : (
+                    <strong>Termos de Uso</strong>
+                  )}
+                  .
+                </span>
+              </label>
+
               <div className="flex justify-between pt-2">
                 <button
                   type="button"
@@ -2057,7 +2113,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
 
                 <button
                   type="submit"
-                  disabled={isEncrypting}
+                  disabled={isEncrypting || !consentAccepted}
                   className="min-h-[44px] px-6 py-2.5 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />

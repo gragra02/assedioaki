@@ -25,6 +25,7 @@ import { hasReportDraft } from '../lib/draftStorage';
 import { User } from '../types';
 import { MenuModalSection } from './MenuModal';
 import { FontSizeControls } from './FontSizeControls';
+import { LegalDocumentType } from './LegalModal';
 
 export type AppSection =
   | 'report'
@@ -45,6 +46,7 @@ interface NavbarProps {
   onOpenAdminPanel?: () => void;
   onLogout?: () => void;
   onOpenMenuSection?: (section: MenuModalSection) => void;
+  onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
 const CENTER_TABS: Array<{
@@ -81,7 +83,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAuth,
   onOpenAdminPanel,
   onLogout,
-  onOpenMenuSection
+  onOpenMenuSection,
+  onOpenLegalDoc
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSubMenuOpen, setMobileSubMenuOpen] = useState(false);
@@ -203,6 +206,34 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </button>
                     );
                   })}
+                  {onOpenLegalDoc && (
+                    <div className="pt-1 mt-1 border-t border-[#efe9f4] space-y-0.5">
+                      <button
+                        role="menuitem"
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          onOpenLegalDoc('privacy');
+                        }}
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl text-left text-sm text-[#493857] hover:bg-[#f5f0fa] hover:text-[#261d2e] font-medium flex items-center gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                        <span>Política de Privacidade</span>
+                      </button>
+                      <button
+                        role="menuitem"
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          onOpenLegalDoc('terms');
+                        }}
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl text-left text-sm text-[#493857] hover:bg-[#f5f0fa] hover:text-[#261d2e] font-medium flex items-center gap-2.5 transition-colors cursor-pointer"
+                      >
+                        <FileText className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                        <span>Termos de Uso</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -410,6 +441,34 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </button>
                     );
                   })}
+                  {onOpenLegalDoc && (
+                    <div className="pt-1 mt-1 border-t border-[#efe9f4] space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setMobileSubMenuOpen(false);
+                          onOpenLegalDoc('privacy');
+                        }}
+                        className="w-full min-h-[42px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[#493857] hover:text-[#261d2e] hover:bg-[#f5f0fa] transition-colors text-left cursor-pointer"
+                      >
+                        <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                        <span>Política de Privacidade</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setMobileSubMenuOpen(false);
+                          onOpenLegalDoc('terms');
+                        }}
+                        className="w-full min-h-[42px] flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[#493857] hover:text-[#261d2e] hover:bg-[#f5f0fa] transition-colors text-left cursor-pointer"
+                      >
+                        <FileText className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                        <span>Termos de Uso</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

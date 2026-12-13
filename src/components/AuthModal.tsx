@@ -9,6 +9,7 @@ import {
 } from '../lib/adminAuth';
 import { addAccessLog } from '../lib/accessLogs';
 import { supabase, isGoogleOAuthEnabled } from '../lib/supabase';
+import { LegalDocumentType } from './LegalModal';
 
 declare global {
   interface Window {
@@ -60,13 +61,15 @@ interface AuthModalProps {
   requireIdentified?: boolean;
   onClose: () => void;
   onLoginSuccess: (user: User) => void;
+  onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   requireIdentified = false,
   onClose,
-  onLoginSuccess
+  onLoginSuccess,
+  onOpenLegalDoc
 }) => {
   const [tab, setTab] = useState<'login' | 'register' | 'anonymous'>('login');
   const [email, setEmail] = useState('');
@@ -462,7 +465,41 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onChange={(e) => setDeclarationChecked(e.target.checked)}
                     className="w-4 h-4 accent-[#5B3A7E] rounded"
                   />
-                  <span>Concordo com as diretrizes de uso seguro.</span>
+                  <span>
+                    Li e aceito os{' '}
+                    {onOpenLegalDoc ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onOpenLegalDoc('terms');
+                        }}
+                        className="font-semibold text-[#5B3A7E] underline hover:text-[#492D66] cursor-pointer"
+                      >
+                        Termos de Uso
+                      </button>
+                    ) : (
+                      <strong>Termos de Uso</strong>
+                    )}{' '}
+                    e a{' '}
+                    {onOpenLegalDoc ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onOpenLegalDoc('privacy');
+                        }}
+                        className="font-semibold text-[#5B3A7E] underline hover:text-[#492D66] cursor-pointer"
+                      >
+                        Política de Privacidade
+                      </button>
+                    ) : (
+                      <strong>Política de Privacidade</strong>
+                    )}
+                    .
+                  </span>
                 </label>
               </div>
             )}
