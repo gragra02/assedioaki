@@ -105,6 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     : 'Contar o que aconteceu';
 
   return (
+    <>
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#e6dfee]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         {/* Left: Brand Logo + Title + Subtitle */}
@@ -479,6 +480,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       )}
 
+    </header>
+
       {/* Fixed Mobile Bottom Navigation Bar (<1024px) */}
       <nav
         aria-label="Barra de navegação inferior"
@@ -554,6 +557,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
       </nav>
-    </header>
+    </>
   );
 };
