@@ -45,10 +45,11 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Preciso de ajuda agora — abrir acesso rápido de apoio e emergência"
-        className="fixed bottom-[80px] lg:bottom-6 right-4 lg:right-6 z-40 min-h-[52px] px-4 py-2.5 rounded-2xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base shadow-md shadow-[#261d2e]/12 border-2 border-white/90 inline-flex items-center gap-2 transition-colors cursor-pointer"
+        className="fixed bottom-[76px] lg:bottom-6 right-3 sm:right-4 lg:right-6 z-40 min-h-[48px] sm:min-h-[52px] px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm sm:text-base shadow-md shadow-[#261d2e]/12 border-2 border-white/90 inline-flex items-center gap-2 transition-colors cursor-pointer"
       >
         <LifeBuoy className="w-5 h-5 shrink-0" aria-hidden="true" />
-        <span>Preciso de ajuda agora</span>
+        <span className="sm:hidden">Ajuda agora</span>
+        <span className="hidden sm:inline">Preciso de ajuda agora</span>
       </button>
 
       {isOpen && (

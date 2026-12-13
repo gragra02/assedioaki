@@ -41,14 +41,14 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
         className="bg-white border border-[#e6dfee] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-5 relative my-auto outline-none"
       >
         {/* Header Icon, Title & Direct Quick Exit */}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
             <img 
               src={appLogo} 
               alt="Logo Assédio Aki" 
               className="w-12 h-12 rounded-full object-cover border border-[#e6dfee] shrink-0"
             />
-            <div>
+            <div className="min-w-0">
               <span className="text-sm font-semibold text-[#5B3A7E]">Um lugar de cuidado</span>
               <h2 id="safespace-modal-title" className="text-xl font-semibold text-[#261d2e] font-heading">Que bom ter você aqui</h2>
             </div>
@@ -59,7 +59,7 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
               type="button"
               onClick={onQuickExit}
               title="Disfarçar esta tela imediatamente"
-              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#fbf2f4] hover:bg-[#f4e2e7] border border-[#e7cbd3] text-[#7f3347] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+              className="self-end sm:self-auto min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-xl bg-[#fbf2f4] hover:bg-[#f4e2e7] border border-[#e7cbd3] text-[#7f3347] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
             >
               <EyeOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Sair rápido</span>

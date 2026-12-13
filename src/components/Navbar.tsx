@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#e6dfee]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 xl:px-8 flex flex-wrap items-center justify-between gap-x-2 sm:gap-x-3 gap-y-1">
         {/* Left: Brand Logo + Title + Subtitle */}
         <button
           type="button"
@@ -210,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right: "Contar o que aconteceu" (only filled button) + "Entrar"/Account (≥1024px) + "Sair rápido" (always visible) + Hamburger (<1024px) */}
-        <div className="order-2 flex items-center flex-wrap gap-2 py-2 shrink-0">
+        <div className="order-2 flex items-center flex-wrap gap-1.5 sm:gap-2 py-2 shrink-0">
           {/* Reading Size Controls (A- / A / A+) on desktop */}
           <div className="hidden lg:flex items-center">
             <FontSizeControls />
@@ -226,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-current={isReportActive ? 'page' : undefined}
             aria-label="Contar o que aconteceu"
             title={reportTooltip}
-            className={`relative min-h-[52px] px-3 sm:px-4 py-2 rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+            className={`relative min-h-[48px] sm:min-h-[52px] px-2.5 sm:px-4 py-2 rounded-xl text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
               isReportActive
                 ? 'bg-[#7A1F38] ring-2 ring-[#e3c5ce]'
                 : 'bg-[#a44d63] hover:bg-[#7A1F38]'
@@ -318,7 +318,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onQuickExit}
             title="Disfarçar esta tela imediatamente (tecla ESC)"
             aria-label="Sair rápido e disfarçar tela (ESC)"
-            className="min-h-[52px] px-3 py-2 rounded-xl bg-white hover:bg-[#FDEEF2] border-2 border-[#9B2C4A] text-[#7A1F38] text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0"
+            className="min-h-[48px] sm:min-h-[52px] px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-[#FDEEF2] border-2 border-[#9B2C4A] text-[#7A1F38] text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer shrink-0"
           >
             <EyeOff className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>Sair rápido</span>
@@ -333,7 +333,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-            className="lg:hidden min-h-[52px] min-w-[52px] p-2 text-[#493857] hover:text-[#261d2e] bg-white hover:bg-[#f5f0fa] rounded-xl border-2 border-[#e6dfee] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="lg:hidden min-h-[48px] min-w-[48px] sm:min-h-[52px] sm:min-w-[52px] p-2 text-[#493857] hover:text-[#261d2e] bg-white hover:bg-[#f5f0fa] rounded-xl border-2 border-[#e6dfee] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
