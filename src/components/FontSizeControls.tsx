@@ -88,7 +88,7 @@ export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = fa
         className={`w-11 h-11 rounded-xl border-2 text-sm font-bold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
           scale < DEFAULT_SCALE
             ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
-            : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#e6dfee]'
+            : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#c9bcd8]'
         }`}
       >
         A−
@@ -102,7 +102,7 @@ export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = fa
         className={`w-11 h-11 rounded-xl border-2 text-sm font-bold inline-flex items-center justify-center transition-colors cursor-pointer ${
           scale === DEFAULT_SCALE
             ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
-            : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#e6dfee]'
+            : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#c9bcd8]'
         }`}
       >
         A
@@ -117,7 +117,7 @@ export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = fa
         className={`w-11 h-11 rounded-xl border-2 text-sm font-bold inline-flex items-center justify-center transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
           scale > DEFAULT_SCALE
             ? 'bg-[#5B3A7E] text-white border-[#5B3A7E]'
-            : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#e6dfee]'
+            : 'bg-white hover:bg-[#f5f0fa] text-[#261d2e] border-[#c9bcd8]'
         }`}
       >
         A+

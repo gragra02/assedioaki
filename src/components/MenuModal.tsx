@@ -516,7 +516,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   aria-controls={`menu-modal-panel-${item.id}`}
                   onClick={() => selectSection(item.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`w-full min-h-[48px] md:min-h-[42px] px-3.5 py-2.5 md:py-2 rounded-xl border text-left text-sm md:text-[13px] flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
+                  className={`w-full min-h-[48px] md:min-h-[42px] px-3.5 py-2.5 md:py-2 rounded-xl border text-left text-sm flex items-center justify-between gap-2.5 transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#5B3A7E] border-[#5B3A7E] text-white font-semibold'
                       : 'bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] font-medium'
@@ -543,7 +543,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegalDoc('privacy')}
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] text-left text-sm md:text-[13px] font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] text-left text-sm font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
@@ -554,7 +554,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenLegalDoc('terms')}
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] text-left text-sm md:text-[13px] font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border bg-white hover:bg-[#f3eef8] border-[#e6dfee] text-[#261d2e] text-left text-sm font-medium flex items-center justify-between gap-2.5 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <FileText className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />

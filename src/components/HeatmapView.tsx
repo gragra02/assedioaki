@@ -815,18 +815,18 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
 
       const popupContainer = document.createElement('div');
       popupContainer.style.cssText =
-        "font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: #261d2e; padding: 4px 2px; min-width: 240px;";
+        "font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.5; color: #261d2e; padding: 4px 2px; min-width: 240px;";
       popupContainer.innerHTML = `
         <div style="margin-bottom: 6px; border-bottom: 1px solid #efe9f4; padding-bottom: 5px;">
-          <span style="color: #5a4e66; font-weight: 600; font-size: 14px;">O que aconteceu</span><br/>
-          <strong style="color: #4f3461; font-size: 13px; font-weight: 700;">${tipoViolencia}</strong>
+          <span style="color: #5a4e66; font-weight: 600; font-size: 0.875rem;">O que aconteceu</span><br/>
+          <strong style="color: #4f3461; font-size: 0.875rem; font-weight: 700;">${tipoViolencia}</strong>
         </div>
         <div style="margin-bottom: 6px;">
-          <span style="color: #5a4e66; font-weight: 600; font-size: 14px;">Onde foi (aproximado)</span><br/>
+          <span style="color: #5a4e66; font-weight: 600; font-size: 0.875rem;">Onde foi (aproximado)</span><br/>
           <strong style="color: #261d2e; font-weight: 600;">${joinPlaceParts(tipoLocal, reportCity)}</strong>
         </div>
         <div style="margin-bottom: 8px;">
-          <span style="color: #5a4e66; font-weight: 600; font-size: 14px;">Quando foi</span><br/>
+          <span style="color: #5a4e66; font-weight: 600; font-size: 0.875rem;">Quando foi</span><br/>
           <strong style="color: #261d2e; font-weight: 600;">${dataHora}</strong>
         </div>
       `;
@@ -838,7 +838,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       detailsButton.type = 'button';
       detailsButton.textContent = 'Ver detalhes →';
       detailsButton.style.cssText =
-        'width: 100%; background: #5B3A7E; color: #ffffff; font-weight: 600; font-size: 12px; padding: 7px 12px; border-radius: 10px; border: none; cursor: pointer; text-align: center; display: block;';
+        'width: 100%; background: #5B3A7E; color: #ffffff; font-weight: 600; font-size: 0.875rem; padding: 7px 12px; border-radius: 10px; border: none; cursor: pointer; text-align: center; display: block;';
       detailsButton.addEventListener('click', () => {
         openReportDetailsAndScroll(report.id);
       });
@@ -873,11 +873,11 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         const safeCity = escapeHtml(report.city);
 
         marker.bindTooltip(
-          `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${safeTitle}</div>
-           <div style="font-size: 14px; color: #5a4e66; margin-top: 2px;">
+          `<div style="font-weight: 700; font-size: 0.875rem; color: #261d2e;">${safeTitle}</div>
+           <div style="font-size: 0.875rem; color: #5a4e66; margin-top: 2px;">
              <span style="font-weight: 700; color: ${color};">● 1 relato</span> · ${categoryLabel} · ${formatRiskLabel(report.riskLevel)}
            </div>
-           <div style="font-size: 14px; color: #4B3D57; margin-top: 2px;">${joinPlaceParts(safeAddress, safeCity)}</div>`,
+           <div style="font-size: 0.875rem; color: #4B3D57; margin-top: 2px;">${joinPlaceParts(safeAddress, safeCity)}</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
       } else {
@@ -885,12 +885,12 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         const safeClusterCity = escapeHtml(cluster.city);
 
         marker.bindTooltip(
-          `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${cluster.count} relatos nesta área aproximada</div>
-           <div style="font-size: 14px; color: ${color}; font-weight: 600; margin-top: 2px;">
+          `<div style="font-weight: 700; font-size: 0.875rem; color: #261d2e;">${cluster.count} relatos nesta área aproximada</div>
+           <div style="font-size: 0.875rem; color: ${color}; font-weight: 600; margin-top: 2px;">
              Nível mais alto: ${formatRiskLabel(cluster.highestRisk)}
            </div>
-           <div style="font-size: 14px; color: #4B3D57; margin-top: 2px;">${joinPlaceParts(safeClusterAddress, safeClusterCity)}</div>
-           <div style="font-size: 14px; color: #5B3A7E; font-weight: 600; margin-top: 4px;">Toque para ver os ${cluster.count} relatos</div>`,
+           <div style="font-size: 0.875rem; color: #4B3D57; margin-top: 2px;">${joinPlaceParts(safeClusterAddress, safeClusterCity)}</div>
+           <div style="font-size: 0.875rem; color: #5B3A7E; font-weight: 600; margin-top: 4px;">Toque para ver os ${cluster.count} relatos</div>`,
           { direction: 'top', offset: [0, -size / 2] }
         );
       }
@@ -962,8 +962,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
         const safeCenterState = escapeHtml(center.state);
 
         supportMarker.bindTooltip(`
-          <div style="font-weight: 600; font-size: 11.5px; color: #261d2e;">${safeCenterName}</div>
-          <div style="font-size: 14px; color: #5a4e66;">${safeCenterCity} (${safeCenterState})</div>
+          <div style="font-weight: 600; font-size: 0.875rem; color: #261d2e;">${safeCenterName}</div>
+          <div style="font-size: 0.875rem; color: #5a4e66;">${safeCenterCity} (${safeCenterState})</div>
         `, { direction: 'top', offset: [0, -12] });
 
         layerGroup.addLayer(supportMarker);
@@ -1001,7 +1001,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 0.875rem;
             box-shadow: 0 3px 10px rgba(109, 76, 130, 0.35);
           ">📍</div>
         </div>
@@ -1020,8 +1020,8 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       });
 
       userMarker.bindTooltip(`
-        <div style="font-weight: 600; font-size: 14px; color: #4f3461;">Ponto de referência</div>
-        <div style="font-size: 10px; color: #5a4e66;">${userLocation.source === 'gps' ? 'Sua localização atual' : 'Ponto marcado no mapa'}</div>
+        <div style="font-weight: 600; font-size: 0.875rem; color: #4f3461;">Ponto de referência</div>
+        <div style="font-size: 0.875rem; color: #5a4e66;">${userLocation.source === 'gps' ? 'Sua localização atual' : 'Ponto marcado no mapa'}</div>
       `, { direction: 'top', offset: [0, -14] });
 
       group.addLayer(userMarker);
@@ -1141,7 +1141,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 14px;
+          font-size: 0.875rem;
           font-weight: 700;
           cursor: pointer;
         " title="Ocorrência próxima (ponto aproximado)">●</div>
@@ -1174,11 +1174,11 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
       const safeDateLabel = escapeHtml(dateLabel);
 
       marker.bindTooltip(
-        `<div style="font-weight: 700; font-size: 12px; color: #261d2e;">${categoryLabel}</div>
-         <div style="font-size: 14px; color: #4f3461; font-weight: 600; margin-top: 2px;">
+        `<div style="font-weight: 700; font-size: 0.875rem; color: #261d2e;">${categoryLabel}</div>
+         <div style="font-size: 0.875rem; color: #4f3461; font-weight: 600; margin-top: 2px;">
            ${distText ? `Aprox. ${distText} · ` : ''}${safeNearbyCity} (${safeDateLabel})
          </div>
-         <div style="font-size: 10px; color: #5a4e66; margin-top: 2px;">Ponto aproximado para proteger quem relatou</div>`,
+         <div style="font-size: 0.875rem; color: #5a4e66; margin-top: 2px;">Ponto aproximado para proteger quem relatou</div>`,
         { direction: 'top', offset: [0, -14] }
       );
 
@@ -1669,7 +1669,7 @@ export const HeatmapView: React.FC<HeatmapViewProps> = ({
               <p className="text-sm font-semibold text-[#5B3A7E]">
                 Mapa de segurança em Santa Catarina
               </p>
-              <h1 className="text-3xl sm:text-4xl xl:text-[44px] leading-[1.15] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
+              <h1 className="text-3xl sm:text-4xl xl:text-[2.75rem] leading-[1.15] font-bold font-heading tracking-tight bg-gradient-to-r from-[#4A2566] via-[#5B3A7E] to-[#7A1F38] bg-clip-text text-transparent pb-0.5">
                 Você não está sozinha
               </h1>
               <p className="text-base text-[#3E314A] max-w-2xl mx-auto lg:mx-0 leading-relaxed">

@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => onSelectSection(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative min-h-[44px] px-2.5 min-[1440px]:px-3.5 py-2 rounded-lg text-[13px] min-[1440px]:text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer ${
+                className={`relative min-h-[44px] px-2.5 min-[1440px]:px-3.5 py-2 rounded-lg text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-[#f5f0fa] text-[#261d2e] font-semibold after:content-[""] after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2.5px] after:rounded-full after:bg-[#5B3A7E]'
                     : 'text-[#493857] hover:text-[#261d2e] hover:bg-[#f7f4fb] font-medium'
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-expanded={menuOpen}
                 aria-haspopup="menu"
                 title="Abrir Mais opções e informações"
-                className={`relative min-h-[44px] px-2.5 min-[1440px]:px-3.5 py-2 rounded-lg text-[13px] min-[1440px]:text-sm inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors cursor-pointer ${
+                className={`relative min-h-[44px] px-2.5 min-[1440px]:px-3.5 py-2 rounded-lg text-sm inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors cursor-pointer ${
                   menuOpen
                     ? 'bg-[#f5f0fa] text-[#261d2e] font-semibold after:content-[""] after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2.5px] after:rounded-full after:bg-[#5B3A7E]'
                     : 'text-[#493857] hover:text-[#261d2e] hover:bg-[#f7f4fb] font-medium'
@@ -284,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={onOpenAuth}
                   aria-label="Entrar na conta"
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#f7f4fb] border border-[#e6dfee] text-[#493857] hover:text-[#261d2e] text-[13px] min-[1440px]:text-sm font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#f7f4fb] border border-[#e6dfee] text-[#493857] hover:text-[#261d2e] text-sm font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   <LogIn className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                   <span>Entrar</span>
@@ -297,7 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={onOpenAdminPanel}
                     aria-label="Abrir painel administrativo"
-                    className="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#f5f0fa] border border-[#ddd1ea] text-[#493857] text-[13px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#f5f0fa] border border-[#ddd1ea] text-[#493857] text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer"
                   >
                     <ShieldCheck className="w-4 h-4 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                     <span>Admin</span>
@@ -321,7 +321,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={onOpenAuth}
                   title={user.name}
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#f7f4fb] border border-[#e6dfee] text-[#493857] text-[13px] font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer max-w-[132px]"
+                  className="min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#f7f4fb] border border-[#e6dfee] text-[#493857] text-sm font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer max-w-[132px]"
                 >
                   <UserIcon className="w-3.5 h-3.5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
                   <span className="truncate">
@@ -372,6 +372,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Menu className="w-5 h-5" aria-hidden="true" />
             )}
           </button>
+        </div>
+      </div>
+
+      {/* Always-visible Reading Size Strip (<1024px) */}
+      <div className="lg:hidden border-t border-[#efe9f4] bg-[#faf8fb]/90 px-3 sm:px-6 py-1.5">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-[#261d2e]">Tamanho do texto</span>
+          <FontSizeControls compact />
         </div>
       </div>
 
