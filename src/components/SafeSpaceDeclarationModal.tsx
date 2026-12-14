@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ShieldAlert, CheckCircle2, Lock, EyeOff, UserCheck } from 'lucide-react';
 import appLogo from '../assets/logo.jpg';
 import { LegalDocumentType } from './LegalModal';
-import { FontSizeControls } from './FontSizeControls';
 
 interface SafeSpaceDeclarationModalProps {
   isOpen: boolean;
@@ -44,12 +43,6 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
         tabIndex={-1}
         className="bg-white border border-[#e6dfee] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-5 relative my-auto outline-none"
       >
-        {/* Reading Size Controls at the top of Welcome Modal */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#efe9f4]">
-          <span className="text-sm font-semibold text-[#261d2e]">Tamanho do texto</span>
-          <FontSizeControls compact />
-        </div>
-
         {/* Header Icon, Title & Direct Quick Exit */}
         <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">

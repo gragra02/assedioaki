@@ -24,7 +24,6 @@ import appLogo from '../assets/logo.jpg';
 import { hasReportDraft } from '../lib/draftStorage';
 import { User } from '../types';
 import { MenuModalSection } from './MenuModal';
-import { FontSizeControls } from './FontSizeControls';
 import { LegalDocumentType } from './LegalModal';
 
 export type AppSection =
@@ -242,11 +241,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right: "Contar o que aconteceu" (only filled button) + "Entrar"/Account (≥1024px) + "Sair rápido" (always visible) + Hamburger (<1024px) */}
         <div className="order-2 flex items-center flex-wrap gap-1.5 sm:gap-2 py-2 shrink-0">
-          {/* Reading Size Controls (A- / A / A+) on desktop */}
-          <div className="hidden lg:flex items-center">
-            <FontSizeControls />
-          </div>
-
           {/* 1. Primary Action: ONLY filled button in the top bar (soft burnt rose) */}
           <button
             type="button"
@@ -375,14 +369,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Always-visible Reading Size Strip (<1024px) */}
-      <div className="lg:hidden border-t border-[#efe9f4] bg-[#faf8fb]/90 px-3 sm:px-6 py-1.5">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-semibold text-[#261d2e]">Tamanho do texto</span>
-          <FontSizeControls compact />
-        </div>
-      </div>
-
       {/* Mobile & Tablet Drawer (<1024px): Tabs + "Mais" + "Entrar"/Account (no duplicated Quick Exit or Report button) */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-[#e6dfee] px-4 py-3 space-y-1.5 shadow-md shadow-[#261d2e]/5">
@@ -426,11 +412,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
 
               {mobileSubMenuOpen && (
-                <div className="pl-2 pr-1 pt-1 space-y-2">
-                  <div className="flex items-center justify-between gap-2 px-3 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl">
-                    <span className="text-sm font-semibold text-[#261d2e]">Tamanho do texto</span>
-                    <FontSizeControls compact />
-                  </div>
+                <div className="pl-2 pr-1 pt-1 space-y-1">
                   {MENU_SUBITEMS.map((sub) => {
                     const SubIcon = sub.icon;
                     return (

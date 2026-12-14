@@ -31,6 +31,10 @@ function applyRootFontScale(scale: FontScale) {
   }
 }
 
+export function resetFontScale(): void {
+  applyRootFontScale(DEFAULT_SCALE);
+}
+
 export const FontSizeControls: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
   const [scale, setScale] = useState<FontScale>(() => readStoredScale());
 

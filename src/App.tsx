@@ -10,10 +10,12 @@ import { AdminPanelModal } from './components/AdminPanelModal';
 import { SupportNetwork } from './components/SupportNetwork';
 import { SupportInstitutions } from './components/SupportInstitutions';
 import { FloatingHelpButton } from './components/FloatingHelpButton';
+import { AccessibilityButton } from './components/AccessibilityButton';
 import { SafeSpaceDeclarationModal } from './components/SafeSpaceDeclarationModal';
 import { LegalModal, LegalDocumentType } from './components/LegalModal';
 import { SUPPORT_CENTERS } from './lib/initialData';
 import { filterOutExampleReports, isRemovedExampleReportId } from './lib/geo';
+import { purgeExpiredOrLegacyPersistentDraft } from './lib/draftStorage';
 import {
   Report,
   User,
@@ -80,6 +82,10 @@ export default function App() {
   const [authReturnToReport, setAuthReturnToReport] = useState<boolean>(false);
   const [isAdminPanelOpen, setIsAdminPanelOpen] = useState<boolean>(false);
   const [legalDoc, setLegalDoc] = useState<LegalDocumentType | null>(null);
+
+  useEffect(() => {
+    purgeExpiredOrLegacyPersistentDraft();
+  }, []);
   const [isMenuModalOpen, setIsMenuModalOpen] = useState<boolean>(false);
   const [isSafeSpaceOpen, setIsSafeSpaceOpen] = useState<boolean>(() => {
     try {
@@ -920,6 +926,9 @@ export default function App() {
         onQuickExit={() => setIsMasked(true)}
         isHidden={isMasked || isSafeSpaceOpen}
       />
+
+      {/* Discreet Floating Accessibility Button on right edge */}
+      <AccessibilityButton isHidden={isMasked} />
 
       {/* Discreet Admin Management Panel */}
       <AdminPanelModal

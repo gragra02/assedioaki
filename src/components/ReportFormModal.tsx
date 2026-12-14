@@ -226,6 +226,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [duplicateConfirmReport, setDuplicateConfirmReport] = useState<Report | null>(null);
   const [consentAccepted, setConsentAccepted] = useState<boolean>(false);
+  const [showSaveDraftConfirm, setShowSaveDraftConfirm] = useState<boolean>(false);
   const [ageGateStatus, setAgeGateStatus] = useState<'pending' | 'adult' | 'minor'>(() =>
     editingReport ? 'adult' : 'pending'
   );
@@ -388,7 +389,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
         step > 1)
     ) {
       const timer = setTimeout(() => {
-        saveReportDraft(getCurrentDraftObject('user_pause'));
+        saveReportDraft(getCurrentDraftObject('user_pause'), 'session');
       }, 700);
       return () => clearTimeout(timer);
     }
@@ -484,7 +485,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   const handleEmergencyPause = () => {
     if (!isEditMode) {
       const draft = getCurrentDraftObject('aggressor_present');
-      saveReportDraft(draft);
+      saveReportDraft(draft, 'session');
     }
     if (onEmergencyExit) {
       onEmergencyExit();
@@ -494,12 +495,25 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
   };
 
   const handleNormalSaveDraft = () => {
+    setShowSaveDraftConfirm(true);
+  };
+
+  const handleConfirmPersistentSaveDraft = () => {
     const draft = getCurrentDraftObject('user_pause');
-    saveReportDraft(draft);
-    setDraftSavedNotice('Rascunho salvo neste aparelho.');
+    saveReportDraft(draft, 'persistent');
+    setShowSaveDraftConfirm(false);
+    setDraftSavedNotice('Rascunho salvo neste aparelho por até 24 horas.');
     setTimeout(() => {
       onCancel();
     }, 700);
+  };
+
+  const handleDeleteAllDrafts = () => {
+    clearReportDraft();
+    setSavedDraftPrompt(null);
+    setShowSaveDraftConfirm(false);
+    setDraftSavedNotice('Rascunho apagado.');
+    setTimeout(() => setDraftSavedNotice(null), 3000);
   };
 
   const getSelectedPlatformLabel = (): string => {
@@ -1087,7 +1101,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
             <p className="text-sm sm:text-sm text-[#5a4e66]">
               {isEditMode
                 ? 'Ajuste o que precisar, no seu tempo, e salve novamente.'
-                : 'Você pode usar sem se identificar · Seu rascunho é salvo sozinho neste aparelho'}
+                : 'Você pode usar sem se identificar · O rascunho automático fica apenas nesta aba'}
             </p>
           </div>
         </div>
@@ -1105,15 +1119,25 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 <span>Pausar e disfarçar tela</span>
               </button>
 
-              {!isEditMode && (
-                <button
-                  type="button"
-                  onClick={handleNormalSaveDraft}
-                  className="min-h-[44px] px-3.5 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] text-sm font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e6dfee]"
-                >
-                  <PauseCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Salvar rascunho</span>
-                </button>
+              {!isEditMode && ageGateStatus === 'adult' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleNormalSaveDraft}
+                    className="min-h-[44px] px-3.5 py-2 bg-[#faf8fb] hover:bg-[#f3eef8] text-[#4f3461] text-sm font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e6dfee]"
+                  >
+                    <PauseCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Salvar rascunho</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDeleteAllDrafts}
+                    className="min-h-[44px] px-3.5 py-2 bg-white hover:bg-[#FDEEF2] text-[#7A1F38] text-sm font-medium rounded-xl inline-flex items-center gap-1.5 transition-colors cursor-pointer border border-[#e7cbd3]"
+                  >
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
+                    <span>Apagar rascunho</span>
+                  </button>
+                </>
               )}
             </>
           )}
@@ -1127,6 +1151,42 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
           </button>
         </div>
       </div>
+
+      {showSaveDraftConfirm && !submittedReport && !isEditMode && (
+        <div
+          role="alertdialog"
+          aria-labelledby="save-draft-confirm-title"
+          className="p-4 sm:p-5 bg-[#fef9ee] border-2 border-[#ebd7aa] rounded-2xl space-y-3"
+        >
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="w-5 h-5 text-[#8a6116] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="space-y-1 text-sm text-[#4f3a12] leading-relaxed">
+              <p id="save-draft-confirm-title" className="font-semibold">
+                Quem usar este aparelho poderá ler o rascunho. Salvar mesmo assim?
+              </p>
+              <p>
+                Ele ficará guardado neste navegador por até 24 horas (sem o seu PIN).
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setShowSaveDraftConfirm(false)}
+              className="min-h-[44px] px-4 py-2 bg-white hover:bg-[#faf8fb] text-[#493d54] border border-[#ddd1ea] rounded-xl text-sm font-medium cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmPersistentSaveDraft}
+              className="min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white rounded-xl text-sm font-semibold cursor-pointer"
+            >
+              Salvar
+            </button>
+          </div>
+        </div>
+      )}
 
       {draftSavedNotice && (
         <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-sm sm:text-sm text-[#26543b] flex items-center justify-between gap-2">
@@ -1360,7 +1420,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                     onClick={() => {
                       if (!user || user.isAnonymous) {
                         if (!isEditMode) {
-                          saveReportDraft(getCurrentDraftObject('user_pause'));
+                          saveReportDraft(getCurrentDraftObject('user_pause'), 'session');
                         }
                         setPendingIdentifiedAuth(true);
                         if (onRequireAuth) {

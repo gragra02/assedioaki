@@ -102,3 +102,68 @@
 .leaflet-container a {
   color: #6d4c82 !important;
 }
+
+/* Accessibility: Underline links */
+html.underline-links a,
+html.underline-links nav button,
+html.underline-links footer button,
+html.underline-links [role="menuitem"] {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Accessibility: High contrast mode (without CSS filter) */
+html.high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.high-contrast header,
+html.high-contrast nav,
+html.high-contrast main > div,
+html.high-contrast aside,
+html.high-contrast footer > div,
+html.high-contrast [role="dialog"] > div {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast p,
+html.high-contrast span,
+html.high-contrast label,
+html.high-contrast li,
+html.high-contrast h1,
+html.high-contrast h2,
+html.high-contrast h3,
+html.high-contrast h4 {
+  color: #000000 !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+html.high-contrast a {
+  color: #000080 !important;
+}
+
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast button {
+  border-color: #000000 !important;
+}
+
+html.high-contrast button.bg-\[\#5B3A7E\],
+html.high-contrast button[aria-pressed="true"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.high-contrast button.bg-\[\#5B3A7E\] *,
+html.high-contrast button[aria-pressed="true"] * {
+  color: #ffffff !important;
+}
