@@ -293,13 +293,13 @@ export const CalculatorApp: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#efe9f4] text-[#261d2e] flex items-center justify-center p-4">
       <main
         aria-label="Calculadora"
-        className="w-full max-w-sm bg-white border border-slate-200 rounded-3xl shadow-sm p-5 space-y-4"
+        className="w-full max-w-sm bg-white border border-[#ddd1ea] rounded-3xl shadow-sm p-5 space-y-4"
       >
-        <div className="bg-slate-900 text-white rounded-2xl p-4 text-right min-h-[104px] flex flex-col justify-between">
-          <div className="text-sm text-slate-300 min-h-[20px] tabular-nums truncate">
+        <div className="bg-[#4f3461] text-white rounded-2xl p-4 text-right min-h-[104px] flex flex-col justify-between">
+          <div className="text-sm text-[#efe9f4] min-h-[20px] tabular-nums truncate">
             {expressionLabel}
           </div>
           <div
@@ -321,7 +321,7 @@ export const CalculatorApp: React.FC = () => {
             onPointerLeave={cancelClearHold}
             onPointerCancel={cancelClearHold}
             aria-label="Limpar tudo"
-            className="min-h-[60px] rounded-2xl bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-900 font-bold text-xl cursor-pointer select-none"
+            className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-xl cursor-pointer select-none"
           >
             C
           </button>
@@ -329,7 +329,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={handleBackspace}
             aria-label="Apagar último dígito"
-            className="min-h-[60px] rounded-2xl bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-900 font-bold text-xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-xl cursor-pointer"
           >
             ⌫
           </button>
@@ -337,7 +337,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={handlePercent}
             aria-label="Porcentagem"
-            className="min-h-[60px] rounded-2xl bg-slate-200 hover:bg-slate-300 active:bg-slate-400 text-slate-900 font-bold text-xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-xl cursor-pointer"
           >
             %
           </button>
@@ -345,7 +345,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={() => handleOperator('÷')}
             aria-label="Dividir"
-            className="min-h-[60px] rounded-2xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-2xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#5B3A7E] hover:bg-[#4f3461] active:bg-[#3f2850] text-white font-bold text-2xl cursor-pointer"
           >
             ÷
           </button>
@@ -355,7 +355,7 @@ export const CalculatorApp: React.FC = () => {
               key={d}
               type="button"
               onClick={() => handleDigit(d)}
-              className="min-h-[60px] rounded-2xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-2xl tabular-nums cursor-pointer"
+              className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-2xl tabular-nums cursor-pointer"
             >
               {d}
             </button>
@@ -364,7 +364,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={() => handleOperator('×')}
             aria-label="Multiplicar"
-            className="min-h-[60px] rounded-2xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-2xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#5B3A7E] hover:bg-[#4f3461] active:bg-[#3f2850] text-white font-bold text-2xl cursor-pointer"
           >
             ×
           </button>
@@ -374,7 +374,7 @@ export const CalculatorApp: React.FC = () => {
               key={d}
               type="button"
               onClick={() => handleDigit(d)}
-              className="min-h-[60px] rounded-2xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-2xl tabular-nums cursor-pointer"
+              className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-2xl tabular-nums cursor-pointer"
             >
               {d}
             </button>
@@ -383,7 +383,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={() => handleOperator('−')}
             aria-label="Subtrair"
-            className="min-h-[60px] rounded-2xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-2xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#5B3A7E] hover:bg-[#4f3461] active:bg-[#3f2850] text-white font-bold text-2xl cursor-pointer"
           >
             −
           </button>
@@ -393,7 +393,7 @@ export const CalculatorApp: React.FC = () => {
               key={d}
               type="button"
               onClick={() => handleDigit(d)}
-              className="min-h-[60px] rounded-2xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-2xl tabular-nums cursor-pointer"
+              className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-2xl tabular-nums cursor-pointer"
             >
               {d}
             </button>
@@ -402,7 +402,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={() => handleOperator('+')}
             aria-label="Somar"
-            className="min-h-[60px] rounded-2xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-bold text-2xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#5B3A7E] hover:bg-[#4f3461] active:bg-[#3f2850] text-white font-bold text-2xl cursor-pointer"
           >
             +
           </button>
@@ -411,14 +411,14 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={handleToggleSign}
             aria-label="Inverter sinal"
-            className="min-h-[60px] rounded-2xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-xl cursor-pointer"
           >
             +/−
           </button>
           <button
             type="button"
             onClick={() => handleDigit('0')}
-            className="min-h-[60px] rounded-2xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-2xl tabular-nums cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-2xl tabular-nums cursor-pointer"
           >
             0
           </button>
@@ -426,7 +426,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={handleDecimal}
             aria-label="Vírgula decimal"
-            className="min-h-[60px] rounded-2xl bg-slate-50 hover:bg-slate-100 active:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-2xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#efe9f4] hover:bg-[#e2d8ee] active:bg-[#d5c6e6] border border-[#ddd1ea] text-[#261d2e] font-bold text-2xl cursor-pointer"
           >
             ,
           </button>
@@ -434,7 +434,7 @@ export const CalculatorApp: React.FC = () => {
             type="button"
             onClick={() => void handleEquals()}
             aria-label="Igual"
-            className="min-h-[60px] rounded-2xl bg-slate-800 hover:bg-slate-900 active:bg-black text-white font-bold text-2xl cursor-pointer"
+            className="min-h-[60px] rounded-2xl bg-[#4f3461] hover:bg-[#3f2850] active:bg-[#261d2e] text-white font-bold text-2xl cursor-pointer"
           >
             =
           </button>
@@ -446,22 +446,22 @@ export const CalculatorApp: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="calc-passcode-title"
-          className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#261d2e]/60 flex items-center justify-center p-4"
         >
           <form
             onSubmit={handleSavePasscode}
-            className="w-full max-w-sm bg-white rounded-2xl p-5 space-y-4 border border-slate-200 shadow-lg"
+            className="w-full max-w-sm bg-white rounded-2xl p-5 space-y-4 border border-[#ddd1ea] shadow-lg"
           >
-            <h2 id="calc-passcode-title" className="text-lg font-bold text-slate-900">
+            <h2 id="calc-passcode-title" className="text-lg font-bold text-[#261d2e]">
               {hasCode ? 'Alterar código de abertura' : 'Definir código de abertura'}
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-[#4f3461] leading-relaxed">
               Digite esse código e toque em <strong>=</strong> para abrir. Use um código diferente do PIN dos seus relatos.
             </p>
 
             {hasCode && (
               <div>
-                <label htmlFor="calc-current-code" className="block text-sm font-semibold text-slate-800 mb-1">
+                <label htmlFor="calc-current-code" className="block text-sm font-semibold text-[#261d2e] mb-1">
                   Código atual
                 </label>
                 <input
@@ -473,13 +473,13 @@ export const CalculatorApp: React.FC = () => {
                   required
                   value={currentCodeInput}
                   onChange={(e) => setCurrentCodeInput(e.target.value.replace(/\D/g, ''))}
-                  className="w-full min-h-[44px] px-3 border border-slate-300 rounded-xl text-base"
+                  className="w-full min-h-[44px] px-3 border border-[#ddd1ea] rounded-xl text-base text-[#261d2e] bg-[#efe9f4]/40"
                 />
               </div>
             )}
 
             <div>
-              <label htmlFor="calc-new-code" className="block text-sm font-semibold text-slate-800 mb-1">
+              <label htmlFor="calc-new-code" className="block text-sm font-semibold text-[#261d2e] mb-1">
                 Novo código (4 a 8 números)
               </label>
               <input
@@ -491,12 +491,12 @@ export const CalculatorApp: React.FC = () => {
                 required
                 value={newCodeInput}
                 onChange={(e) => setNewCodeInput(e.target.value.replace(/\D/g, ''))}
-                className="w-full min-h-[44px] px-3 border border-slate-300 rounded-xl text-base"
+                className="w-full min-h-[44px] px-3 border border-[#ddd1ea] rounded-xl text-base text-[#261d2e] bg-[#efe9f4]/40"
               />
             </div>
 
             <div>
-              <label htmlFor="calc-confirm-code" className="block text-sm font-semibold text-slate-800 mb-1">
+              <label htmlFor="calc-confirm-code" className="block text-sm font-semibold text-[#261d2e] mb-1">
                 Confirmar código
               </label>
               <input
@@ -508,12 +508,12 @@ export const CalculatorApp: React.FC = () => {
                 required
                 value={confirmCodeInput}
                 onChange={(e) => setConfirmCodeInput(e.target.value.replace(/\D/g, ''))}
-                className="w-full min-h-[44px] px-3 border border-slate-300 rounded-xl text-base"
+                className="w-full min-h-[44px] px-3 border border-[#ddd1ea] rounded-xl text-base text-[#261d2e] bg-[#efe9f4]/40"
               />
             </div>
 
             {configFeedback && (
-              <p role="alert" className="text-sm font-medium text-rose-700">
+              <p role="alert" className="text-sm font-medium text-[#7A1F38]">
                 {configFeedback}
               </p>
             )}
@@ -521,7 +521,7 @@ export const CalculatorApp: React.FC = () => {
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="submit"
-                className="flex-1 min-h-[44px] px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm rounded-xl cursor-pointer"
+                className="flex-1 min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#4f3461] text-white font-semibold text-sm rounded-xl cursor-pointer"
               >
                 Salvar
               </button>
@@ -529,7 +529,7 @@ export const CalculatorApp: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleRemovePasscode()}
-                  className="min-h-[44px] px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 font-semibold text-sm rounded-xl cursor-pointer"
+                  className="min-h-[44px] px-3 py-2 bg-[#FDEEF2] hover:bg-[#f9dce4] text-[#7A1F38] border border-[#9B2C4A] font-semibold text-sm rounded-xl cursor-pointer"
                 >
                   Remover
                 </button>
@@ -537,7 +537,7 @@ export const CalculatorApp: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsConfigOpen(false)}
-                className="min-h-[44px] px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm rounded-xl cursor-pointer"
+                className="min-h-[44px] px-4 py-2 bg-[#efe9f4] hover:bg-[#e2d8ee] text-[#261d2e] font-semibold text-sm rounded-xl cursor-pointer"
               >
                 Cancelar
               </button>

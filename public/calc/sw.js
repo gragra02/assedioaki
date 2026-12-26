@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calc-static-v1';
+const CACHE_NAME = 'calc-static-v2';
 
 const STATIC_SHELL = [
   './',
