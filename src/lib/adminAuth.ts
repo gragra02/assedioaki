@@ -190,19 +190,21 @@ export const saveRegisteredUser = async (user: User): Promise<void> => {
   } catch {}
 
   if (supabase) {
-    const { error } = await supabase.from('users').upsert({
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      avatar: user.avatar || null,
-      is_anonymous: user.isAnonymous,
-      declaration_accepted_at: user.declarationAcceptedAt,
-      auth_provider: user.authProvider,
-      role: user.role || 'user',
-      status: user.status || 'ativo'
-    });
-    if (error) {
-      console.error('Erro ao salvar usuária no Supabase:', error.message);
+    const { data: sessionData } = await supabase.auth.getSession();
+    const sessionUser = sessionData?.session?.user;
+    if (sessionUser && sessionUser.id === user.id) {
+      const { error } = await supabase.from('users').upsert({
+        id: sessionUser.id,
+        name: user.name,
+        email: sessionUser.email || user.email,
+        avatar: user.avatar || null,
+        is_anonymous: user.isAnonymous,
+        declaration_accepted_at: user.declarationAcceptedAt,
+        auth_provider: user.authProvider
+      });
+      if (error) {
+        console.error('Erro ao salvar usuária no Supabase:', error.message);
+      }
     }
   }
 };

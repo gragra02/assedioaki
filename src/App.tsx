@@ -15,7 +15,7 @@ import { SafeSpaceDeclarationModal } from './components/SafeSpaceDeclarationModa
 import { LegalModal, LegalDocumentType } from './components/LegalModal';
 import { SUPPORT_CENTERS } from './lib/initialData';
 import { filterOutExampleReports, isRemovedExampleReportId } from './lib/geo';
-import { purgeExpiredOrLegacyPersistentDraft } from './lib/draftStorage';
+import { clearReportDraft, purgeExpiredOrLegacyPersistentDraft } from './lib/draftStorage';
 import {
   Report,
   User,
@@ -91,6 +91,11 @@ export default function App() {
 
   useEffect(() => {
     purgeExpiredOrLegacyPersistentDraft();
+    try {
+      localStorage.removeItem('assedioaki_my_report_ids');
+    } catch {
+      // Ignore storage errors
+    }
   }, []);
   const [isMenuModalOpen, setIsMenuModalOpen] = useState<boolean>(false);
   const [isSafeSpaceOpen, setIsSafeSpaceOpen] = useState<boolean>(() => {
@@ -123,7 +128,8 @@ export default function App() {
   const [selectedTrackId, setSelectedTrackId] = useState<string>('');
   const [myReportIds, setMyReportIds] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem('assedioaki_my_report_ids');
+      localStorage.removeItem('assedioaki_my_report_ids');
+      const saved = sessionStorage.getItem('assedioaki_my_report_ids');
       if (saved) {
         const parsed = JSON.parse(saved);
         return Array.isArray(parsed)
@@ -307,7 +313,11 @@ export default function App() {
   }, [reports]);
 
   useEffect(() => {
-    localStorage.setItem('assedioaki_my_report_ids', JSON.stringify(myReportIds));
+    try {
+      sessionStorage.setItem('assedioaki_my_report_ids', JSON.stringify(myReportIds));
+    } catch {
+      // Ignore storage errors
+    }
   }, [myReportIds]);
 
   // Lock background scroll while mandatory Safe Space Declaration is open
@@ -596,6 +606,25 @@ export default function App() {
     window.location.replace('https://www.google.com');
   };
 
+  const handleClearDeviceData = () => {
+    setMyReportIds([]);
+    setReports((prev) =>
+      prev.map((r) => (r.registeredByCurrentUser ? { ...r, registeredByCurrentUser: false } : r))
+    );
+    clearReportDraft();
+    try {
+      sessionStorage.removeItem('assedioaki_my_report_ids');
+      localStorage.removeItem('assedioaki_my_report_ids');
+      localStorage.removeItem('assedioaki_reports');
+      localStorage.removeItem('assedioaki_access_logs');
+      localStorage.removeItem('assedioaki_db_users');
+      localStorage.removeItem('assedioaki_last_report_submit_at');
+      localStorage.removeItem('assedioaki_last_comment_submit_at');
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
   const openInfoModal = (section?: MenuModalSection) => {
     setMenuModalSection(section);
     setIsMenuModalOpen(true);
@@ -684,6 +713,7 @@ export default function App() {
           navigateTo('report');
         }}
         onDeleteReport={handleDeleteReport}
+        onClearDeviceData={handleClearDeviceData}
         onOpenLegalDoc={setLegalDoc}
       />
 

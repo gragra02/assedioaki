@@ -296,11 +296,13 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   Não usamos cookies de publicidade nem de análise de acesso. Usamos o
                   armazenamento do navegador para: rascunho automático do relato (apenas na aba
                   atual, em sessionStorage; só vai para o armazenamento permanente por até 24 horas
-                  se você confirmar em &ldquo;Salvar rascunho&rdquo;), códigos dos seus relatos,
-                  cópia dos relatos públicos, sessão de login, registros de ações, tamanho do texto
-                  e o aceite da janela de boas-vindas. Em aparelho compartilhado, use uma aba
-                  anônima ou limpe os dados do navegador. O botão &ldquo;Sair rápido&rdquo; não
-                  apaga o histórico nem esses dados.
+                  se você confirmar em &ldquo;Salvar rascunho&rdquo;), códigos dos seus relatos
+                  (apenas na aba atual, apagados ao fechar o navegador), cópia dos relatos públicos,
+                  sessão de login, registros de ações, tamanho do texto e o aceite da janela de
+                  boas-vindas. Você também pode usar o botão &ldquo;Apagar dados deste aparelho&rdquo;
+                  em Mais → Meus relatos. Em aparelho compartilhado, use uma aba anônima ou limpe
+                  os dados do navegador. O botão &ldquo;Sair rápido&rdquo; não apaga o histórico nem
+                  esses dados.
                 </p>
               </section>
 

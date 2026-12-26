@@ -1634,7 +1634,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   Resumo curto da situação
                 </label>
                 <p id="report-title-visibility" className="mb-1.5 text-sm text-[#5a4e66] leading-relaxed">
-                  Título e descrição são públicos no mapa. Não escreva nomes, telefones ou endereços.
+                  Título e descrição são públicos no mapa. Não escreva nomes, telefones ou endereços. Máximo de 120 caracteres ({title.length}/120).
                 </p>
                 <input
                   id="report-title-input"
@@ -1796,12 +1796,13 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                 </label>
 
                 <p id="report-address-visibility" className="mb-1.5 text-sm text-[#5a4e66] leading-relaxed">
-                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
+                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa. Máximo de 200 caracteres ({address.length}/200).
                 </p>
                 <input
                   id="report-address-input"
                   aria-describedby="report-address-visibility"
                   type="text"
+                  maxLength={200}
                   required={locationPrivacyMode !== 'none' && !isDigitalReportContext && !isAnonymous}
                   placeholder={
                     locationPrivacyMode === 'none'
@@ -1993,6 +1994,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   onChange={(e) => setDescription(e.target.value)}
                   className="w-full p-3.5 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e] leading-relaxed"
                 />
+                <p className="mt-1 text-sm text-[#5a4e66]">
+                  Máximo de 2.000 caracteres ({description.length}/2.000).
+                </p>
               </div>
 
               <div>
@@ -2008,6 +2012,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   onChange={(e) => setAggressorDetails(e.target.value)}
                   className="w-full min-h-[44px] px-3.5 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                 />
+                <p className="mt-1 text-sm text-[#5a4e66]">
+                  Protegido com o seu PIN. Máximo de 500 caracteres ({aggressorDetails.length}/500).
+                </p>
               </div>
 
               <div>
@@ -2023,6 +2030,9 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   onChange={(e) => setWitnesses(e.target.value)}
                   className="w-full min-h-[44px] px-3.5 py-2 bg-[#faf8fb] border border-[#e6dfee] rounded-xl text-sm text-[#261d2e]"
                 />
+                <p className="mt-1 text-sm text-[#5a4e66]">
+                  Protegido com o seu PIN. Máximo de 500 caracteres ({witnesses.length}/500).
+                </p>
               </div>
 
               <div>
@@ -2334,10 +2344,10 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               </button>
             </div>
             <p className="text-sm font-medium text-[#4f3461]">
-              Guarde o código e o PIN em um lugar seguro. Por segurança, não mostramos o PIN de novo.
+              Anote o código e o PIN agora em um lugar seguro: por segurança, a lista de Meus relatos neste aparelho some ao fechar a aba ou o navegador, e não mostramos o PIN de novo.
             </p>
             <p className="text-sm text-[#4B3D57]">
-              Você também pode consultar, editar ou apagar este relato quando quiser em <strong>Mais → Meus relatos</strong>.
+              Enquanto esta aba estiver aberta, você também pode consultar, editar ou apagar este relato em <strong>Mais → Meus relatos</strong>.
             </p>
           </div>
 

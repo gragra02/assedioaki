@@ -39,6 +39,7 @@ interface MenuModalProps {
   onTrackReport?: (reportId: string) => void;
   onEditReport?: (report: Report, pin?: string) => void;
   onDeleteReport?: (reportId: string, pin?: string) => Promise<boolean> | boolean | void;
+  onClearDeviceData?: () => void;
   onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
@@ -135,6 +136,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
   onTrackReport,
   onEditReport,
   onDeleteReport,
+  onClearDeviceData,
   onOpenLegalDoc
 }) => {
   const [activeSection, setActiveSection] = useState<MenuModalSection>(initialSection ?? 'identify');
@@ -166,6 +168,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
 
   // Search & action state for "Meus relatos"
   const [myReportsSearch, setMyReportsSearch] = useState('');
+  const [showClearDeviceConfirm, setShowClearDeviceConfirm] = useState(false);
+  const [deviceClearedNotice, setDeviceClearedNotice] = useState(false);
   const [reportPinAction, setReportPinAction] = useState<{
     reportId: string;
     mode: 'edit' | 'delete';
@@ -981,19 +985,78 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     Veja, edite ou apague os relatos que você salvou aqui{currentUser && !currentUser.isAnonymous ? ` (${currentUser.name})` : ''}, no seu tempo e com privacidade.
                   </p>
                 </div>
-                {onOpenReport && (
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {onClearDeviceData && (
+                    <button
+                      type="button"
+                      onClick={() => setShowClearDeviceConfirm(true)}
+                      className="min-h-[44px] px-3.5 py-2 bg-white hover:bg-[#FDEEF2] text-[#7A1F38] border border-[#e7cbd3] font-semibold rounded-xl text-sm transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      Apagar dados deste aparelho
+                    </button>
+                  )}
+                  {onOpenReport && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenReport();
+                      }}
+                      className="min-h-[44px] px-4 py-2 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold rounded-xl text-sm sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      + Contar o que aconteceu
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {showClearDeviceConfirm && onClearDeviceData && (
+                <div
+                  role="alertdialog"
+                  aria-labelledby="clear-device-confirm-title"
+                  className="p-4 bg-[#fef9ee] border-2 border-[#ebd7aa] rounded-2xl space-y-3"
+                >
+                  <p id="clear-device-confirm-title" className="text-sm font-semibold text-[#4f3a12]">
+                    Isso apaga os códigos de Meus relatos, o cache local e qualquer rascunho salvo neste aparelho. Os relatos já enviados ao mapa continuam no servidor. Deseja apagar?
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClearDeviceData();
+                        setShowClearDeviceConfirm(false);
+                        setDeviceClearedNotice(true);
+                      }}
+                      className="min-h-[44px] px-4 py-2 bg-[#7A1F38] hover:bg-[#5f172b] text-white text-sm font-semibold rounded-xl cursor-pointer"
+                    >
+                      Sim, apagar do aparelho
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowClearDeviceConfirm(false)}
+                      className="min-h-[44px] px-4 py-2 bg-white hover:bg-[#f3eef8] text-[#261d2e] border border-[#e6dfee] text-sm font-semibold rounded-xl cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {deviceClearedNotice && (
+                <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-sm text-[#26543b] flex items-center justify-between gap-2">
+                  <span className="font-medium">
+                    Dados locais apagados deste aparelho (Meus relatos, cache e rascunho).
+                  </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenReport();
-                    }}
-                    className="min-h-[44px] px-4 py-2 bg-[#b05c72] hover:bg-[#914358] text-white font-semibold rounded-xl text-sm sm:text-sm transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    onClick={() => setDeviceClearedNotice(false)}
+                    className="p-1 cursor-pointer"
+                    aria-label="Fechar aviso"
                   >
-                    + Contar o que aconteceu
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
-                )}
-              </div>
+                </div>
+              )}
 
               {deletedNotice && (
                 <div className="p-3 bg-[#f1f6f3] border border-[#cde0d4] rounded-xl text-sm sm:text-sm text-[#26543b] flex items-center justify-between gap-2">

@@ -10,6 +10,83 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Conferência de origem: em produção aceita apenas assedioaki.com.br e www.assedioaki.com.br
+$allowedOrigins = [
+    'https://assedioaki.com.br',
+    'https://www.assedioaki.com.br',
+];
+$serverHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+if (preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $serverHost)) {
+    $allowedOrigins[] = 'http://localhost:3000';
+    $allowedOrigins[] = 'http://127.0.0.1:3000';
+}
+
+$originHeader = trim((string)($_SERVER['HTTP_ORIGIN'] ?? ''));
+$refererHeader = trim((string)($_SERVER['HTTP_REFERER'] ?? ''));
+$requestOrigin = '';
+if ($originHeader !== '') {
+    $requestOrigin = rtrim(strtolower($originHeader), '/');
+} elseif ($refererHeader !== '') {
+    $parts = parse_url($refererHeader);
+    if (is_array($parts) && !empty($parts['scheme']) && !empty($parts['host'])) {
+        $port = !empty($parts['port']) ? ':' . $parts['port'] : '';
+        $requestOrigin = strtolower($parts['scheme'] . '://' . $parts['host'] . $port);
+    }
+}
+
+if ($requestOrigin === '' || !in_array($requestOrigin, $allowedOrigins, true)) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Origem da requisição não autorizada.']);
+    exit;
+}
+
+// Limite de envios por IP (máx. 3 a cada 10 minutos e 10 a cada 24 horas)
+$clientIp = trim((string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ''));
+if ($clientIp === '' && !empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+    $clientIp = trim(explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR'])[0]);
+}
+if ($clientIp === '') {
+    $clientIp = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+}
+
+$rateDir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'assedioaki_mail_limits';
+if (!is_dir($rateDir)) {
+    @mkdir($rateDir, 0700, true);
+}
+$rateFile = $rateDir . DIRECTORY_SEPARATOR . hash('sha256', $clientIp) . '.json';
+$now = time();
+$fh = @fopen($rateFile, 'c+');
+if ($fh !== false) {
+    flock($fh, LOCK_EX);
+    $rawRate = stream_get_contents($fh);
+    $timestamps = json_decode($rawRate ?: '[]', true);
+    if (!is_array($timestamps)) {
+        $timestamps = [];
+    }
+    $timestamps = array_values(array_filter(
+        $timestamps,
+        static fn ($ts): bool => is_int($ts) && $ts > ($now - 86400)
+    ));
+    $recentWindow = array_filter(
+        $timestamps,
+        static fn (int $ts): bool => $ts > ($now - 600)
+    );
+    if (count($recentWindow) >= 3 || count($timestamps) >= 10) {
+        flock($fh, LOCK_UN);
+        fclose($fh);
+        http_response_code(429);
+        echo json_encode(['ok' => false, 'error' => 'Muitas mensagens enviadas em pouco tempo. Aguarde alguns minutos e tente novamente.']);
+        exit;
+    }
+    $timestamps[] = $now;
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, json_encode($timestamps));
+    fflush($fh);
+    flock($fh, LOCK_UN);
+    fclose($fh);
+}
+
 $rawBody = file_get_contents('php://input');
 $data = json_decode($rawBody ?: '', true);
 
