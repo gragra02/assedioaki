@@ -73,7 +73,15 @@ function sanitizeReportForLocalCache(report: Report): Report {
   };
 }
 
-export default function App() {
+interface AppProps {
+  isCalculatorMode?: boolean;
+  onCalculatorQuickExit?: () => void;
+}
+
+export default function App({
+  isCalculatorMode = false,
+  onCalculatorQuickExit
+}: AppProps = {}) {
   const [activeSection, setActiveSection] = useState<NavSection>(() => {
     const params = new URLSearchParams(window.location.search);
     const viewParam = params.get('view') as NavSection | null;
@@ -344,11 +352,23 @@ export default function App() {
         return;
       }
       e.preventDefault();
-      setIsMasked(true);
+      if (isCalculatorMode && onCalculatorQuickExit) {
+        onCalculatorQuickExit();
+      } else {
+        setIsMasked(true);
+      }
     };
     document.addEventListener('keydown', handleKeyDown, { capture: true });
     return () => document.removeEventListener('keydown', handleKeyDown, { capture: true });
-  }, []);
+  }, [isCalculatorMode, onCalculatorQuickExit]);
+
+  const triggerQuickExit = () => {
+    if (isCalculatorMode && onCalculatorQuickExit) {
+      onCalculatorQuickExit();
+    } else {
+      setIsMasked(true);
+    }
+  };
 
   const navigateTo = (section: NavSection) => {
     setActiveSection(section);
@@ -633,18 +653,20 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#faf8fb] text-[#261d2e] font-sans flex flex-col justify-between">
       {/* Quick Exit Mask Overlay */}
-      <QuickExitMask
-        isMasked={isMasked}
-        onUnmask={() => setIsMasked(false)}
-        onRedirectExternal={handleRedirectExternal}
-      />
+      {!isCalculatorMode && (
+        <QuickExitMask
+          isMasked={isMasked}
+          onUnmask={() => setIsMasked(false)}
+          onRedirectExternal={handleRedirectExternal}
+        />
+      )}
 
       {/* Legal Screens (Privacy Policy & Terms of Use) — accessible without login and without losing form state */}
       <LegalModal
         docType={legalDoc}
         onClose={() => setLegalDoc(null)}
         onSwitchDoc={(doc) => setLegalDoc(doc)}
-        onQuickExit={() => setIsMasked(true)}
+        onQuickExit={triggerQuickExit}
       />
 
       {/* Mandatory Safe Space Declaration Modal on first session visit */}
@@ -658,7 +680,7 @@ export default function App() {
           }
           setIsSafeSpaceOpen(false);
         }}
-        onQuickExit={() => setIsMasked(true)}
+        onQuickExit={triggerQuickExit}
         onOpenLegalDoc={setLegalDoc}
       />
 
@@ -666,6 +688,7 @@ export default function App() {
       <AuthModal
         isOpen={isAuthOpen}
         requireIdentified={authReturnToReport}
+        isCalculatorMode={isCalculatorMode}
         onClose={() => {
           setIsAuthOpen(false);
           setAuthReturnToReport(false);
@@ -715,6 +738,7 @@ export default function App() {
         onDeleteReport={handleDeleteReport}
         onClearDeviceData={handleClearDeviceData}
         onOpenLegalDoc={setLegalDoc}
+        isCalculatorMode={isCalculatorMode}
       />
 
       {/* Main Navigation */}
@@ -725,7 +749,7 @@ export default function App() {
           setEditingPin('');
           navigateTo(sec);
         }}
-        onQuickExit={() => setIsMasked(true)}
+        onQuickExit={triggerQuickExit}
         user={user}
         onOpenAuth={() => {
           setAuthReturnToReport(false);
@@ -956,7 +980,7 @@ export default function App() {
       <FloatingHelpButton
         onGoToHelp={() => navigateTo('locator')}
         onGoToLocator={() => navigateTo('locator')}
-        onQuickExit={() => setIsMasked(true)}
+        onQuickExit={triggerQuickExit}
         isHidden={isMasked || isSafeSpaceOpen}
       />
 

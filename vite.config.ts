@@ -10,6 +10,12 @@ export default defineConfig(() => {
     base: basePath,
     build: {
       assetsInlineLimit: 65536,
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          calc: path.resolve(__dirname, 'calc/index.html'),
+        },
+      },
     },
     plugins: [react(), tailwindcss()],
     resolve: {

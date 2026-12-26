@@ -41,6 +41,7 @@ interface MenuModalProps {
   onDeleteReport?: (reportId: string, pin?: string) => Promise<boolean> | boolean | void;
   onClearDeviceData?: () => void;
   onOpenLegalDoc?: (doc: LegalDocumentType) => void;
+  isCalculatorMode?: boolean;
 }
 
 const PLATFORM_LABELS: Record<SocialPlatformType, string> = {
@@ -137,7 +138,8 @@ export const MenuModal: React.FC<MenuModalProps> = ({
   onEditReport,
   onDeleteReport,
   onClearDeviceData,
-  onOpenLegalDoc
+  onOpenLegalDoc,
+  isCalculatorMode = false
 }) => {
   const [activeSection, setActiveSection] = useState<MenuModalSection>(initialSection ?? 'identify');
   const [mobileView, setMobileView] = useState<'list' | 'content'>(
@@ -372,7 +374,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
     message: string;
   }): Promise<boolean> => {
     try {
-      const res = await fetch('./send-email.php', {
+      const res = await fetch(`${import.meta.env.BASE_URL}send-email.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, website: '' })
@@ -607,6 +609,38 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                     <p className="text-sm sm:text-sm text-[#5a4e66] leading-relaxed">{item.text}</p>
                   </div>
                 ))}
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#f3eef8] border border-[#ddd1ea] space-y-3">
+                <h5 className="text-base font-semibold text-[#261d2e]">
+                  Disfarce de Calculadora (atalho discreto no celular)
+                </h5>
+                <p className="text-sm text-[#493d54] leading-relaxed">
+                  Você pode instalar uma versão com nome e ícone de <strong>Calculadora</strong> acessando{' '}
+                  <code className="px-1.5 py-0.5 bg-white rounded border border-[#ddd1ea] text-xs">/calc/</code>.
+                  Na tela da calculadora, <strong>segure o botão C por 2 segundos</strong> para definir seu código de abertura (4 a 8 números, diferente do PIN dos relatos). Depois, basta digitar esse código e tocar em <strong>=</strong>.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#493d54]">
+                  <div className="p-3 bg-white rounded-xl border border-[#e6dfee] space-y-1">
+                    <strong className="text-[#261d2e] block">No Android (Chrome/Edge)</strong>
+                    <span>Abra <code className="text-xs">/calc/</code> e toque em <em>Instalar aplicativo</em> ou <em>Adicionar à tela inicial</em>.</span>
+                  </div>
+                  <div className="p-3 bg-white rounded-xl border border-[#e6dfee] space-y-1">
+                    <strong className="text-[#261d2e] block">No iPhone (Safari)</strong>
+                    <span>Abra <code className="text-xs">/calc/</code> no Safari, toque em <em>Compartilhar → Adicionar à Tela de Início</em> e defina o código dentro do ícone instalado.</span>
+                  </div>
+                </div>
+                <p className="text-sm text-[#493d54] leading-relaxed">
+                  <strong>Limites da proteção:</strong> o disfarce protege contra olhares rápidos, mas não apaga o histórico do navegador comum nem esconde o endereço se alguém inspecionar os dados do aplicativo. No iPhone e em alguns Androids, o sistema salva uma miniatura da tela ao minimizar — por isso, toque em <strong>Sair rápido</strong> antes de sair do app.
+                </p>
+                {!isCalculatorMode && (
+                  <a
+                    href={`${import.meta.env.BASE_URL}calc/`}
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors"
+                  >
+                    Abrir tela da Calculadora
+                  </a>
+                )}
               </div>
             </div>
           )}
