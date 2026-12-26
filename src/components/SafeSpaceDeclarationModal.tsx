@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShieldAlert, CheckCircle2, Lock, EyeOff, UserCheck } from 'lucide-react';
-import dianaLogo from '../assets/diana-logo.webp';
+import dianaLogo from '../assets/diana-logo.png';
 import { LegalDocumentType } from './LegalModal';
 
 interface SafeSpaceDeclarationModalProps {
@@ -45,11 +45,11 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
       >
         {/* Header Logo, Title & Direct Quick Exit */}
         <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-3">
-          <div className="space-y-3 min-w-0 w-full sm:w-auto">
+          <div className="space-y-2.5 min-w-0 w-full sm:w-auto">
             <img
               src={dianaLogo}
               alt="Diana · Assédio Aki — Denúncia anônima de violência contra a mulher"
-              className="w-full max-w-[280px] h-auto rounded-xl border border-[#e7ddf0] bg-[#f5effa]"
+              className="w-full max-w-[260px] sm:max-w-[290px] h-auto object-contain"
             />
             <div className="min-w-0">
               <span className="text-sm font-semibold text-[#5A1E7E]">Um lugar de cuidado</span>

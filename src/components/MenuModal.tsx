@@ -14,7 +14,7 @@ import { getPinErrorMessage, parsePinLookupResult, PIN_INVALID_MESSAGE } from '.
 import { decryptData } from '../lib/crypto';
 import { isOfficialAdminEmail } from '../lib/adminAuth';
 import { LegalDocumentType } from './LegalModal';
-import dianaLogo from '../assets/diana-logo.webp';
+import dianaLogo from '../assets/diana-logo.png';
 import { Report, SocialPlatformType, User } from '../types';
 
 export type MenuModalSection =
@@ -1916,7 +1916,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                 <img
                   src={dianaLogo}
                   alt="Diana · Assédio Aki — Denúncia anônima de violência contra a mulher"
-                  className="w-full max-w-[360px] h-auto rounded-2xl border border-[#e7ddf0] bg-[#f5effa]"
+                  className="w-full max-w-[340px] h-auto object-contain"
                 />
                 <div>
                   <p className="text-sm font-semibold text-[#5A1E7E]">
