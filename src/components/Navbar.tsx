@@ -22,6 +22,7 @@ import {
   Smartphone
 } from 'lucide-react';
 import dianaAvatar from '../assets/diana-avatar.webp';
+import dianaWordmark from '../assets/diana-wordmark.png';
 import { hasReportDraft } from '../lib/draftStorage';
 import { User } from '../types';
 import { MenuModalSection } from './MenuModal';
@@ -124,19 +125,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             setMobileMenuOpen(false);
             onSelectSection('heatmap');
           }}
-          className="order-1 flex items-center gap-2.5 min-h-14 py-2 pr-1 rounded-xl text-left cursor-pointer shrink-0 hover:opacity-90 transition-opacity"
+          className="order-1 flex items-center gap-2.5 min-w-0 min-h-14 py-2 pr-1 rounded-xl text-left cursor-pointer shrink hover:opacity-90 transition-opacity"
           aria-label="Voltar para o Mapa de Calor do Diana · Assédio Aki"
         >
           <img
             src={dianaAvatar}
-            alt="Avatar da Diana, símbolo do Assédio Aki"
+            alt=""
             className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#5A1E7E]/25 shrink-0"
           />
-          <div className="flex flex-col items-start leading-tight whitespace-nowrap">
-            <span className="font-heading font-semibold text-sm sm:text-base min-[1440px]:text-lg text-[#261d2e]">
-              Diana · Assédio Aki
-            </span>
-            <span className="hidden sm:block text-sm text-[#5A1E7E] font-medium">
+          <div className="flex flex-col items-start min-w-0 leading-tight">
+            <img
+              src={dianaWordmark}
+              alt="Diana Assédio Aki"
+              className="h-[2.5rem] sm:h-[3rem] w-auto max-w-full object-contain object-left"
+            />
+            <span className="hidden sm:block text-sm text-[#5A1E7E] font-medium whitespace-nowrap">
               Acolhimento em Santa Catarina
             </span>
           </div>
