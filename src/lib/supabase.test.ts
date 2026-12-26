@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isValidSupabaseConfig, mapDbRowToReport, mapReportToDbRow } from './supabase';
+import {
+  isValidSupabaseConfig,
+  mapAdminReportUpdateToDbRow,
+  mapDbRowToReport,
+  mapReportToDbRow
+} from './supabase';
 
 test('rejects empty or placeholder Supabase credentials', () => {
   assert.equal(isValidSupabaseConfig('', ''), false);
@@ -169,6 +174,40 @@ test('mapReportToDbRow never sends aggressor_details or witnesses in plaintext',
     timeline: []
   });
 
+  assert.strictEqual(row.aggressor_details, null);
+  assert.strictEqual(row.witnesses, null);
+});
+
+test('mapAdminReportUpdateToDbRow never overwrites encrypted_payload, encryption_hash, or access_key', () => {
+  const row = mapAdminReportUpdateToDbRow({
+    id: 'ASK-2026-99113',
+    accessKey: '',
+    isAnonymous: true,
+    title: 'Relato editado pelo admin',
+    category: 'importunacao_sexual',
+    locationType: 'via_publica',
+    address: 'Centro',
+    city: 'Palhoça',
+    state: 'SC',
+    lat: -27.645,
+    lng: -48.669,
+    dateTime: '2026-12-08T15:00',
+    periodOfDay: 'tarde',
+    description: 'Texto público',
+    aggressorDetails: 'Camisa azul',
+    witnesses: 'Motorista do ônibus',
+    riskLevel: 'alto',
+    status: 'registrada',
+    encryptedPayload: undefined,
+    encryptionHash: undefined,
+    createdAt: '2026-12-08T18:00:00.000Z',
+    updatedAt: '2026-12-08T18:00:00.000Z',
+    timeline: []
+  });
+
+  assert.strictEqual('encrypted_payload' in row, false);
+  assert.strictEqual('encryption_hash' in row, false);
+  assert.strictEqual('access_key' in row, false);
   assert.strictEqual(row.aggressor_details, null);
   assert.strictEqual(row.witnesses, null);
 });

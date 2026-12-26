@@ -237,7 +237,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 </p>
                 <p>
                   As informações sobre quem fez e sobre testemunhas não são publicadas. Elas são
-                  guardadas codificadas com o seu PIN.
+                  codificadas no seu navegador com o seu PIN antes do envio; se você esquecer o
+                  PIN, não conseguimos recuperá-las para você.
                 </p>
               </section>
 

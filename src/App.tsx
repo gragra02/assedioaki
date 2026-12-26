@@ -22,7 +22,12 @@ import {
   ReportComment,
   TimelineEvent
 } from './types';
-import { supabase, mapDbRowToReport, mapReportToDbRow } from './lib/supabase';
+import {
+  supabase,
+  mapDbRowToReport,
+  mapReportToDbRow,
+  mapAdminReportUpdateToDbRow
+} from './lib/supabase';
 import { getServerRefusal } from './lib/serverMessage';
 import { parsePinMutationStatus } from './lib/pinRpc';
 import { addAccessLog } from './lib/accessLogs';
@@ -369,7 +374,7 @@ export default function App() {
       if (isAdminUser) {
         const { error } = await supabase
           .from('reports')
-          .update(mapReportToDbRow(updatedReport))
+          .update(mapAdminReportUpdateToDbRow(updatedReport))
           .eq('id', updatedReport.id);
         if (error) {
           console.error('Erro ao atualizar relato (admin) no Supabase:', error.message);

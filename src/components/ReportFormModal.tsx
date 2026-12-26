@@ -1634,7 +1634,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
                   Resumo curto da situação
                 </label>
                 <p id="report-title-visibility" className="mb-1.5 text-sm text-[#5a4e66] leading-relaxed">
-                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
+                  Título e descrição são públicos no mapa. Não escreva nomes, telefones ou endereços.
                 </p>
                 <input
                   id="report-title-input"
@@ -1974,7 +1974,7 @@ export const ReportFormModal: React.FC<ReportFormModalProps> = ({
               <div className="p-3.5 rounded-xl bg-[#f3eef8] border border-[#ddd1ea] text-sm text-[#493d54] leading-relaxed flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-[#5B3A7E] shrink-0 mt-0.5" aria-hidden="true" />
                 <span id="report-description-visibility">
-                  Isso ficará visível no mapa. Não escreva nomes, telefones, endereço completo ou nada que identifique você ou outra pessoa.
+                  Título e descrição são públicos no mapa. Não escreva nomes, telefones ou endereços.
                 </span>
               </div>
 

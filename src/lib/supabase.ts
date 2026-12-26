@@ -125,3 +125,13 @@ export function mapReportToDbRow(report: Report) {
     updated_at: report.updatedAt
   };
 }
+
+export function mapAdminReportUpdateToDbRow(report: Report) {
+  const {
+    access_key: _accessKey,
+    encrypted_payload: _encryptedPayload,
+    encryption_hash: _encryptionHash,
+    ...safeFields
+  } = mapReportToDbRow(report);
+  return safeFields;
+}
