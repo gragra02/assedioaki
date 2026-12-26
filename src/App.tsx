@@ -94,7 +94,7 @@ export default function App() {
       return true;
     }
   });
-  const [menuModalSection, setMenuModalSection] = useState<MenuModalSection>('privacy');
+  const [menuModalSection, setMenuModalSection] = useState<MenuModalSection | undefined>('privacy');
   const [user, setUser] = useState<User | null>(null);
 
   const [reports, setReports] = useState<Report[]>(() => {
@@ -593,7 +593,7 @@ export default function App() {
     window.location.replace('https://www.google.com');
   };
 
-  const openInfoModal = (section: MenuModalSection) => {
+  const openInfoModal = (section?: MenuModalSection) => {
     setMenuModalSection(section);
     setIsMenuModalOpen(true);
   };
@@ -706,7 +706,7 @@ export default function App() {
             supabase.auth.signOut().catch(() => {});
           }
         }}
-        onOpenMenuSection={(sec) => openInfoModal(sec)}
+        onOpenMenuSection={(sec?: MenuModalSection) => openInfoModal(sec)}
         onOpenLegalDoc={setLegalDoc}
       />
 

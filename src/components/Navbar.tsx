@@ -44,7 +44,7 @@ interface NavbarProps {
   onOpenAuth?: () => void;
   onOpenAdminPanel?: () => void;
   onLogout?: () => void;
-  onOpenMenuSection?: (section: MenuModalSection) => void;
+  onOpenMenuSection?: (section?: MenuModalSection) => void;
   onOpenLegalDoc?: (doc: LegalDocumentType) => void;
 }
 
@@ -594,7 +594,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => {
               setMobileMenuOpen(false);
               if (onOpenMenuSection) {
-                onOpenMenuSection('identify');
+                onOpenMenuSection();
               } else {
                 setMobileMenuOpen((prev) => !prev);
               }
