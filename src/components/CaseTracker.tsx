@@ -3,6 +3,7 @@ import { CaseStatus, Report, SocialPlatformType, TimelineEvent } from '../types'
 import { decryptData } from '../lib/crypto';
 import { formatCityState, joinPlaceParts } from '../lib/reportLocation';
 import { supabase } from '../lib/supabase';
+import { getPinErrorMessage, parsePinLookupResult, PIN_INVALID_MESSAGE } from '../lib/pinRpc';
 import { Search, Lock, ShieldCheck, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
 interface CaseTrackerProps {
@@ -73,7 +74,7 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
     const typedPin = accessPin.trim();
 
     if (!supabase) {
-      setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
+      setErrorMsg(PIN_INVALID_MESSAGE);
       setIsDecrypting(false);
       return;
     }
@@ -83,19 +84,14 @@ export const CaseTracker: React.FC<CaseTrackerProps> = ({
       p_pin: typedPin
     });
 
-    if (error || !data) {
-      if (error?.message?.includes('TOO_MANY_ATTEMPTS')) {
-        setErrorMsg(
-          'Muitas tentativas incorretas. Por segurança, aguarde 15 minutos antes de tentar novamente.'
-        );
-      } else {
-        setErrorMsg('Esse PIN não confere. Tente de novo, sem pressa.');
-      }
+    const parsedLookup = parsePinLookupResult<RpcReportLookupResult>(data, error);
+    if (parsedLookup.status !== 'ok' || !parsedLookup.report) {
+      setErrorMsg(getPinErrorMessage(parsedLookup.status));
       setIsDecrypting(false);
       return;
     }
 
-    const rpcReport = data as RpcReportLookupResult;
+    const rpcReport = parsedLookup.report;
     setVerifiedPin(typedPin);
     const found = reports.find(
       (r) => r.id.toLowerCase().trim() === (rpcReport.id || searchId).toLowerCase().trim()

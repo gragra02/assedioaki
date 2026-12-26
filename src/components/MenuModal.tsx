@@ -10,6 +10,7 @@ import { SC_CITIES_NAMES } from '../lib/scCities';
 import { formatCityState, joinPlaceParts } from '../lib/reportLocation';
 import { PRIVACY_TRUTHS } from '../lib/guidanceContent';
 import { supabase } from '../lib/supabase';
+import { getPinErrorMessage, parsePinLookupResult, PIN_INVALID_MESSAGE } from '../lib/pinRpc';
 import { decryptData } from '../lib/crypto';
 import { isOfficialAdminEmail } from '../lib/adminAuth';
 import { LegalDocumentType } from './LegalModal';
@@ -1239,7 +1240,7 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                 try {
                                   const ok = await onDeleteReport(rep.id, typedPin);
                                   if (ok === false) {
-                                    setReportPinError('Esse PIN não confere. Tente de novo, sem pressa.');
+                                    setReportPinError(PIN_INVALID_MESSAGE);
                                     return;
                                   }
                                   setReportPinAction(null);
@@ -1275,19 +1276,18 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                                       error.message
                                     );
                                   }
-                                  if (error || !data) {
-                                    setReportPinError(
-                                      'Esse PIN não confere. Tente de novo, sem pressa.'
-                                    );
-                                    return;
-                                  }
-
-                                  const rpcData = data as {
+                                  const parsedLookup = parsePinLookupResult<{
                                     id?: string;
                                     encrypted_payload?: unknown;
                                     timeline?: Report['timeline'] | null;
                                     status?: Report['status'] | null;
-                                  };
+                                  }>(data, error);
+                                  if (parsedLookup.status !== 'ok' || !parsedLookup.report) {
+                                    setReportPinError(getPinErrorMessage(parsedLookup.status));
+                                    return;
+                                  }
+
+                                  const rpcData = parsedLookup.report;
 
                                   const rpcPayload = rpcData.encrypted_payload;
                                   if (rpcPayload) {

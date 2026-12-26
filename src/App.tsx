@@ -24,6 +24,7 @@ import {
 } from './types';
 import { supabase, mapDbRowToReport, mapReportToDbRow } from './lib/supabase';
 import { getServerRefusal } from './lib/serverMessage';
+import { parsePinMutationStatus } from './lib/pinRpc';
 import { addAccessLog } from './lib/accessLogs';
 import { saveRegisteredUser, isUserBlocked, isOfficialAdminEmail } from './lib/adminAuth';
 import appLogo from './assets/logo.jpg';
@@ -385,9 +386,8 @@ export default function App() {
         });
         if (error) {
           console.error('Erro ao atualizar relato com PIN no Supabase:', error.message);
-          return false;
         }
-        if (data !== true) {
+        if (parsePinMutationStatus(data, error) !== 'ok') {
           return false;
         }
       }
@@ -468,9 +468,8 @@ export default function App() {
         });
         if (error) {
           console.error('Erro ao excluir relato com PIN no Supabase:', error.message);
-          return false;
         }
-        if (data !== true) {
+        if (parsePinMutationStatus(data, error) !== 'ok') {
           return false;
         }
       }
@@ -568,9 +567,8 @@ export default function App() {
         });
         if (error) {
           console.error('Erro ao atualizar timeline com PIN no Supabase:', error.message);
-          return false;
         }
-        if (data !== true) {
+        if (parsePinMutationStatus(data, error) !== 'ok') {
           return false;
         }
       }
