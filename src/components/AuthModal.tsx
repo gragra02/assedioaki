@@ -246,36 +246,89 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         return;
       }
 
-      const loggedUser: User = {
-        id: 'usr-email-' + Date.now(),
-        name: email.split('@')[0] || 'Usuária Cadastrada',
-        email,
-        isAnonymous: false,
-        role: 'user',
-        declarationAcceptedAt: new Date().toISOString(),
-        authProvider: 'email'
-      };
-      saveRegisteredUser(loggedUser);
-      addAccessLog('Login de Usuária Cadastrada', loggedUser.name, loggedUser.email, 'user');
-      onLoginSuccess(loggedUser);
+      if (!supabase) {
+        setAuthError('O acesso com e-mail e senha está indisponível agora. Você pode continuar sem cadastro, com protocolo e PIN.');
+        return;
+      }
+
+      setIsSubmittingAuth(true);
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: normalizedInput,
+          password
+        });
+        if (error || !data.user) {
+          setAuthError('E-mail ou senha incorretos. Se você ainda não tem conta, use a aba Criar perfil.');
+          return;
+        }
+        const metaName =
+          (data.user.user_metadata?.name as string | undefined) ||
+          normalizedInput.split('@')[0] ||
+          'Usuária Cadastrada';
+        const loggedUser: User = {
+          id: data.user.id,
+          name: metaName,
+          email: normalizedInput,
+          isAnonymous: false,
+          role: 'user',
+          declarationAcceptedAt: new Date().toISOString(),
+          authProvider: 'email'
+        };
+        await saveRegisteredUser(loggedUser);
+        addAccessLog('Login de Usuária Cadastrada', loggedUser.name, loggedUser.email, 'user');
+        onLoginSuccess(loggedUser);
+      } finally {
+        setIsSubmittingAuth(false);
+      }
     } else if (tab === 'register') {
       if (!declarationChecked) return;
       if (isOfficialAdminEmail(email) || email.trim().toLowerCase() === 'admin') {
         setAuthError('Este endereço de e-mail é reservado à administração.');
         return;
       }
-      const newUser: User = {
-        id: 'usr-reg-' + Date.now(),
-        name: name || 'Usuária Assédio Aki',
-        email,
-        isAnonymous: false,
-        role: 'user',
-        declarationAcceptedAt: new Date().toISOString(),
-        authProvider: 'email'
-      };
-      saveRegisteredUser(newUser);
-      addAccessLog('Novo Cadastro de Usuária Realizado', newUser.name, newUser.email, 'user');
-      onLoginSuccess(newUser);
+      if (!supabase) {
+        setAuthError('A criação de conta está indisponível agora. Você pode continuar sem cadastro, com protocolo e PIN.');
+        return;
+      }
+      if (password.length < 8) {
+        setAuthError('Crie uma senha com pelo menos 8 caracteres.');
+        return;
+      }
+      setIsSubmittingAuth(true);
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim().toLowerCase(),
+          password,
+          options: { data: { name: name || 'Usuária Assédio Aki' } }
+        });
+        if (error) {
+          setAuthError(
+            /already registered|already exists/i.test(error.message)
+              ? 'Este e-mail já tem conta. Use a aba Entrar.'
+              : 'Não conseguimos criar sua conta agora. Confira os dados e tente novamente.'
+          );
+          return;
+        }
+        if (!data.session || !data.user) {
+          setAuthError('Conta criada. Confirme pelo link enviado ao seu e-mail e depois entre pela aba Entrar.');
+          setTab('login');
+          return;
+        }
+        const newUser: User = {
+          id: data.user.id,
+          name: name || 'Usuária Assédio Aki',
+          email: email.trim().toLowerCase(),
+          isAnonymous: false,
+          role: 'user',
+          declarationAcceptedAt: new Date().toISOString(),
+          authProvider: 'email'
+        };
+        await saveRegisteredUser(newUser);
+        addAccessLog('Novo Cadastro de Usuária Realizado', newUser.name, newUser.email, 'user');
+        onLoginSuccess(newUser);
+      } finally {
+        setIsSubmittingAuth(false);
+      }
     } else {
       const guestUser: User = {
         id: 'usr-anon-' + Math.floor(100000 + Math.random() * 900000),
@@ -518,7 +571,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 ? 'Verificando acesso...'
                 : tab === 'login'
                 ? 'Entrar'
-                : 'Criar perfil local'}
+                : 'Criar conta'}
             </button>
           </form>
         ) : (
