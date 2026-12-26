@@ -4,13 +4,13 @@
   :root {
     --bg-canvas: #faf8fb;
     --bg-surface: #ffffff;
-    --bg-lavender-soft: #f3eef8;
+    --bg-lavender-soft: #f5effa;
     --bg-rose-soft: #fbf2f4;
-    --border-subtle: #e6dfee;
+    --border-subtle: #e7ddf0;
     --text-primary: #261d2e;
     --text-secondary: #4B3D57;
-    --accent-plum: #5B3A7E;
-    --accent-plum-hover: #492D66;
+    --accent-plum: #5A1E7E;
+    --accent-plum-hover: #431461;
     --accent-rose: #7A1F38;
   }
 

@@ -32,7 +32,7 @@ import { getServerRefusal } from './lib/serverMessage';
 import { parsePinMutationStatus } from './lib/pinRpc';
 import { addAccessLog } from './lib/accessLogs';
 import { saveRegisteredUser, isUserBlocked, isOfficialAdminEmail } from './lib/adminAuth';
-import appLogo from './assets/logo.jpg';
+import dianaAvatar from './assets/diana-avatar.webp';
 
 const VALID_SECTIONS: NavSection[] = [
   'report',
@@ -875,13 +875,13 @@ export default function App({
         <div className="bg-white border border-[#e6dfee] rounded-2xl p-6 sm:p-7 space-y-4 text-center">
           <div className="flex items-center justify-center gap-2.5">
             <img
-              src={appLogo}
-              alt=""
-              className="w-9 h-9 rounded-full object-cover border border-[#e6dfee] shrink-0"
+              src={dianaAvatar}
+              alt="Avatar da Diana"
+              className="w-10 h-10 rounded-full object-cover border-2 border-[#5A1E7E]/25 shrink-0"
             />
             <div className="text-left">
               <span className="font-heading font-semibold text-[#261d2e] text-sm block leading-tight">
-                Assédio Aki
+                Diana · Assédio Aki
               </span>
               <span className="text-sm text-[#5a4e66] block leading-tight">
                 Apoio e orientação em Santa Catarina

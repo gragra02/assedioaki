@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShieldAlert, CheckCircle2, Lock, EyeOff, UserCheck } from 'lucide-react';
-import appLogo from '../assets/logo.jpg';
+import dianaLogo from '../assets/diana-logo.webp';
 import { LegalDocumentType } from './LegalModal';
 
 interface SafeSpaceDeclarationModalProps {
@@ -43,16 +43,16 @@ export const SafeSpaceDeclarationModal: React.FC<SafeSpaceDeclarationModalProps>
         tabIndex={-1}
         className="bg-white border border-[#e6dfee] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-5 relative my-auto outline-none"
       >
-        {/* Header Icon, Title & Direct Quick Exit */}
+        {/* Header Logo, Title & Direct Quick Exit */}
         <div className="flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
-            <img 
-              src={appLogo} 
-              alt="Logo Assédio Aki" 
-              className="w-12 h-12 rounded-full object-cover border border-[#e6dfee] shrink-0"
+          <div className="space-y-3 min-w-0 w-full sm:w-auto">
+            <img
+              src={dianaLogo}
+              alt="Diana · Assédio Aki — Denúncia anônima de violência contra a mulher"
+              className="w-full max-w-[280px] h-auto rounded-xl border border-[#e7ddf0] bg-[#f5effa]"
             />
             <div className="min-w-0">
-              <span className="text-sm font-semibold text-[#5B3A7E]">Um lugar de cuidado</span>
+              <span className="text-sm font-semibold text-[#5A1E7E]">Um lugar de cuidado</span>
               <h2 id="safespace-modal-title" className="text-xl font-semibold text-[#261d2e] font-heading">Que bom ter você aqui</h2>
             </div>
           </div>

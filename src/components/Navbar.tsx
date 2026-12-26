@@ -21,7 +21,7 @@ import {
   MapPin,
   Smartphone
 } from 'lucide-react';
-import appLogo from '../assets/logo.jpg';
+import dianaAvatar from '../assets/diana-avatar.webp';
 import { hasReportDraft } from '../lib/draftStorage';
 import { User } from '../types';
 import { MenuModalSection } from './MenuModal';
@@ -125,18 +125,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             onSelectSection('heatmap');
           }}
           className="order-1 flex items-center gap-2.5 min-h-14 py-2 pr-1 rounded-xl text-left cursor-pointer shrink-0 hover:opacity-90 transition-opacity"
-          aria-label="Voltar para o Mapa de Calor do Assédio Aki"
+          aria-label="Voltar para o Mapa de Calor do Diana · Assédio Aki"
         >
           <img
-            src={appLogo}
-            alt=""
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-[#e6dfee] shrink-0"
+            src={dianaAvatar}
+            alt="Avatar da Diana, símbolo do Assédio Aki"
+            className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#5A1E7E]/25 shrink-0"
           />
           <div className="flex flex-col items-start leading-tight whitespace-nowrap">
             <span className="font-heading font-semibold text-sm sm:text-base min-[1440px]:text-lg text-[#261d2e]">
-              Assédio Aki
+              Diana · Assédio Aki
             </span>
-            <span className="hidden sm:block text-sm text-[#5c3e70] font-medium">
+            <span className="hidden sm:block text-sm text-[#5A1E7E] font-medium">
               Acolhimento em Santa Catarina
             </span>
           </div>

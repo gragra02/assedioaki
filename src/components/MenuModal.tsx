@@ -14,6 +14,7 @@ import { getPinErrorMessage, parsePinLookupResult, PIN_INVALID_MESSAGE } from '.
 import { decryptData } from '../lib/crypto';
 import { isOfficialAdminEmail } from '../lib/adminAuth';
 import { LegalDocumentType } from './LegalModal';
+import dianaLogo from '../assets/diana-logo.webp';
 import { Report, SocialPlatformType, User } from '../types';
 
 export type MenuModalSection =
@@ -1911,16 +1912,23 @@ export const MenuModal: React.FC<MenuModalProps> = ({
           {/* SECTION 3: SOBRE ASSEDIOAKI */}
           {activeSection === 'about' && (
             <div className="space-y-5">
-              <div className="border-b border-[#efe9f4] pb-3">
-                <p className="text-sm font-semibold text-[#5B3A7E]">
-                  Sobre o projeto
-                </p>
-                <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
-                  Assédio Aki · Santa Catarina
-                </h4>
-                <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
-                  Tecnologia cidadã voltada ao acolhimento, informação e orientação de mulheres em Santa Catarina.
-                </p>
+              <div className="border-b border-[#efe9f4] pb-4 space-y-3">
+                <img
+                  src={dianaLogo}
+                  alt="Diana · Assédio Aki — Denúncia anônima de violência contra a mulher"
+                  className="w-full max-w-[360px] h-auto rounded-2xl border border-[#e7ddf0] bg-[#f5effa]"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-[#5A1E7E]">
+                    Sobre o projeto
+                  </p>
+                  <h4 className="text-lg font-semibold text-[#261d2e] font-heading mt-0.5">
+                    Diana · Assédio Aki · Santa Catarina
+                  </h4>
+                  <p className="text-sm sm:text-sm text-[#5a4e66] mt-1">
+                    Tecnologia cidadã voltada ao acolhimento, informação e orientação de mulheres em Santa Catarina.
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-4 text-sm sm:text-sm text-[#493d54] leading-relaxed">
