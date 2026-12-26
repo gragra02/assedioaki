@@ -18,7 +18,8 @@ import {
   Mail,
   Users,
   Map as MapIcon,
-  MapPin
+  MapPin,
+  Smartphone
 } from 'lucide-react';
 import appLogo from '../assets/logo.jpg';
 import { hasReportDraft } from '../lib/draftStorage';
@@ -46,6 +47,7 @@ interface NavbarProps {
   onLogout?: () => void;
   onOpenMenuSection?: (section?: MenuModalSection) => void;
   onOpenLegalDoc?: (doc: LegalDocumentType) => void;
+  isCalculatorMode?: boolean;
 }
 
 const CENTER_TABS: Array<{
@@ -67,6 +69,7 @@ const MENU_SUBITEMS: Array<{
   { id: 'my_reports', label: 'Meus relatos', icon: FileText },
   { id: 'suspect_profiles', label: 'Perfis denunciados', icon: ShieldAlert },
   { id: 'privacy', label: 'Privacidade e limites', icon: ShieldCheck },
+  { id: 'install_mobile', label: 'Instalar no celular', icon: Smartphone },
   { id: 'about', label: 'Sobre o projeto', icon: Info },
   { id: 'faqs', label: 'Dúvidas frequentes', icon: HelpCircle },
   { id: 'contact', label: 'Contato', icon: Mail },
@@ -83,8 +86,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAdminPanel,
   onLogout,
   onOpenMenuSection,
-  onOpenLegalDoc
+  onOpenLegalDoc,
+  isCalculatorMode = false
 }) => {
+  const visibleSubitems = isCalculatorMode
+    ? MENU_SUBITEMS.filter((item) => item.id !== 'install_mobile')
+    : MENU_SUBITEMS;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSubMenuOpen, setMobileSubMenuOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -187,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   role="menu"
                   className="absolute right-0 mt-2 w-64 bg-white border border-[#e6dfee] rounded-2xl shadow-lg shadow-[#261d2e]/8 p-1.5 z-50 space-y-0.5"
                 >
-                  {MENU_SUBITEMS.map((sub) => {
+                  {visibleSubitems.map((sub) => {
                     const SubIcon = sub.icon;
                     return (
                       <button
@@ -413,7 +420,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {mobileSubMenuOpen && (
                 <div className="pl-2 pr-1 pt-1 space-y-1">
-                  {MENU_SUBITEMS.map((sub) => {
+                  {visibleSubitems.map((sub) => {
                     const SubIcon = sub.icon;
                     return (
                       <button

@@ -765,6 +765,7 @@ export default function App({
         }}
         onOpenMenuSection={(sec?: MenuModalSection) => openInfoModal(sec)}
         onOpenLegalDoc={setLegalDoc}
+        isCalculatorMode={isCalculatorMode}
       />
 
       {/* Main Container Content */}

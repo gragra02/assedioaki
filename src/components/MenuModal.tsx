@@ -4,7 +4,7 @@ import {
   CheckCircle2, Copy, Send, ChevronDown, ChevronUp, AlertTriangle, 
   ShieldCheck, ExternalLink, Scale, Heart,
   ShieldAlert, Search, AtSign, ArrowRight, FileText, MapPin, Clock, EyeOff, UserCheck,
-  Pencil, Trash2, Lock, AlertCircle
+  Pencil, Trash2, Lock, AlertCircle, Smartphone, Phone
 } from 'lucide-react';
 import { SC_CITIES_NAMES } from '../lib/scCities';
 import { formatCityState, joinPlaceParts } from '../lib/reportLocation';
@@ -18,6 +18,7 @@ import { Report, SocialPlatformType, User } from '../types';
 
 export type MenuModalSection =
   | 'privacy'
+  | 'install_mobile'
   | 'identify'
   | 'suspect_profiles'
   | 'my_reports'
@@ -419,6 +420,9 @@ export const MenuModal: React.FC<MenuModalProps> = ({
     { id: 'my_reports', label: 'Meus relatos', icon: FileText },
     { id: 'suspect_profiles', label: 'Perfis denunciados', icon: ShieldAlert },
     { id: 'privacy', label: 'Privacidade e limites', icon: ShieldCheck },
+    ...(!isCalculatorMode
+      ? [{ id: 'install_mobile' as MenuModalSection, label: 'Instalar no celular', icon: Smartphone }]
+      : []),
     { id: 'identify', label: 'Entender o que vivi', icon: BookOpen },
     { id: 'about', label: 'Sobre o projeto', icon: Info },
     { id: 'faqs', label: 'Dúvidas frequentes', icon: HelpCircle },
@@ -610,37 +614,153 @@ export const MenuModal: React.FC<MenuModalProps> = ({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#f3eef8] border border-[#ddd1ea] space-y-3">
-                <h5 className="text-base font-semibold text-[#261d2e]">
-                  Disfarce de Calculadora (atalho discreto no celular)
-                </h5>
-                <p className="text-sm text-[#493d54] leading-relaxed">
-                  Você pode instalar uma versão com nome e ícone de <strong>Calculadora</strong> acessando{' '}
-                  <code className="px-1.5 py-0.5 bg-white rounded border border-[#ddd1ea] text-xs">/calc/</code>.
-                  Na tela da calculadora, <strong>segure o botão C por 2 segundos</strong> para definir seu código de abertura (4 a 8 números, diferente do PIN dos relatos). Depois, basta digitar esse código e tocar em <strong>=</strong>.
+          {/* SECTION 0B: INSTALAR NO CELULAR (DISFARCE DE CALCULADORA) */}
+          {activeSection === 'install_mobile' && !isCalculatorMode && (
+            <div className="space-y-6">
+              <div className="border-b border-[#efe9f4] pb-3">
+                <p className="text-sm font-semibold text-[#5B3A7E]">Atalho discreto no celular</p>
+                <h4 className="text-xl font-semibold text-[#261d2e] font-heading mt-0.5">
+                  Instalar no celular como Calculadora
+                </h4>
+                <p className="text-base text-[#493d54] mt-1.5 leading-relaxed">
+                  A instalação é feita a partir da página <strong className="text-[#261d2e]">/calc/</strong>, e não por esta tela principal. Ela cria um ícone com nome e visual de <strong className="text-[#261d2e]">Calculadora</strong>.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#493d54]">
-                  <div className="p-3 bg-white rounded-xl border border-[#e6dfee] space-y-1">
-                    <strong className="text-[#261d2e] block">No Android (Chrome/Edge)</strong>
-                    <span>Abra <code className="text-xs">/calc/</code> e toque em <em>Instalar aplicativo</em> ou <em>Adicionar à tela inicial</em>.</span>
-                  </div>
-                  <div className="p-3 bg-white rounded-xl border border-[#e6dfee] space-y-1">
-                    <strong className="text-[#261d2e] block">No iPhone (Safari)</strong>
-                    <span>Abra <code className="text-xs">/calc/</code> no Safari, toque em <em>Compartilhar → Adicionar à Tela de Início</em> e defina o código dentro do ícone instalado.</span>
-                  </div>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#f3eef8] border border-[#ddd1ea] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-base font-semibold text-[#261d2e]">
+                    Passo 1: abra a página da calculadora
+                  </p>
+                  <p className="text-base text-[#493d54] leading-relaxed">
+                    Depois de abrir <code className="px-1.5 py-0.5 bg-white rounded border border-[#ddd1ea]">/calc/</code>, faça a instalação no seu celular pelos passos abaixo.
+                  </p>
                 </div>
-                <p className="text-sm text-[#493d54] leading-relaxed">
-                  <strong>Limites da proteção:</strong> o disfarce protege contra olhares rápidos, mas não apaga o histórico do navegador comum nem esconde o endereço se alguém inspecionar os dados do aplicativo. No iPhone e em alguns Androids, o sistema salva uma miniatura da tela ao minimizar — por isso, toque em <strong>Sair rápido</strong> antes de sair do app.
-                </p>
-                {!isCalculatorMode && (
+                <a
+                  href={`${import.meta.env.BASE_URL}calc/`}
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-5 py-3 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-base rounded-xl transition-colors shrink-0"
+                >
+                  <Smartphone className="w-5 h-5" aria-hidden="true" />
+                  <span>Abrir a calculadora</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8fb] border border-[#e6dfee] space-y-2.5">
+                  <h5 className="text-base font-semibold text-[#261d2e]">
+                    No Android (Chrome)
+                  </h5>
+                  <ol className="list-decimal pl-5 space-y-2 text-base text-[#493d54] leading-relaxed">
+                    <li>Toque em <strong className="text-[#261d2e]">Abrir a calculadora</strong> acima.</li>
+                    <li>No Chrome, toque nos <strong className="text-[#261d2e]">3 pontinhos</strong> no canto superior direito.</li>
+                    <li>Toque em <strong className="text-[#261d2e]">Instalar aplicativo</strong> ou <strong className="text-[#261d2e]">Adicionar à tela inicial</strong> e confirme.</li>
+                  </ol>
+                </div>
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8fb] border border-[#e6dfee] space-y-2.5">
+                  <h5 className="text-base font-semibold text-[#261d2e]">
+                    No iPhone (recomendamos o Safari)
+                  </h5>
+                  <ol className="list-decimal pl-5 space-y-2 text-base text-[#493d54] leading-relaxed">
+                    <li>Para instalar no iPhone, <strong className="text-[#261d2e]">recomendamos o Safari</strong>. Toque em <strong className="text-[#261d2e]">Abrir a calculadora</strong>.</li>
+                    <li>Toque no botão <strong className="text-[#261d2e]">Compartilhar</strong> (quadrado com seta para cima).</li>
+                    <li>Escolha <strong className="text-[#261d2e]">Adicionar à Tela de Início</strong> e toque em <strong className="text-[#261d2e]">Adicionar</strong>.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8fb] border border-[#e6dfee] space-y-2">
+                  <h5 className="text-base font-semibold text-[#261d2e]">
+                    Como criar o código (dentro do ícone instalado)
+                  </h5>
+                  <ol className="list-decimal pl-5 space-y-1.5 text-base text-[#493d54] leading-relaxed">
+                    <li>Abra o ícone <strong className="text-[#261d2e]">Calculadora</strong> que você instalou.</li>
+                    <li>Aperte e <strong className="text-[#261d2e]">segure o botão C por 2 segundos</strong> sem soltar.</li>
+                    <li>Escolha um código de <strong className="text-[#261d2e]">4 a 8 números</strong> e salve.</li>
+                  </ol>
+                  <p className="text-base font-medium text-[#7A1F38] pt-1">
+                    Importante: não use o mesmo PIN dos seus relatos.
+                  </p>
+                </div>
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8fb] border border-[#e6dfee] space-y-2">
+                  <h5 className="text-base font-semibold text-[#261d2e]">
+                    Como usar e como voltar à calculadora
+                  </h5>
+                  <ul className="list-disc pl-5 space-y-1.5 text-base text-[#493d54] leading-relaxed">
+                    <li><strong className="text-[#261d2e]">Para abrir o site:</strong> digite seu código e toque em <strong className="text-[#261d2e]">=</strong>.</li>
+                    <li><strong className="text-[#261d2e]">Contas comuns:</strong> qualquer outro número ou conta calcula normalmente, sem aviso de erro.</li>
+                    <li><strong className="text-[#261d2e]">Para voltar à calculadora:</strong> toque em <strong className="text-[#261d2e]">Sair rápido</strong>, aperte <strong className="text-[#261d2e]">ESC</strong> ou minimize o aplicativo.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FDEEF2] border-2 border-[#9B2C4A] space-y-2">
+                <div className="flex items-center gap-2 text-[#7A1F38]">
+                  <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <h5 className="text-base font-bold">
+                    Limites da proteção (leia antes de instalar)
+                  </h5>
+                </div>
+                <ul className="list-disc pl-5 space-y-1.5 text-base text-[#261d2e] leading-relaxed">
+                  <li>O disfarce protege apenas contra olhares rápidos na tela inicial do celular.</li>
+                  <li>Ele <strong>não apaga</strong> o histórico do navegador se você acessou o site por fora do ícone.</li>
+                  <li>Ele <strong>não esconde</strong> o endereço caso alguém abra as configurações do navegador ou os dados do aplicativo.</li>
+                  <li>Ao minimizar, o Android e o iPhone podem guardar uma miniatura da tela anterior. Por isso, toque em <strong>Sair rápido</strong> antes de sair do aplicativo.</li>
+                </ul>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8fb] border border-[#e6dfee] space-y-2">
+                  <h5 className="text-base font-semibold text-[#261d2e]">
+                    Se você esquecer o código
+                  </h5>
+                  <p className="text-base text-[#493d54] leading-relaxed">
+                    O código fica guardado somente neste aparelho (como código embaralhado) e não vai para nenhum servidor. Por isso, não existe recuperação por e-mail. Para criar outro código, desinstale o ícone da Calculadora (ou limpe os dados do site no navegador) e configure novamente segurando <strong className="text-[#261d2e]">C</strong> por 2 segundos. Os relatos já enviados ao mapa não são apagados.
+                  </p>
+                </div>
+
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#faf8fb] border border-[#e6dfee] space-y-2">
+                  <h5 className="text-base font-semibold text-[#261d2e]">
+                    Como desinstalar
+                  </h5>
+                  <ul className="list-disc pl-5 space-y-1.5 text-base text-[#493d54] leading-relaxed">
+                    <li><strong className="text-[#261d2e]">Android:</strong> segure o ícone <strong>Calculadora</strong> na tela e toque em <strong>Desinstalar</strong>.</li>
+                    <li><strong className="text-[#261d2e]">iPhone:</strong> segure o ícone <strong>Calculadora</strong> e toque em <strong>Apagar Favorito</strong> ou <strong>Remover App</strong> (conforme a versão do iOS).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#5B3A7E] space-y-3">
+                <h5 className="text-base font-bold text-[#261d2e]">
+                  Precisa de ajuda agora?
+                </h5>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
-                    href={`${import.meta.env.BASE_URL}calc/`}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[#5B3A7E] hover:bg-[#492D66] text-white font-semibold text-sm rounded-xl transition-colors"
+                    href="tel:190"
+                    className="min-h-[56px] px-4 py-3 rounded-xl bg-[#FDEEF2] border-2 border-[#9B2C4A] text-[#7A1F38] flex items-center justify-between gap-3 font-bold text-base"
                   >
-                    Abrir tela da Calculadora
+                    <span className="flex items-center gap-2">
+                      <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
+                      <span>Emergência · Polícia</span>
+                    </span>
+                    <span className="text-xl tabular-nums">190</span>
                   </a>
-                )}
+                  <a
+                    href="tel:180"
+                    className="min-h-[56px] px-4 py-3 rounded-xl bg-[#f3eef8] border-2 border-[#5B3A7E] text-[#261d2e] flex items-center justify-between gap-3 font-bold text-base"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Phone className="w-5 h-5 text-[#5B3A7E] shrink-0" aria-hidden="true" />
+                      <span>Apoio à mulher 24h</span>
+                    </span>
+                    <span className="text-xl text-[#5B3A7E] tabular-nums">180</span>
+                  </a>
+                </div>
               </div>
             </div>
           )}
